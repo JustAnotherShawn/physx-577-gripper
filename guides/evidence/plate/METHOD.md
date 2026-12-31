@@ -1,0 +1,32 @@
+# Plate impulse and kinetic-energy ledger
+
+The measured system is the free rigid plate in the 10 mm gripper. The ledger follows one body through the checked V5 contact solver. A positive contribution adds plate kinetic energy or momentum in the stated direction. Energy delivered to the jaws, motor work, elastic storage and dissipation in the whole mechanism require different ledgers.
+
+Run “python -B plate/ledger.py” from the extracted evidence directory with Python 3 and assertions enabled. No GPU run or third-party library is required. The decoder checks the published log hashes, recorded GPU module, scene and executable digests, trace patch, contact ordering and host outputs. The scene itself is excluded. It separates three text interruptions from their original device words. Six startup joint sequences precede the 23 four-point groups. Each group has 64 position passes and one velocity pass. The host INTERVAL, separation and final reported impulse checks establish group alignment. A buffered ENDSTEP line is insufficient.
+
+## Reading the tables
+
+- steps has one row per mode and zero-based restart frame. Frames 19 and 20 span 830–835 and 835–840 µs. Passes are one-based, with 65 the velocity pass. The elapsed field is local simulation time. Mode 0 is unchanged, 4 changes only the plate correction cap at 835 µs, 6 also rewrites the same maximum contact impulse then, and 3 makes both calls at 830 µs.
+- passes has one row per mode, frame, pass and active patch. Each recorded pass processes left first and right second when present, then M and the two J records. Frames 0–2 only have left. Side labels use normal X sign. A and V ordinals count all device records including startup, beginning at one. The focus tables contain just frames 19–20.
+- dp is world linear impulse in N·s. dL is angular impulse about the plate’s centre of mass in N·m·s. dK_lin, dK_rot and dK are translational, rotational and total kinetic-energy changes in joules. The same prefix naming applies to both tables. Left and right or position and velocity breakdowns are alternate partitions of the same totals.
+- Normal and friction are the two non-overlapping increments. Contact equals their sum. av is the observed before-to-after patch change. Host denotes differences of the two BITS endpoint states. Residual equals host minus contact. Never add av, host, mixed, raw tangent coordinates, callback impulses or joint corrections to contact.
+
+## Signed reconstruction
+
+Source locations below refer to pristine PhysX commit 6dc53585d7db07346f53d0598a5fd3bfdce47d8d, under physx/source/gpusolver/src/CUDA. The extra print locations are documented in push.patch.
+
+1. The plate is rigid body 1. Its R.deltaRBLin equals −n/m within rounding. Jaw 0 is articulated. For rigid angular quantities let S = Q diag(√I) Qᵀ, using the normalised start-pose quaternion and principal inertias. The local mass-frame rotation is identity in these records. The solver stores u = Sω, so Krot = ½ u·u and L = S u. See preIntegration.cuh 23–51 and 267–306, artiConstraintPrep2.cu 113–125 and integration.cuh 354–385.
+2. Start each patch at A.linVel1 and A.angVel1. Sum m × R.deltaRBLin × N.deltaF and R.deltaRBAng × N.deltaF to get Δp and Δu from normals. Use the signed increment, including releases of previously accumulated impulse. R already includes the response scaling. See solver.cuh 481–517. The positive impulse accumulator in V.imp1 has the opposite sign from the plate update for these measured unit-scale rows.
+3. Reconstruct the two fixed patch tangents from the actual preparation direction and initial relative linear velocity, following artiConstraintPrep2.cu 867–892. The prismatic jaw moves on X only, with zero rotation. Its preparation speed is P.vrel1 / n.x, which can differ from its earlier host speed. The plate’s initial linear velocity comes from BITS. Project out the normal, use the source fallback at squared length ≤ 0.0001 and normalise. The second tangent is n × t₀. Sum −t₀ F.deltaF0 − t₁ F.deltaF1 across both anchors. The per-patch disagreement against the independent V.imp1.top balance is at most 6.50e−8 N·s.
+4. F lacks the lever arms. In these captures four tangential rows and no torsional row follow the normals. Subtract the normal term from the full scaled angular accumulator to recover Δu_friction = Σ(R.rbXn × N.deltaF) − V.imp1.bottom. Here × denotes multiplication by a scalar. This is the aggregate friction response. The trace cannot identify each anchor’s angular contribution independently. See solver.cuh 542–634 and 687–694. For either channel ΔL = S Δu at the step’s frozen orientation.
+5. For each channel use ΔKlin = (v + Δp/(2m))·Δp and ΔKrot = (u + Δu/2)·Δu. Start friction from the post-normal state, following CUDA execution order. The cross terms ΔpN·ΔpF/m and ΔuN·ΔuF are already in the friction contribution and listed separately as mixed for sensitivity to the ordering convention. This discrete plate kinetic-energy balance follows the measured update order. Other conventions can allocate mixed work differently.
+
+## Closure checks
+
+Entry is the difference from incoming BITS to the first A. Between sums the changes from each V to the next A. Roundoff is the observed A→V change less the reconstructed contact update and includes reconstruction error. Exit is the last V to output BITS at frozen inertia. Basis accounts for the output orientation when expressing the final BITS angular momentum and energy. These five terms sum to residual. Closure is the remaining arithmetic difference after adding these accounting terms. Its small size alone does not validate the reconstruction.
+
+Across 92 calls and 11,180 active patch passes, the largest single-patch A→V energy discrepancy is 1.26e−6 J. Contact and host differences before correction reach 6.98e−5 J, 1.34e−6 N·s and 2.09e−5 N·m·s. The maximum final angular velocity mismatch against BITS is 1.45e−5 rad/s. See validation.json for the observed maxima. These checks do not partition the normal update into hypothetical recovery-only and velocity-only impulses. Each clamped normal update has both influences coupled through the current state.
+
+## Independent check
+
+After computing the ledger, check_mac.py compared all 9,912 decoded P, A, N, R, F, V, J and M records for frames 19 and 20 against the independently decoded tables. Every named field matched numerically in print order. The ledger itself uses the original captured binary32 words.

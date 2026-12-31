@@ -1,0 +1,1209 @@
+{
+ "ec45ab1cacb2e80e8f47a89e1c85957a9bf6d848c9538d1c31120f7d18ee10e9": {
+  "base": "plate_10p00mm.usda",
+  "commands": [
+   [
+    0,
+    21
+   ],
+   "    def Xform \"Tip\" (\n        apiSchemas = [\"PhysicsRigidBodyAPI\", \"PhysicsMassAPI\", \"PhysxRigidBodyAPI\", \"PhysxContactReportAPI\"]\n    )\n",
+   [
+    22,
+    23
+   ],
+   "        float physics:mass = 0.0265\n        custom float physxContactReport:threshold = 0\n        custom bool physxRigidBody:disableGravity = 1\n        custom int physxRigidBody:solverPositionIterationCount = 64\n        custom int physxRigidBody:solverVelocityIterationCount = 1\n        double3 xformOp:translate = (0, 0, 11)\n        uniform token[] xformOpOrder = [\"xformOp:translate\"]\n\n        def Mesh \"collider\" (\n            apiSchemas = [\"PhysicsCollisionAPI\", \"PhysicsMeshCollisionAPI\", \"PhysxCollisionAPI\", \"PhysxConvexHullCollisionAPI\"]\n",
+   [
+    25,
+    27
+   ],
+   "            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]\n            int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]\n            uniform token physics:approximation = \"convexHull\"\n            bool physics:collisionEnabled = 1\n",
+   [
+    34,
+    35
+   ],
+   "            custom float physxCollision:restOffset = 0\n            custom float physxCollision:contactOffset = 0.00055556\n            point3f[] points = [(-0.0022, -0.0054, -0.0030000008800171395), (0.0058, 0.0005999999999999998, -0.0030000008800171395), (0.0022, 0.0054, -0.0030000008800171395), (-0.0058, -0.0005999999999999998, -0.0030000008800171395), (-0.0022, -0.0054, 0.0029999991199828606), (0.0058, 0.0005999999999999998, 0.0029999991199828606), (0.0022, 0.0054, 0.0029999991199828606), (-0.0058, -0.0005999999999999998, 0.0029999991199828606)]\n            color3f[] primvars:displayColor = [(0.8, 0.6, 0.2)]\n            uniform token subdivisionScheme = \"none\"\n",
+   [
+    165,
+    167
+   ],
+   [
+    168,
+    190
+   ],
+   "            custom float physxCollision:contactOffset = 0.00055556\n            point3f[] points = [(-0.04, -0.04, 0.07181325940551055), (0.0, -0.04, 0.026457519587351094), (0.0, 0.0, -0.018898220230808362), (-0.04, 0.0, 0.026457519587351094), (-0.04, -0.04, 0.09071147963631891), (0.0, -0.04, 0.045355739818159456), (0.0, 0.0, 0.0), (-0.04, 0.0, 0.045355739818159456)]\n",
+   [
+    191,
+    196
+   ]
+  ]
+ },
+ "b3652ee4738d50f5eec24901f25b25c732b3fdbb72f998e542949486bb85e9e2": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    62
+   ],
+   "    auto tipactor = static_cast<PxRigidActor *>(get(h,\"/World/Tip\",OVPHYSX_PHYSX_TYPE_ACTOR));\n    auto tip = tipactor ? tipactor->is<PxRigidDynamic>() : nullptr;\n    if (!scene || !body || !tip) {rc=1;goto cleanup;}\n",
+   [
+    91,
+    94
+   ],
+   "    std::printf(\"MASS %.8f toleranceLength=%.8f\\n\",body->getMass(),scene->getPhysics().getTolerancesScale().length);\n    body->setGlobalPose(PxTransform(PxIdentity));\n    tip->setGlobalPose(PxTransform(PxVec3(.8f*.00599f,.6f*.00599f,0.f)));\n    for (PxRigidDynamic* rb : {body,tip}) {\n      rb->setLinearVelocity(PxVec3(0)); rb->setAngularVelocity(PxVec3(0)); rb->wakeUp();\n      PxShape* sh=nullptr;\n      if (rb->getShapes(&sh,1)!=1) {rc=1;goto cleanup;}\n      sh->setContactOffset(.00055556f); sh->setRestOffset(0.f);\n",
+   [
+    107,
+    108
+   ],
+   "\n    bool found=false, fixed=false;\n    float lever=0.f;\n    const float pressure=0.053f;\n    const PxVec3 axis(.8f,.6f,0.f);\n    const PxVec3 tangent(-.6f,.8f,0.f);\n        PxU32 pos=0,vel=0;\n    if(std::strstr(argv[1],\"align_default.usda\")) {fixed=false; lever=-0.0015f; found=true; pos=0; vel=0;}\n    if(std::strstr(argv[1],\"align_4_1.usda\")) {fixed=false; lever=-0.0015f; found=true; pos=4; vel=1;}\n    if(std::strstr(argv[1],\"align_8_1.usda\")) {fixed=false; lever=-0.0015f; found=true; pos=8; vel=1;}\n    if(std::strstr(argv[1],\"align_16_1.usda\")) {fixed=false; lever=-0.0015f; found=true; pos=16; vel=1;}\n    if(std::strstr(argv[1],\"align_32_1.usda\")) {fixed=false; lever=-0.0015f; found=true; pos=32; vel=1;}\n    if(std::strstr(argv[1],\"align_4_4.usda\")) {fixed=false; lever=-0.0015f; found=true; pos=4; vel=4;}\n    if(std::strstr(argv[1],\"align_8_4.usda\")) {fixed=false; lever=-0.0015f; found=true; pos=8; vel=4;}\n    if(std::strstr(argv[1],\"align_16_4.usda\")) {fixed=false; lever=-0.0015f; found=true; pos=16; vel=4;}\n    if(std::strstr(argv[1],\"align_32_8.usda\")) {fixed=false; lever=-0.0015f; found=true; pos=32; vel=8;}\n    if(!found) {rc=4; goto cleanup;}\n    if(fixed) {\n      for(PxRigidDynamic* rb : {body,tip}) {\n        PxShape* sh=nullptr; PxMaterial* mat=nullptr;\n        if(rb->getShapes(&sh,1)!=1 || sh->getMaterials(&mat,1)!=1) {rc=5;goto cleanup;}\n        mat->setDynamicFriction(0.f); mat->setStaticFriction(0.f); mat->setRestitution(0.f);\n        rb->setLinearDamping(0.f); rb->setAngularDamping(0.f);\n      }\n      body->setRigidBodyFlag(PxRigidBodyFlag::eKINEMATIC,true);\n      body->setKinematicTarget(body->getGlobalPose());\n",
+   [
+    112,
+    113
+   ],
+   "    for(PxRigidDynamic* rb : {body,tip}) {\n       PxU32 p0=0,v0=0,p1=0,v1=0;\n       rb->getSolverIterationCounts(p0,v0);\n       if(pos)rb->setSolverIterationCounts(pos,vel);\n       rb->getSolverIterationCounts(p1,v1);\n       if(pos && (p1!=pos || v1!=vel)) {rc=7;goto cleanup;}\n       std::printf(\"ITER %s %u %u %u %u\\n\",rb==body?\"plate\":\"tip\",p0,v0,p1,v1);\n    }\n    tip->setLinearVelocity(-.020f*axis.getNormalized());\n    std::printf(\"SUPPORT fixed=%d lever=%.10g normal=%.10g torque=%.10g start=12 end=36\\n\",\n                int(bool(body->getRigidBodyFlags() & PxRigidBodyFlag::eKINEMATIC)),lever,pressure,-lever*pressure);\n    for(PxRigidDynamic* rb : {body,tip}) {\n      PxShape* sh=nullptr; PxMaterial* mat=nullptr;\n      if(rb->getShapes(&sh,1)!=1 || sh->getMaterials(&mat,1)!=1) {rc=6;goto cleanup;}\n      std::printf(\"MAT %s %.10g %.10g %.10g %.10g %.10g\\n\",rb==body?\"plate\":\"tip\",\n                  mat->getStaticFriction(),mat->getDynamicFriction(),mat->getRestitution(),\n                  rb->getLinearDamping(),rb->getAngularDamping());\n    }\n    shapes(body,\"Object\"); shapes(tip,\"Tip\");\n    inspectBody(\"plate\",*body,-1);\n    inspectBody(\"tip\",*tip,-1);\n",
+   [
+    137,
+    141
+   ],
+   "      if (frame>=12 && frame<37) {\n        tip->addForce(-pressure*axis,PxForceMode::eFORCE,true);\n        tip->addTorque((-lever*pressure)*tangent,PxForceMode::eFORCE,true);\n      }\n",
+   [
+    141,
+    145
+   ],
+   "      inspectBody(\"plate\",*body,frame); inspectBody(\"tip\",*tip,frame);\n",
+   [
+    145,
+    159
+   ],
+   "      for (uint32_t k=0;k<np;++k) {\n        const auto& point=pts[k];\n        std::printf(\"REACTION %d %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g\\n\",\n          frame,point.position[0],point.position[1],point.position[2],\n          point.normal[0],point.normal[1],point.normal[2],\n          point.impulse[0],point.impulse[1],point.impulse[2],point.separation);\n      }\n",
+   [
+    159,
+    171
+   ],
+   "                  v.y, v.z, w.magnitude(), pose.q.x, pose.q.y, np, frameMin);\n",
+   [
+    173,
+    197
+   ]
+  ]
+ },
+ "efe93644ab06b6fe6d35d04ed7f0dcdb98ec3b0532064f6511cf4760450c8141": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    // Use only the existing public per-body depenetration speed control on the plate.\n    const char* limitText = std::getenv(\"PX577_CAP\");\n    const PxReal cap = limitText ? PxReal(std::atof(limitText)) : 0.0f;\n    auto reportSettings = [&](const char* name, const PxRigidBody& actor) {\n      std::printf(\"LIMIT %s maxDepen=%.9g maxImpulse=%.9g\\n\", name,\n        actor.getMaxDepenetrationVelocity(),actor.getMaxContactImpulse());\n    };\n    reportSettings(\"before\",*body);\n    if (cap > 0.f) body->setMaxDepenetrationVelocity(cap);\n    reportSettings(\"plate\",*body);\n    reportSettings(\"jaw7\",j7->getChildArticulationLink());\n    reportSettings(\"jaw8\",j8->getChildArticulationLink());\n    std::printf(\"CAP_REQUEST %.9g\\n\",cap);\n    inspectGrasp(-1);\n",
+   [
+    139,
+    145
+   ],
+   "      if (frame>=129 && frame<=169) inspectGrasp(frame);\n",
+   [
+    145,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "d59696c868af0d4533a1bd105e0c1dc26e06c68c87407874012add9ac96b41fe": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    62
+   ],
+   "    auto tipactor = static_cast<PxRigidActor *>(get(h,\"/World/Tip\",OVPHYSX_PHYSX_TYPE_ACTOR));\n    auto tip = tipactor ? tipactor->is<PxRigidDynamic>() : nullptr;\n    if (!scene || !body || !tip) {rc=1;goto cleanup;}\n",
+   [
+    91,
+    94
+   ],
+   "    std::printf(\"MASS %.8f toleranceLength=%.8f\\n\",body->getMass(),scene->getPhysics().getTolerancesScale().length);\n    body->setGlobalPose(PxTransform(PxVec3(.013f,-.047f,.25f),PxQuat(PxIdentity)));\n    tip->setGlobalPose(PxTransform(PxVec3(.1656382977962494f,.07263630628585815f,.3026013076305389f),\n      PxQuat(.4493970274925232f,.2191855758428574f,-.4163577854633331f,.7593722343444824f)));\n    for (PxRigidDynamic* rb : {body,tip}) {\n      rb->setLinearVelocity(PxVec3(0)); rb->setAngularVelocity(PxVec3(0)); rb->wakeUp();\n      PxShape* sh=nullptr;\n      if (rb->getShapes(&sh,1)!=1) {rc=1;goto cleanup;}\n      sh->setContactOffset(.00055556f); sh->setRestOffset(0.f);\n",
+   [
+    107,
+    108
+   ],
+   "    if(std::strstr(argv[1],\"_moving.usda\"))\n       tip->setLinearVelocity(-.020f*PxVec3(.55f,.23f,1.f).getNormalized());\n    shapes(body,\"Object\"); shapes(tip,\"Tip\");\n    inspectBody(\"plate\",*body,-1);\n    inspectBody(\"tip\",*tip,-1);\n",
+   [
+    137,
+    145
+   ],
+   "      inspectBody(\"plate\",*body,frame); inspectBody(\"tip\",*tip,frame);\n",
+   [
+    145,
+    171
+   ],
+   "                  v.y, v.z, w.magnitude(), pose.q.x, pose.q.y, np, frameMin);\n",
+   [
+    173,
+    197
+   ]
+  ]
+ },
+ "e82fdef1cdcc45c0e17881b6f6a189ce7b50a9660b91e3b3a119e400bf29960d": {
+  "base": "plate_10p00mm.usda",
+  "commands": [
+   [
+    0,
+    21
+   ],
+   "    def Xform \"Tip\" (\n        apiSchemas = [\"PhysicsRigidBodyAPI\", \"PhysicsMassAPI\", \"PhysxRigidBodyAPI\", \"PhysxContactReportAPI\"]\n    )\n",
+   [
+    22,
+    23
+   ],
+   "        float physics:mass = 0.0265\n        custom float physxContactReport:threshold = 0\n        custom bool physxRigidBody:disableGravity = 1\n        custom int physxRigidBody:solverPositionIterationCount = 64\n        custom int physxRigidBody:solverVelocityIterationCount = 1\n        double3 xformOp:translate = (0, 0, 11)\n        uniform token[] xformOpOrder = [\"xformOp:translate\"]\n\n        def Mesh \"collider\" (\n            apiSchemas = [\"PhysicsCollisionAPI\", \"PhysicsMeshCollisionAPI\", \"PhysxCollisionAPI\", \"PhysxConvexHullCollisionAPI\"]\n",
+   [
+    25,
+    27
+   ],
+   "            int[] faceVertexCounts = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]\n            int[] faceVertexIndices = [0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]\n            uniform token physics:approximation = \"convexHull\"\n            bool physics:collisionEnabled = 1\n",
+   [
+    34,
+    35
+   ],
+   "            custom float physxCollision:restOffset = 0\n            custom float physxCollision:contactOffset = 0.00055556\n            point3f[] points = [(-0.03825, -0.028, -0.01225), (0.03825, -0.028, -0.01225), (0.03825, 0.028, -0.01225), (-0.03825, 0.028, -0.01225), (-0.03825, -0.028, 0.01225), (0.03825, -0.028, 0.01225), (0.03825, 0.028, 0.01225), (-0.03825, 0.028, 0.01225)]\n            color3f[] primvars:displayColor = [(0.8, 0.6, 0.2)]\n            uniform token subdivisionScheme = \"none\"\n",
+   [
+    165,
+    167
+   ],
+   [
+    168,
+    190
+   ],
+   "            custom float physxCollision:contactOffset = 0.00055556\n            point3f[] points = [(-0.151, -0.1065, -0.005), (0.151, -0.1065, -0.005), (0.151, 0.1065, -0.005), (-0.151, 0.1065, -0.005), (-0.151, -0.1065, 0.005), (0.151, -0.1065, 0.005), (0.151, 0.1065, 0.005), (-0.151, 0.1065, 0.005)]\n",
+   [
+    191,
+    196
+   ]
+  ]
+ },
+ "65d76f88bda7e385ed96db9b3e216a992fe8d4bc463b23c209f31d6490a14053": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    inspectGrasp(-1);\n",
+   [
+    139,
+    145
+   ],
+   "      if (frame>=129 && frame<=169) inspectGrasp(frame);\n",
+   [
+    145,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "2148dff7e08d3b7fb2edeed3904bc2d029dcbfdd2d602b4121acf1787f60e38f": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    197
+   ]
+  ]
+ },
+ "edf175cd59bb7a0162f71a0a94acaa2545c2c7e63ef8c796183a73e0e2bb716d": {
+  "base": "plate_10p00mm.usda",
+  "commands": [
+   [
+    0,
+    197
+   ]
+  ]
+ },
+ "5e409e5470cf52562cfd7508b613f2346906275a5e01f4f4b718033e66162d47": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    47
+   ],
+   "  int us=0; float dx=0,dy=0; bool dry=false;\n  if(std::strstr(argv[1],\"nominal_4000_moving.usda\")) {us=4000; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_2000_moving.usda\")) {us=2000; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_1000_moving.usda\")) {us=1000; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_500_moving.usda\")) {us=500; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_250_moving.usda\")) {us=250; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_125_moving.usda\")) {us=125; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"plusX_4000_moving.usda\")) {us=4000; dx=float(0.0001); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"minusX_4000_moving.usda\")) {us=4000; dx=float(-0.0001); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"plateFace_4000_moving.usda\")) {us=4000; dx=float(-0.001); dy=float(-0.001); dry=false;}\n  if(std::strstr(argv[1],\"plusX_250_moving.usda\")) {us=250; dx=float(0.0001); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"minusX_250_moving.usda\")) {us=250; dx=float(-0.0001); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"plateFace_250_moving.usda\")) {us=250; dx=float(-0.001); dy=float(-0.001); dry=false;}\n  if(std::strstr(argv[1],\"dryCorner_4000_moving.usda\")) {us=4000; dx=float(0.0); dy=float(0.0); dry=true;}\n  if(std::strstr(argv[1],\"dryFlat_4000_moving.usda\")) {us=4000; dx=float(-0.001); dy=float(-0.001); dry=true;}\n  if(std::strstr(argv[1],\"dryCorner_500_moving.usda\")) {us=500; dx=float(0.0); dy=float(0.0); dry=true;}\n  if(std::strstr(argv[1],\"dryFlat_500_moving.usda\")) {us=500; dx=float(-0.001); dy=float(-0.001); dry=true;}\n  if(std::strstr(argv[1],\"dryCorner_125_moving.usda\")) {us=125; dx=float(0.0); dy=float(0.0); dry=true;}\n  if(std::strstr(argv[1],\"dryFlat_125_moving.usda\")) {us=125; dx=float(-0.001); dy=float(-0.001); dry=true;}\n  if(!us) return 4;\n  const float stepTime=float(double(us)*.000001);\n",
+   [
+    47,
+    62
+   ],
+   "    auto tipactor = static_cast<PxRigidActor *>(get(h,\"/World/Tip\",OVPHYSX_PHYSX_TYPE_ACTOR));\n    auto tip = tipactor ? tipactor->is<PxRigidDynamic>() : nullptr;\n    if (!scene || !body || !tip) {rc=1;goto cleanup;}\n    std::printf(\"GPU enabled=%d broadphase=%d dt=%.6f solver=%d\\n\",\n                bool(scene->getFlags() & PxSceneFlag::eENABLE_GPU_DYNAMICS),\n                (int)scene->getBroadPhaseType(), double(us)*1e-6, (int)scene->getSolverType());\n    std::printf(\"MASS %.8f toleranceLength=%.8f\\n\",body->getMass(),scene->getPhysics().getTolerancesScale().length);\n    body->setGlobalPose(PxTransform(PxVec3(.013f,-.047f,.25f),PxQuat(PxIdentity)));\n    tip->setGlobalPose(PxTransform(PxVec3(.1656382977962494f,.07263630628585815f,.3026013076305389f),\n      PxQuat(.4493970274925232f,.2191855758428574f,-.4163577854633331f,.7593722343444824f)));\n    if(dx!=0 || dy!=0) {\n      PxTransform initial=tip->getGlobalPose();\n      initial.p+=PxVec3(dx,dy,0); tip->setGlobalPose(initial);\n",
+   [
+    72,
+    73
+   ],
+   "    std::printf(\"IMPACT %d %.9g %.9g %d bounce=%.9g frictionOffset=%.9g corr=%.9g\\n\",us,dx,dy,int(dry),\n      scene->getBounceThresholdVelocity(),scene->getFrictionOffsetThreshold(),scene->getFrictionCorrelationDistance());\n    for (PxRigidDynamic* rb : {body,tip}) {\n      rb->setLinearVelocity(PxVec3(0)); rb->setAngularVelocity(PxVec3(0)); rb->wakeUp();\n      PxShape* sh=nullptr;\n      if (rb->getShapes(&sh,1)!=1) {rc=1;goto cleanup;}\n      PxMaterial* mat=nullptr;\n      if(sh->getMaterials(&mat,1)!=1) {rc=1;goto cleanup;}\n      if(dry) {mat->setStaticFriction(0); mat->setDynamicFriction(0); mat->setRestitution(0);\n               rb->setLinearDamping(0); rb->setAngularDamping(0);}\n      std::printf(\"MATERIAL %s stat=%.9g dyn=%.9g rest=%.9g linear=%.9g angular=%.9g\\n\",\n        rb==body?\"plate\":\"tip\",mat->getStaticFriction(),mat->getDynamicFriction(),mat->getRestitution(),\n        rb->getLinearDamping(),rb->getAngularDamping());\n      sh->setContactOffset(.00055556f); sh->setRestOffset(0.f);\n",
+   [
+    107,
+    108
+   ],
+   "    if(std::strstr(argv[1],\"_moving.usda\"))\n       tip->setLinearVelocity(-.020f*PxVec3(.55f,.23f,1.f).getNormalized());\n    shapes(body,\"Object\"); shapes(tip,\"Tip\");\n    inspectBody(\"plate\",*body,-1);\n    inspectBody(\"tip\",*tip,-1);\n",
+   [
+    137,
+    141
+   ],
+   "      if (!check(ovphysx_step_sync(h, stepTime), \"step\")) {\n",
+   [
+    142,
+    145
+   ],
+   "      inspectBody(\"plate\",*body,frame); inspectBody(\"tip\",*tip,frame);\n",
+   [
+    145,
+    167
+   ],
+   "                  \"{\\\"frame\\\":%d,\\\"t\\\":%.6f,\\\"position\\\":[%.8f,%.8f,%.8f],\"\n",
+   [
+    168,
+    170
+   ],
+   "                  frame, (frame + 1) * double(us)*1e-6, pose.p.x, pose.p.y, pose.p.z, v.x,\n                  v.y, v.z, w.magnitude(), pose.q.x, pose.q.y, np, frameMin);\n      if (first >= 0 && frame <= first + 260) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "395f67485a1ea97fc0e3c5195bd20c1d1623bb3c1f03550115af0b4ae18e13dd": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "7d238cfe1f18a33445a2909c0d96bc2058fdcb17bbea7fd3d00ece1ca20860ce": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    137
+   ],
+   "    const char* startFrame=std::getenv(\"PX577_START\");\n    const int from=startFrame ? std::atoi(startFrame):0;\n    float a[17]={};\n    switch (from) {\n      case 137: { const unsigned u[17]={0x3b980081u,0x39afdce9u,0x3e8031adu,0x3c60bcdbu,0xbf346b1bu,0x3c6e5201u,0x3f358bcfu,0x3f060386u,0x3d997bf3u,0x3d75869du,0xbeae36c9u,0xc17ab18du,0x41072a5au,0x3bc4cfc8u,0xbbc4f850u,0xbe03c5f6u,0x3e03c5f5u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 138: { const unsigned u[17]={0x3be14eeeu,0x3a742100u,0x3e808fd7u,0x3cc7a235u,0xbf3a225au,0x3cdce14du,0x3f2f825eu,0x3f060387u,0x3d997bf1u,0x3d7586a0u,0xbf04951cu,0xc17a2c6du,0x41082706u,0x3bc2fd51u,0xbbc2fc3bu,0xbd018960u,0x3d018960u}; std::memcpy(a,u,sizeof(a)); break; }\n      default: std::fprintf(stderr,\"Missing PX577_START 137/138\\n\"); return 2;\n    }\n    const char* test=std::getenv(\"PX577_WINDOW\");\n    const int slice=test ? std::atoi(test) : 250;\n    if (from!=137 || (slice!=250 && slice!=125 && slice!=74 && slice!=50 && slice!=25 && slice!=10 && slice!=5)) return 2;\n    int elapsed=0;\n    std::printf(\"RESTART %d\\n\",from);\n    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);\n    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);\n    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);\n    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));\n    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));\n    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));\n    body->wakeUp();\n",
+   [
+    137,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    inspectGrasp(-1);\n",
+   [
+    139,
+    141
+   ],
+   "      const char *val=std::getenv(\"PX577_LEVEL\");\n      const int mode=val?std::atoi(val):0;\n      if(mode<0 || mode>12 || slice!=5)return 2;\n      if(elapsed==835) {\n        const float limits[]={3.f,.1f,.5f,1.f,1.5f,2.f,2.5f,3.5f,3.f,3.f,3.f,3.f,.1f};\n        for(int phase=0;phase<2;phase++) {\n          if(phase==1) {\n            body->setMaxDepenetrationVelocity(limits[mode]);\n            body->setMaxContactImpulse(body->getMaxContactImpulse());\n            if(mode>=8) {\n              auto drive=j7->getDriveParams(axis7);\n              if(mode==9 || mode==11 || mode==12) {\n                drive.stiffness=0.f; drive.damping=0.f; drive.maxForce=0.f;\n              }\n              j7->setDriveParams(axis7,drive);\n              const float vlim=(mode==10 || mode==11 || mode==12)?100.f:.1f;\n              j7->setMaxJointVelocity(vlim); j8->setMaxJointVelocity(vlim);\n            }\n          }\n          auto drive=j7->getDriveParams(axis7);\n          std::printf(\"LEVEL %d %d %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %d\\n\",mode,phase,body->getMaxDepenetrationVelocity(),drive.stiffness,drive.damping,drive.maxForce,j7->getMaxJointVelocity(),j8->getMaxJointVelocity(),j7->getChildArticulationLink().getCfmScale(),j8->getChildArticulationLink().getCfmScale(),int(bool(scene->getFlags() & PxSceneFlag::eSOLVE_ARTICULATION_CONTACT_LAST)));\n        }\n      }\n      if(frame==23 && std::getenv(\"PX577_SHORT\")) break;\n      // Identical 3 x 250 us into the approach. Vary only [750,1000) us.\n      int us=elapsed<12000 ? 250 : 4000;\n      if (elapsed>=750 && elapsed<1000)\n        us = (slice==74) ? (elapsed==750 ? 74 : 176) : slice;\n      std::printf(\"INTERVAL %d %d %d\\n\",frame,elapsed,us);\n      std::fflush(stdout);\n      elapsed+=us;\n      if (!check(ovphysx_step_sync(h, float(us)/1000000.f), \"step\")) {\n",
+   [
+    142,
+    145
+   ],
+   "      std::printf(\"ENDSTEP %d\\n\",frame); std::fflush(stdout);\n      if (frame<=100) inspectGrasp(frame);\n",
+   [
+    145,
+    167
+   ],
+   "                  \"{\\\"frame\\\":%d,\\\"t\\\":%.6f,\\\"position\\\":[%.8f,%.8f,%.8f],\"\n",
+   [
+    168,
+    170
+   ],
+   "                  frame, elapsed/1000000., pose.p.x, pose.p.y, pose.p.z, v.x,\n",
+   [
+    171,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "87a12b3d289f57fede9112f6d0a7d2211e1fbbe22e927b42518117182644b423": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    62
+   ],
+   "    auto tipactor = static_cast<PxRigidActor *>(get(h,\"/World/Tip\",OVPHYSX_PHYSX_TYPE_ACTOR));\n    auto tip = tipactor ? tipactor->is<PxRigidDynamic>() : nullptr;\n    if (!scene || !body || !tip) {rc=1;goto cleanup;}\n",
+   [
+    91,
+    94
+   ],
+   "    std::printf(\"MASS %.8f toleranceLength=%.8f\\n\",body->getMass(),scene->getPhysics().getTolerancesScale().length);\n    body->setGlobalPose(PxTransform(PxIdentity));\n    tip->setGlobalPose(PxTransform(PxVec3(.8f*.00599f,.6f*.00599f,0.f)));\n    for (PxRigidDynamic* rb : {body,tip}) {\n      rb->setLinearVelocity(PxVec3(0)); rb->setAngularVelocity(PxVec3(0)); rb->wakeUp();\n      PxShape* sh=nullptr;\n      if (rb->getShapes(&sh,1)!=1) {rc=1;goto cleanup;}\n      sh->setContactOffset(.00055556f); sh->setRestOffset(0.f);\n",
+   [
+    107,
+    108
+   ],
+   "\n    bool found=false, fixed=false;\n    float lever=0.f;\n    const float pressure=0.053f;\n    const PxVec3 axis(.8f,.6f,0.f);\n    const PxVec3 tangent(-.6f,.8f,0.f);\n        if(std::strstr(argv[1],\"edge_n3100.usda\")) {fixed=true; lever=-0.0031f; found=true;}\n    if(std::strstr(argv[1],\"edge_n3050.usda\")) {fixed=true; lever=-0.00305f; found=true;}\n    if(std::strstr(argv[1],\"edge_n3010.usda\")) {fixed=true; lever=-0.00301f; found=true;}\n    if(std::strstr(argv[1],\"edge_n3000.usda\")) {fixed=true; lever=-0.003f; found=true;}\n    if(std::strstr(argv[1],\"edge_n2990.usda\")) {fixed=true; lever=-0.00299f; found=true;}\n    if(std::strstr(argv[1],\"edge_n2950.usda\")) {fixed=true; lever=-0.00295f; found=true;}\n    if(std::strstr(argv[1],\"edge_n2900.usda\")) {fixed=true; lever=-0.0029f; found=true;}\n    if(std::strstr(argv[1],\"edge_n10.usda\")) {fixed=true; lever=-1e-05f; found=true;}\n    if(std::strstr(argv[1],\"edge_p10.usda\")) {fixed=true; lever=1e-05f; found=true;}\n    if(!found) {rc=4; goto cleanup;}\n    if(fixed) {\n      for(PxRigidDynamic* rb : {body,tip}) {\n        PxShape* sh=nullptr; PxMaterial* mat=nullptr;\n        if(rb->getShapes(&sh,1)!=1 || sh->getMaterials(&mat,1)!=1) {rc=5;goto cleanup;}\n        mat->setDynamicFriction(0.f); mat->setStaticFriction(0.f); mat->setRestitution(0.f);\n        rb->setLinearDamping(0.f); rb->setAngularDamping(0.f);\n      }\n      body->setRigidBodyFlag(PxRigidBodyFlag::eKINEMATIC,true);\n      body->setKinematicTarget(body->getGlobalPose());\n",
+   [
+    112,
+    113
+   ],
+   "    tip->setLinearVelocity(-.020f*axis.getNormalized());\n    std::printf(\"SUPPORT fixed=%d lever=%.10g normal=%.10g torque=%.10g start=12 end=36\\n\",\n                int(bool(body->getRigidBodyFlags() & PxRigidBodyFlag::eKINEMATIC)),lever,pressure,-lever*pressure);\n    for(PxRigidDynamic* rb : {body,tip}) {\n      PxShape* sh=nullptr; PxMaterial* mat=nullptr;\n      if(rb->getShapes(&sh,1)!=1 || sh->getMaterials(&mat,1)!=1) {rc=6;goto cleanup;}\n      std::printf(\"MAT %s %.10g %.10g %.10g %.10g %.10g\\n\",rb==body?\"plate\":\"tip\",\n                  mat->getStaticFriction(),mat->getDynamicFriction(),mat->getRestitution(),\n                  rb->getLinearDamping(),rb->getAngularDamping());\n    }\n    shapes(body,\"Object\"); shapes(tip,\"Tip\");\n    inspectBody(\"plate\",*body,-1);\n    inspectBody(\"tip\",*tip,-1);\n",
+   [
+    137,
+    141
+   ],
+   "      if (frame>=12 && frame<37) {\n        tip->addForce(-pressure*axis,PxForceMode::eFORCE,true);\n        tip->addTorque((-lever*pressure)*tangent,PxForceMode::eFORCE,true);\n      }\n",
+   [
+    141,
+    145
+   ],
+   "      inspectBody(\"plate\",*body,frame); inspectBody(\"tip\",*tip,frame);\n",
+   [
+    145,
+    159
+   ],
+   "      for (uint32_t k=0;k<np;++k) {\n        const auto& point=pts[k];\n        std::printf(\"REACTION %d %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g\\n\",\n          frame,point.position[0],point.position[1],point.position[2],\n          point.normal[0],point.normal[1],point.normal[2],\n          point.impulse[0],point.impulse[1],point.impulse[2],point.separation);\n      }\n",
+   [
+    159,
+    171
+   ],
+   "                  v.y, v.z, w.magnitude(), pose.q.x, pose.q.y, np, frameMin);\n",
+   [
+    173,
+    197
+   ]
+  ]
+ },
+ "61885d7ffb00f7b7f9f8a4fb3be8ed2ed38b4bbabbe0e35b19d7694dc53a5ab6": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    inspectGrasp(-1);\n    // Diagnostic getters only. All state, contacts, timesteps and target commands are unchanged.\n    {\n      const auto sf=scene->getFlags();\n      PxU32 ap=0, av=0, bp=0, bv=0;\n      art->getSolverIterationCounts(ap,av);\n      body->getSolverIterationCounts(bp,bv);\n      std::printf(\"LIVE scene gpu=%d pcm=%d ccd=%d fixed=%d artP=%u artV=%u plateP=%u plateV=%u bounce=%.9g corr=%.9g\\n\",\n       int(sf.isSet(PxSceneFlag::eENABLE_GPU_DYNAMICS)),int(sf.isSet(PxSceneFlag::eENABLE_PCM)),int(sf.isSet(PxSceneFlag::eENABLE_CCD)),\n       int(art->getArticulationFlags().isSet(PxArticulationFlag::eFIX_BASE)),ap,av,bp,bv,scene->getBounceThresholdVelocity(),scene->getFrictionCorrelationDistance());\n      auto live = [](const char* name, PxRigidBody& b) {\n        const auto f=b.getRigidBodyFlags();\n        PxShape* shape=nullptr; b.getShapes(&shape,1);\n        if(shape) std::printf(\"LIVE %s sweep=%d speculative=%d kin=%d mass=%.9g linearDamp=%.9g angularDamp=%.9g cap=%.9g maxJ=%.9g offset=%.9g rest=%.9g\\n\",\n          name,int(f.isSet(PxRigidBodyFlag::eENABLE_CCD)),int(f.isSet(PxRigidBodyFlag::eENABLE_SPECULATIVE_CCD)),int(f.isSet(PxRigidBodyFlag::eKINEMATIC)),\n          b.getMass(),b.getLinearDamping(),b.getAngularDamping(),b.getMaxDepenetrationVelocity(),b.getMaxContactImpulse(),shape->getContactOffset(),shape->getRestOffset());\n      };\n      live(\"plate\",*body);\n      live(\"link7\",j7->getChildArticulationLink());\n      live(\"link8\",j8->getChildArticulationLink());\n    }\n",
+   [
+    139,
+    141
+   ],
+   "      std::printf(\"OPEN577 %d\\n\",frame); std::fflush(stdout);\n",
+   [
+    141,
+    145
+   ],
+   "      if (frame>=129 && frame<=169) inspectGrasp(frame);\n      std::printf(\"CLOSE577 %d\\n\",frame); std::fflush(stdout);\n",
+   [
+    145,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "8866101c76c7bafcb2050ca1c5678470bdd3d5268eaf183eaf05adf01c882498": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    137
+   ],
+   "    const char* startFrame=std::getenv(\"PX577_START\");\n    const int from=startFrame ? std::atoi(startFrame):0;\n    float a[17]={};\n    switch (from) {\n      case 135: { const unsigned u[17]={0x3be56041u,0x00000000u,0x3e800000u,0x00000000u,0xbf3504f3u,0x00000000u,0x3f3504f3u,0x00000000u,0x00000000u,0x00000000u,0x00000000u,0x00000000u,0x00000000u,0x3bc453b0u,0xbbc453a6u,0xbcf63973u,0x3cf63973u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 136: { const unsigned u[17]={0x3b6d8f74u,0x37d0e7c0u,0x3e7fe6a8u,0x3bba5f12u,0xbf3092aeu,0x3bb8339au,0x3f395906u,0xbf88bba4u,0xbc705185u,0x3da4a175u,0xbccfe86au,0x41762f33u,0x40565f49u,0x3bb619bcu,0xbbb5e7cau,0x3e03f9d0u,0xbe03f9d0u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 139: { const unsigned u[17]={0x3c198ea9u,0x3ad7ac51u,0x3e81035au,0x3d0e000fu,0xbf3ffaf6u,0x3d1d77a9u,0x3f28d4c0u,0x3f060384u,0x3d997beeu,0x3d75868fu,0xbf33b63eu,0xc179ab70u,0x41091492u,0x3bbe5dabu,0xbbbe69cau,0xbc01478cu,0x3c01478cu}; std::memcpy(a,u,sizeof(a)); break; }\n      default: std::fprintf(stderr,\"Missing PX577_START 135/136/139\\n\"); return 2;\n    }\n    std::printf(\"RESTART %d\\n\",from);\n    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);\n    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);\n    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);\n    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));\n    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));\n    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));\n    body->wakeUp();\n",
+   [
+    137,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    // Use only the existing public per-body depenetration speed control on the plate.\n    const char* limitText = std::getenv(\"PX577_CAP\");\n    const PxReal cap = limitText ? PxReal(std::atof(limitText)) : 0.0f;\n    auto reportSettings = [&](const char* name, const PxRigidBody& actor) {\n      std::printf(\"LIMIT %s maxDepen=%.9g maxImpulse=%.9g\\n\", name,\n        actor.getMaxDepenetrationVelocity(),actor.getMaxContactImpulse());\n    };\n    reportSettings(\"before\",*body);\n    if (cap > 0.f) body->setMaxDepenetrationVelocity(cap);\n    reportSettings(\"plate\",*body);\n    reportSettings(\"jaw7\",j7->getChildArticulationLink());\n    reportSettings(\"jaw8\",j8->getChildArticulationLink());\n    std::printf(\"CAP_REQUEST %.9g\\n\",cap);\n    inspectGrasp(-1);\n    // Diagnostic getters only. All state, contacts, timesteps and target commands are unchanged.\n    {\n      const auto sf=scene->getFlags();\n      PxU32 ap=0, av=0, bp=0, bv=0;\n      art->getSolverIterationCounts(ap,av);\n      body->getSolverIterationCounts(bp,bv);\n      std::printf(\"LIVE scene gpu=%d pcm=%d ccd=%d fixed=%d artP=%u artV=%u plateP=%u plateV=%u bounce=%.9g corr=%.9g\\n\",\n       int(sf.isSet(PxSceneFlag::eENABLE_GPU_DYNAMICS)),int(sf.isSet(PxSceneFlag::eENABLE_PCM)),int(sf.isSet(PxSceneFlag::eENABLE_CCD)),\n       int(art->getArticulationFlags().isSet(PxArticulationFlag::eFIX_BASE)),ap,av,bp,bv,scene->getBounceThresholdVelocity(),scene->getFrictionCorrelationDistance());\n      auto live = [](const char* name, PxRigidBody& b) {\n        const auto f=b.getRigidBodyFlags();\n        PxShape* shape=nullptr; b.getShapes(&shape,1);\n        if(shape) std::printf(\"LIVE %s sweep=%d speculative=%d kin=%d mass=%.9g linearDamp=%.9g angularDamp=%.9g cap=%.9g maxJ=%.9g offset=%.9g rest=%.9g\\n\",\n          name,int(f.isSet(PxRigidBodyFlag::eENABLE_CCD)),int(f.isSet(PxRigidBodyFlag::eENABLE_SPECULATIVE_CCD)),int(f.isSet(PxRigidBodyFlag::eKINEMATIC)),\n          b.getMass(),b.getLinearDamping(),b.getAngularDamping(),b.getMaxDepenetrationVelocity(),b.getMaxContactImpulse(),shape->getContactOffset(),shape->getRestOffset());\n      };\n      live(\"plate\",*body);\n      live(\"link7\",j7->getChildArticulationLink());\n      live(\"link8\",j8->getChildArticulationLink());\n    }\n",
+   [
+    139,
+    141
+   ],
+   "      std::printf(\"OPEN577 %d\\n\",frame); std::fflush(stdout);\n",
+   [
+    141,
+    145
+   ],
+   "      if (frame<=30) inspectGrasp(frame);\n      std::printf(\"CLOSE577 %d\\n\",frame); std::fflush(stdout);\n",
+   [
+    145,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "3581d505166b2cfc13e489b1b58aad0700dde6a049068f77c97fdb02ff76af82": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    137
+   ],
+   "    const char* startFrame=std::getenv(\"PX577_START\");\n    const int from=startFrame ? std::atoi(startFrame):0;\n    float a[17]={};\n    switch (from) {\n      case 137: { const unsigned u[17]={0x3b980081u,0x39afdce9u,0x3e8031adu,0x3c60bcdbu,0xbf346b1bu,0x3c6e5201u,0x3f358bcfu,0x3f060386u,0x3d997bf3u,0x3d75869du,0xbeae36c9u,0xc17ab18du,0x41072a5au,0x3bc4cfc8u,0xbbc4f850u,0xbe03c5f6u,0x3e03c5f5u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 138: { const unsigned u[17]={0x3be14eeeu,0x3a742100u,0x3e808fd7u,0x3cc7a235u,0xbf3a225au,0x3cdce14du,0x3f2f825eu,0x3f060387u,0x3d997bf1u,0x3d7586a0u,0xbf04951cu,0xc17a2c6du,0x41082706u,0x3bc2fd51u,0xbbc2fc3bu,0xbd018960u,0x3d018960u}; std::memcpy(a,u,sizeof(a)); break; }\n      default: std::fprintf(stderr,\"Missing PX577_START 137/138\\n\"); return 2;\n    }\n    const char* test=std::getenv(\"PX577_WINDOW\");\n    const int slice=test ? std::atoi(test) : 250;\n    if (from!=137 || (slice!=250 && slice!=125 && slice!=74 && slice!=50 && slice!=25 && slice!=10 && slice!=5)) return 2;\n    int elapsed=0;\n    std::printf(\"RESTART %d\\n\",from);\n    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);\n    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);\n    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);\n    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));\n    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));\n    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));\n    body->wakeUp();\n",
+   [
+    137,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    inspectGrasp(-1);\n    // Diagnostic getters only. All state, contacts, timesteps and target commands are unchanged.\n    {\n      const auto sf=scene->getFlags();\n      PxU32 ap=0, av=0, bp=0, bv=0;\n      art->getSolverIterationCounts(ap,av);\n      body->getSolverIterationCounts(bp,bv);\n      std::printf(\"LIVE scene gpu=%d pcm=%d ccd=%d fixed=%d artP=%u artV=%u plateP=%u plateV=%u bounce=%.9g corr=%.9g\\n\",\n       int(sf.isSet(PxSceneFlag::eENABLE_GPU_DYNAMICS)),int(sf.isSet(PxSceneFlag::eENABLE_PCM)),int(sf.isSet(PxSceneFlag::eENABLE_CCD)),\n       int(art->getArticulationFlags().isSet(PxArticulationFlag::eFIX_BASE)),ap,av,bp,bv,scene->getBounceThresholdVelocity(),scene->getFrictionCorrelationDistance());\n      auto live = [](const char* name, PxRigidBody& b) {\n        const auto f=b.getRigidBodyFlags();\n        PxShape* shape=nullptr; b.getShapes(&shape,1);\n        if(shape) std::printf(\"LIVE %s sweep=%d speculative=%d kin=%d mass=%.9g linearDamp=%.9g angularDamp=%.9g cap=%.9g maxJ=%.9g offset=%.9g rest=%.9g\\n\",\n          name,int(f.isSet(PxRigidBodyFlag::eENABLE_CCD)),int(f.isSet(PxRigidBodyFlag::eENABLE_SPECULATIVE_CCD)),int(f.isSet(PxRigidBodyFlag::eKINEMATIC)),\n          b.getMass(),b.getLinearDamping(),b.getAngularDamping(),b.getMaxDepenetrationVelocity(),b.getMaxContactImpulse(),shape->getContactOffset(),shape->getRestOffset());\n      };\n      live(\"plate\",*body);\n      live(\"link7\",j7->getChildArticulationLink());\n      live(\"link8\",j8->getChildArticulationLink());\n    }\n",
+   [
+    139,
+    141
+   ],
+   "      if (elapsed==830 || elapsed==835) {\n        const char *val=std::getenv(\"PX577_STICK\");\n        int mode=val ? std::atoi(val) : 0;\n        if(slice!=5 || mode<0 || mode>7) return 2;\n        int onset=mode>=5 ? 835 : 830;\n        int action=mode>=5 ? mode-3 : mode;\n        if(elapsed==onset) {\n          PxRigidBody *parts[3]={body,&j7->getChildArticulationLink(),&j8->getChildArticulationLink()};\n          PxMaterial *mats[3]={nullptr,nullptr,nullptr};\n          for(int k=0;k<3;k++){\n            PxShape *sh=nullptr;\n            if(parts[k]->getNbShapes()!=1 || parts[k]->getShapes(&sh,1)!=1 || sh->getMaterials(&mats[k],1)!=1) return 2;\n          }\n          for(int phase=0;phase<2;phase++){\n            if (phase==1) {\n              if(action==3 || action==4) body->setMaxDepenetrationVelocity(.1f);\n              for(auto mat:mats){\n                if(action==1 || action==4) mat->setRestitution(0.f);\n                if(action==2 || action==4) {mat->setStaticFriction(0.f); mat->setDynamicFriction(0.f);}\n              }\n            }\n            for(int k=0;k<3;k++){\n              auto mat=mats[k];\n              std::printf(\"STICK %d %d %d %d %.9g %.9g %.9g %.9g\\n\",mode,elapsed,phase,k,mat->getStaticFriction(),mat->getDynamicFriction(),mat->getRestitution(),parts[k]->getMaxDepenetrationVelocity());\n            }\n          }\n        }\n      }\n      // Identical 3 x 250 us into the approach. Vary only [750,1000) us.\n      int us=elapsed<12000 ? 250 : 4000;\n      if (elapsed>=750 && elapsed<1000)\n        us = (slice==74) ? (elapsed==750 ? 74 : 176) : slice;\n      std::printf(\"INTERVAL %d %d %d\\n\",frame,elapsed,us);\n      elapsed+=us;\n      std::printf(\"OPEN577 %d\\n\",frame); std::fflush(stdout);\n      if (!check(ovphysx_step_sync(h, float(us)/1000000.f), \"step\")) {\n",
+   [
+    142,
+    145
+   ],
+   "      if (frame<=100) inspectGrasp(frame);\n      std::printf(\"CLOSE577 %d\\n\",frame); std::fflush(stdout);\n",
+   [
+    145,
+    167
+   ],
+   "                  \"{\\\"frame\\\":%d,\\\"t\\\":%.6f,\\\"position\\\":[%.8f,%.8f,%.8f],\"\n",
+   [
+    168,
+    170
+   ],
+   "                  frame, elapsed/1000000., pose.p.x, pose.p.y, pose.p.z, v.x,\n",
+   [
+    171,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "cd0a3cb4d19a01f0a4c016850c41843628f1034200b7f9bae6e2cb3f6d05ca4c": {
+  "base": "plate_10p00mm.usda",
+  "commands": [
+   [
+    0,
+    55
+   ],
+   "            point3f physics:centerOfMass = (-0.012249999679625034, 0, -0.033250004053115845)\n",
+   [
+    55,
+    85
+   ],
+   "            point3f physics:centerOfMass = (0.012249999679625034, 0, -0.033250004053115845)\n",
+   [
+    85,
+    172
+   ],
+   "        point3f physics:centerOfMass = (0, 0, 0.0070000002160668373)\n            float physics:mass = 1.24\n",
+   [
+    173,
+    197
+   ]
+  ]
+ },
+ "963b4b55c90b99722512ec3100d90494e3e65d313725b03c34f8bf440afc9223": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    130
+   ],
+   "    if (std::strstr(argv[1],\"tiltY_m3_5.usda\")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_m0p25_5.usda\")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_m0p01_5.usda\")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_0p01_5.usda\")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_0p25_5.usda\")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_3_5.usda\")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_m3_5.usda\")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_m0p25_5.usda\")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_m0p01_5.usda\")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_0p01_5.usda\")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_0p25_5.usda\")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_3_5.usda\")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_m3_10.usda\")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_m0p25_10.usda\")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_m0p01_10.usda\")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_0p01_10.usda\")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_0p25_10.usda\")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_3_10.usda\")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_m3_10.usda\")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_m0p25_10.usda\")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_m0p01_10.usda\")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_0p01_10.usda\")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_0p25_10.usda\")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_3_10.usda\")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_m3_12.usda\")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_m0p25_12.usda\")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_m0p01_12.usda\")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_0p01_12.usda\")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_0p25_12.usda\")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltY_3_12.usda\")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_m3_12.usda\")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_m0p25_12.usda\")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_m0p01_12.usda\")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_0p01_12.usda\")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_0p25_12.usda\")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n    if (std::strstr(argv[1],\"tiltZ_3_12.usda\")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }\n",
+   [
+    130,
+    141
+   ],
+   "\n      if(frame==0 || (frame>=100 && frame<=142)) {\n        inspectBody(\"plate\",*body,frame-1);\n        inspectBody(\"left\",j7->getChildArticulationLink(),frame-1);\n        inspectBody(\"right\",j8->getChildArticulationLink(),frame-1);\n        std::printf(\"BITS %d joints qv %08x %08x %08x %08x\\n\",frame-1,\n          fp(j7->getJointPosition(axis7)),fp(j8->getJointPosition(axis8)),\n          fp(j7->getJointVelocity(axis7)),fp(j8->getJointVelocity(axis8)));\n      }\n\n      if (frame==310) j7->setDriveTarget(axis7, .05f);\n      if ((frame>=250 && frame<300) || (frame>=440 && frame<490))\n        body->addForce(PxVec3(0.f,0.f,0.10f),PxForceMode::eFORCE,true);\n",
+   [
+    141,
+    159
+   ],
+   "      double sumImpulse=0,peakImpulse=0; int leftCount=0,rightCount=0;\n      for (uint32_t k=0;k<np;k++) {\n        double imp=PxVec3(pts[k].impulse[0],pts[k].impulse[1],pts[k].impulse[2]).magnitude();\n        sumImpulse+=imp;\n        peakImpulse=std::max(peakImpulse,imp);\n        if (pts[k].normal[0] > .5f) ++leftCount;\n        if (pts[k].normal[0] < -.5f) ++rightCount;\n      }\n      std::printf(\"LOAD %d %.10g %.10g %d %d %.9g %.9g %.9g %.9g\\n\", frame,sumImpulse,peakImpulse,\n          leftCount,rightCount,pose.q.x,pose.q.y,pose.q.z,pose.q.w);\n",
+   [
+    159,
+    197
+   ]
+  ]
+ },
+ "5e35ca94f74c2359871420e11877269fd571e4f548bdab9286eddbdc8820ef2f": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    62
+   ],
+   "    auto tipactor = static_cast<PxRigidActor *>(get(h,\"/World/Tip\",OVPHYSX_PHYSX_TYPE_ACTOR));\n    auto tip = tipactor ? tipactor->is<PxRigidDynamic>() : nullptr;\n    if (!scene || !body || !tip) {rc=1;goto cleanup;}\n",
+   [
+    91,
+    94
+   ],
+   "    std::printf(\"MASS %.8f toleranceLength=%.8f\\n\",body->getMass(),scene->getPhysics().getTolerancesScale().length);\n    body->setGlobalPose(PxTransform(PxVec3(0.013f,-0.047f,0.25f),PxQuat(0.2874024510383606f,-0.2015207707881927f,0.5296363830566406f,0.772188127040863f)));\n    if (std::strstr(argv[1],\"edge15713_tip_still.usda\")) tip->setGlobalPose(PxTransform(PxVec3(0.0495540015399456f,0.06569638848304749f,0.3984187841415405f),PxQuat(0.4952312707901001f,-0.2872807085514069f,0.3575692772865295f,0.7378076314926147f)));\n    else if (std::strstr(argv[1],\"edge15713_plate_still.usda\")) tip->setGlobalPose(PxTransform(PxVec3(0.0495540015399456f,0.06569638848304749f,0.3984187841415405f),PxQuat(0.4952312707901001f,-0.2872807085514069f,0.3575692772865295f,0.7378076314926147f)));\n    else if (std::strstr(argv[1],\"edge19169_tip_still.usda\")) tip->setGlobalPose(PxTransform(PxVec3(0.0495540015399456f,0.06569638848304749f,0.3984187841415405f),PxQuat(0.4952312707901001f,-0.2872807085514069f,0.3575692772865295f,0.7378076314926147f)));\n    else if (std::strstr(argv[1],\"edge19169_plate_still.usda\")) tip->setGlobalPose(PxTransform(PxVec3(0.0495540015399456f,0.06569638848304749f,0.3984187841415405f),PxQuat(0.4952312707901001f,-0.2872807085514069f,0.3575692772865295f,0.7378076314926147f)));\n    else if (std::strstr(argv[1],\"edge15905_tip_still.usda\")) tip->setGlobalPose(PxTransform(PxVec3(0.03900108858942986f,0.03430744633078575f,0.3891436755657196f),PxQuat(0.5330805778503418f,0.3739024996757507f,0.2342419475317001f,0.7219091057777405f)));\n    else if (std::strstr(argv[1],\"edge15905_plate_still.usda\")) tip->setGlobalPose(PxTransform(PxVec3(0.03900108858942986f,0.03430744633078575f,0.3891436755657196f),PxQuat(0.5330805778503418f,0.3739024996757507f,0.2342419475317001f,0.7219091057777405f)));\n    else {rc=4;goto cleanup;}\n    for (PxRigidDynamic* rb : {body,tip}) {\n      rb->setLinearVelocity(PxVec3(0)); rb->setAngularVelocity(PxVec3(0)); rb->wakeUp();\n      PxShape* sh=nullptr;\n      if (rb->getShapes(&sh,1)!=1) {rc=1;goto cleanup;}\n      sh->setContactOffset(.00055556f); sh->setRestOffset(0.f);\n",
+   [
+    107,
+    108
+   ],
+   "    shapes(body,\"Object\"); shapes(tip,\"Tip\");\n    inspectBody(\"plate\",*body,-1);\n    inspectBody(\"tip\",*tip,-1);\n",
+   [
+    137,
+    145
+   ],
+   "      inspectBody(\"plate\",*body,frame); inspectBody(\"tip\",*tip,frame);\n",
+   [
+    145,
+    171
+   ],
+   "                  v.y, v.z, w.magnitude(), pose.q.x, pose.q.y, np, frameMin);\n",
+   [
+    173,
+    197
+   ]
+  ]
+ },
+ "94e83c5893570925ac5491ec0ed5b15fb5b2ce0cee1272913c37358dd32fee54": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <thread>\n#include <chrono>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    47
+   ],
+   "  int us=0; float dx=0,dy=0; bool dry=false;\n  if(std::strstr(argv[1],\"nominal_4000_moving.usda\")) {us=4000; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_2000_moving.usda\")) {us=2000; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_1000_moving.usda\")) {us=1000; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_500_moving.usda\")) {us=500; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_250_moving.usda\")) {us=250; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"nominal_125_moving.usda\")) {us=125; dx=float(0.0); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"plusX_4000_moving.usda\")) {us=4000; dx=float(0.0001); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"minusX_4000_moving.usda\")) {us=4000; dx=float(-0.0001); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"plateFace_4000_moving.usda\")) {us=4000; dx=float(-0.001); dy=float(-0.001); dry=false;}\n  if(std::strstr(argv[1],\"plusX_250_moving.usda\")) {us=250; dx=float(0.0001); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"minusX_250_moving.usda\")) {us=250; dx=float(-0.0001); dy=float(0.0); dry=false;}\n  if(std::strstr(argv[1],\"plateFace_250_moving.usda\")) {us=250; dx=float(-0.001); dy=float(-0.001); dry=false;}\n  if(std::strstr(argv[1],\"dryCorner_4000_moving.usda\")) {us=4000; dx=float(0.0); dy=float(0.0); dry=true;}\n  if(std::strstr(argv[1],\"dryFlat_4000_moving.usda\")) {us=4000; dx=float(-0.001); dy=float(-0.001); dry=true;}\n  if(std::strstr(argv[1],\"dryCorner_500_moving.usda\")) {us=500; dx=float(0.0); dy=float(0.0); dry=true;}\n  if(std::strstr(argv[1],\"dryFlat_500_moving.usda\")) {us=500; dx=float(-0.001); dy=float(-0.001); dry=true;}\n  if(std::strstr(argv[1],\"dryCorner_125_moving.usda\")) {us=125; dx=float(0.0); dy=float(0.0); dry=true;}\n  if(std::strstr(argv[1],\"dryFlat_125_moving.usda\")) {us=125; dx=float(-0.001); dy=float(-0.001); dry=true;}\n  if(!us) return 4;\n  const float stepTime=float(double(us)*.000001);\n",
+   [
+    47,
+    62
+   ],
+   "    auto tipactor = static_cast<PxRigidActor *>(get(h,\"/World/Tip\",OVPHYSX_PHYSX_TYPE_ACTOR));\n    auto tip = tipactor ? tipactor->is<PxRigidDynamic>() : nullptr;\n    if (!scene || !body || !tip) {rc=1;goto cleanup;}\n    std::printf(\"GPU enabled=%d broadphase=%d dt=%.6f solver=%d\\n\",\n                bool(scene->getFlags() & PxSceneFlag::eENABLE_GPU_DYNAMICS),\n                (int)scene->getBroadPhaseType(), double(us)*1e-6, (int)scene->getSolverType());\n    std::printf(\"MASS %.8f toleranceLength=%.8f\\n\",body->getMass(),scene->getPhysics().getTolerancesScale().length);\n    body->setGlobalPose(PxTransform(PxVec3(.013f,-.047f,.25f),PxQuat(PxIdentity)));\n    tip->setGlobalPose(PxTransform(PxVec3(.1656382977962494f,.07263630628585815f,.3026013076305389f),\n      PxQuat(.4493970274925232f,.2191855758428574f,-.4163577854633331f,.7593722343444824f)));\n    if(dx!=0 || dy!=0) {\n      PxTransform initial=tip->getGlobalPose();\n      initial.p+=PxVec3(dx,dy,0); tip->setGlobalPose(initial);\n",
+   [
+    72,
+    73
+   ],
+   "    std::printf(\"IMPACT %d %.9g %.9g %d bounce=%.9g frictionOffset=%.9g corr=%.9g\\n\",us,dx,dy,int(dry),\n      scene->getBounceThresholdVelocity(),scene->getFrictionOffsetThreshold(),scene->getFrictionCorrelationDistance());\n    for (PxRigidDynamic* rb : {body,tip}) {\n      rb->setLinearVelocity(PxVec3(0)); rb->setAngularVelocity(PxVec3(0)); rb->wakeUp();\n      PxShape* sh=nullptr;\n      if (rb->getShapes(&sh,1)!=1) {rc=1;goto cleanup;}\n      PxMaterial* mat=nullptr;\n      if(sh->getMaterials(&mat,1)!=1) {rc=1;goto cleanup;}\n      if(dry) {mat->setStaticFriction(0); mat->setDynamicFriction(0); mat->setRestitution(0);\n               rb->setLinearDamping(0); rb->setAngularDamping(0);}\n      std::printf(\"MATERIAL %s stat=%.9g dyn=%.9g rest=%.9g linear=%.9g angular=%.9g\\n\",\n        rb==body?\"plate\":\"tip\",mat->getStaticFriction(),mat->getDynamicFriction(),mat->getRestitution(),\n        rb->getLinearDamping(),rb->getAngularDamping());\n      sh->setContactOffset(.00055556f); sh->setRestOffset(0.f);\n",
+   [
+    107,
+    108
+   ],
+   "    if(std::strstr(argv[1],\"_moving.usda\"))\n       tip->setLinearVelocity(-.020f*PxVec3(.55f,.23f,1.f).getNormalized());\n    shapes(body,\"Object\"); shapes(tip,\"Tip\");\n    inspectBody(\"plate\",*body,-1);\n    inspectBody(\"tip\",*tip,-1);\n",
+   [
+    137,
+    140
+   ],
+   "    const bool delayed = std::getenv(\"PX577_PAUSE\") != nullptr;\n    double padded=0.;\n",
+   [
+    140,
+    141
+   ],
+   "      if (delayed && frame < 64) {\n        auto mark=std::chrono::steady_clock::now();\n        std::this_thread::sleep_for(std::chrono::milliseconds(20));\n        padded+=std::chrono::duration<double>(std::chrono::steady_clock::now()-mark).count();\n      }\n      if(frame==64)std::printf(\"PACED %u %.9g\\n\",delayed?1u:0u,padded);\n      if (!check(ovphysx_step_sync(h, stepTime), \"step\")) {\n",
+   [
+    142,
+    145
+   ],
+   "      inspectBody(\"plate\",*body,frame); inspectBody(\"tip\",*tip,frame);\n",
+   [
+    145,
+    167
+   ],
+   "                  \"{\\\"frame\\\":%d,\\\"t\\\":%.6f,\\\"position\\\":[%.8f,%.8f,%.8f],\"\n",
+   [
+    168,
+    170
+   ],
+   "                  frame, (frame + 1) * double(us)*1e-6, pose.p.x, pose.p.y, pose.p.z, v.x,\n                  v.y, v.z, w.magnitude(), pose.q.x, pose.q.y, np, frameMin);\n      if (first >= 0 && frame <= first + 260) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "d6752f18ceec213d221ca844ff7bc769174638aafcbb89e6fbe64a6f7d56210a": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    137
+   ],
+   "    const char* startFrame=std::getenv(\"PX577_START\");\n    const int from=startFrame ? std::atoi(startFrame):0;\n    float a[17]={};\n    switch (from) {\n      case 137: { const unsigned u[17]={0x3b980081u,0x39afdce9u,0x3e8031adu,0x3c60bcdbu,0xbf346b1bu,0x3c6e5201u,0x3f358bcfu,0x3f060386u,0x3d997bf3u,0x3d75869du,0xbeae36c9u,0xc17ab18du,0x41072a5au,0x3bc4cfc8u,0xbbc4f850u,0xbe03c5f6u,0x3e03c5f5u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 138: { const unsigned u[17]={0x3be14eeeu,0x3a742100u,0x3e808fd7u,0x3cc7a235u,0xbf3a225au,0x3cdce14du,0x3f2f825eu,0x3f060387u,0x3d997bf1u,0x3d7586a0u,0xbf04951cu,0xc17a2c6du,0x41082706u,0x3bc2fd51u,0xbbc2fc3bu,0xbd018960u,0x3d018960u}; std::memcpy(a,u,sizeof(a)); break; }\n      default: std::fprintf(stderr,\"Missing PX577_START 137/138\\n\"); return 2;\n    }\n    const char* test=std::getenv(\"PX577_WINDOW\");\n    const int slice=test ? std::atoi(test) : 250;\n    if (from!=137 || (slice!=250 && slice!=125 && slice!=74 && slice!=50 && slice!=25 && slice!=10 && slice!=5)) return 2;\n    int elapsed=0;\n    std::printf(\"RESTART %d\\n\",from);\n    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);\n    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);\n    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);\n    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));\n    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));\n    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));\n    body->wakeUp();\n",
+   [
+    137,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    inspectGrasp(-1);\n",
+   [
+    139,
+    141
+   ],
+   "      const char *val=std::getenv(\"PX577_PASSES\");\n      const int mode=val?std::atoi(val):0;\n      if(mode<0 || mode>128 || slice!=5)return 2;\n      if(elapsed==835 || elapsed==840) {\n        for(int phase=0;phase<2;phase++) {\n          if(phase==1 && mode) body->setSolverIterationCounts(64,elapsed==835?PxU32(mode):1);\n          PxU32 bp,bv,ap,av;\n          body->getSolverIterationCounts(bp,bv);\n          art->getSolverIterationCounts(ap,av);\n          std::printf(\"PASSES %d %d %d %u %u %u %u\\n\",mode,elapsed,phase,bp,bv,ap,av);\n          if (bp!=64 || ap!=64 || av!=1 || (bv!=((mode && (elapsed==835)==(phase==1))?PxU32(mode):1))) return 7;\n        }\n      }\n      if(frame==23 && std::getenv(\"PX577_SHORT\")) break;\n      // Identical 3 x 250 us into the approach. Vary only [750,1000) us.\n      int us=elapsed<12000 ? 250 : 4000;\n      if (elapsed>=750 && elapsed<1000)\n        us = (slice==74) ? (elapsed==750 ? 74 : 176) : slice;\n      std::printf(\"INTERVAL %d %d %d\\n\",frame,elapsed,us);\n      std::fflush(stdout);\n      elapsed+=us;\n      if (!check(ovphysx_step_sync(h, float(us)/1000000.f), \"step\")) {\n",
+   [
+    142,
+    145
+   ],
+   "      std::printf(\"ENDSTEP %d\\n\",frame); std::fflush(stdout);\n      if (frame<=100) inspectGrasp(frame);\n",
+   [
+    145,
+    167
+   ],
+   "                  \"{\\\"frame\\\":%d,\\\"t\\\":%.6f,\\\"position\\\":[%.8f,%.8f,%.8f],\"\n",
+   [
+    168,
+    170
+   ],
+   "                  frame, elapsed/1000000., pose.p.x, pose.p.y, pose.p.z, v.x,\n",
+   [
+    171,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "bb8480248adcc4a36f2d4fbd7f24344c8eb2fd602989bf1912889d400a85a7dd": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    137
+   ],
+   "    const char* startFrame=std::getenv(\"PX577_START\");\n    const int from=startFrame ? std::atoi(startFrame):0;\n    float a[17]={};\n    switch (from) {\n      case 137: { const unsigned u[17]={0x3b980081u,0x39afdce9u,0x3e8031adu,0x3c60bcdbu,0xbf346b1bu,0x3c6e5201u,0x3f358bcfu,0x3f060386u,0x3d997bf3u,0x3d75869du,0xbeae36c9u,0xc17ab18du,0x41072a5au,0x3bc4cfc8u,0xbbc4f850u,0xbe03c5f6u,0x3e03c5f5u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 138: { const unsigned u[17]={0x3be14eeeu,0x3a742100u,0x3e808fd7u,0x3cc7a235u,0xbf3a225au,0x3cdce14du,0x3f2f825eu,0x3f060387u,0x3d997bf1u,0x3d7586a0u,0xbf04951cu,0xc17a2c6du,0x41082706u,0x3bc2fd51u,0xbbc2fc3bu,0xbd018960u,0x3d018960u}; std::memcpy(a,u,sizeof(a)); break; }\n      default: std::fprintf(stderr,\"Missing PX577_START 137/138\\n\"); return 2;\n    }\n    const char* test=std::getenv(\"PX577_WINDOW\");\n    const int slice=test ? std::atoi(test) : 250;\n    if (from!=137 || (slice!=250 && slice!=125 && slice!=74 && slice!=50 && slice!=25 && slice!=10 && slice!=5)) return 2;\n    int elapsed=0;\n    std::printf(\"RESTART %d\\n\",from);\n    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);\n    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);\n    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);\n    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));\n    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));\n    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));\n    body->wakeUp();\n",
+   [
+    137,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    inspectGrasp(-1);\n",
+   [
+    139,
+    141
+   ],
+   "      const char* val = std::getenv(\"PX577_PUSH\");\n      const int mode=val?std::atoi(val):0;\n      if(mode<0 || mode>8 || slice!=5)return 2;\n      const int onset = (mode>=4 && mode<=6) || mode==8 ? 835 : 830;\n      if(elapsed==onset) {\n        const int action=mode>=7?4:mode>=4?mode-3:mode;\n        for(int phase=0;phase<2;phase++){\n          if(phase==1) {\n            if(action==1 || action==3 || action==4) body->setMaxDepenetrationVelocity(.1f);\n            if(action==2 || action==3) body->setMaxContactImpulse(body->getMaxContactImpulse());\n            if(action==4) body->setContactSlopCoefficient(body->getContactSlopCoefficient());\n          }\n          std::printf(\"PUSH %d %d %d %.9g %.9g %.9g\\n\",mode,elapsed,phase,body->getMaxDepenetrationVelocity(),body->getMaxContactImpulse(),body->getContactSlopCoefficient());\n        }\n      }\n      if(frame==23 && std::getenv(\"PX577_SHORT\")) break;\n      // Identical 3 x 250 us into the approach. Vary only [750,1000) us.\n      int us=elapsed<12000 ? 250 : 4000;\n      if (elapsed>=750 && elapsed<1000)\n        us = (slice==74) ? (elapsed==750 ? 74 : 176) : slice;\n      std::printf(\"INTERVAL %d %d %d\\n\",frame,elapsed,us);\n      std::fflush(stdout);\n      elapsed+=us;\n      if (!check(ovphysx_step_sync(h, float(us)/1000000.f), \"step\")) {\n",
+   [
+    142,
+    145
+   ],
+   "      std::printf(\"ENDSTEP %d\\n\",frame); std::fflush(stdout);\n      if (frame<=100) inspectGrasp(frame);\n",
+   [
+    145,
+    167
+   ],
+   "                  \"{\\\"frame\\\":%d,\\\"t\\\":%.6f,\\\"position\\\":[%.8f,%.8f,%.8f],\"\n",
+   [
+    168,
+    170
+   ],
+   "                  frame, elapsed/1000000., pose.p.x, pose.p.y, pose.p.z, v.x,\n",
+   [
+    171,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "725edce8e9830b423ba1a90b3383e26f1a5ba6b859296ec0681b2714e721ff6c": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    137
+   ],
+   "    const char* startFrame=std::getenv(\"PX577_START\");\n    const int from=startFrame ? std::atoi(startFrame):0;\n    float a[17]={};\n    switch (from) {\n      case 135: { const unsigned u[17]={0x3be56041u,0x00000000u,0x3e800000u,0x00000000u,0xbf3504f3u,0x00000000u,0x3f3504f3u,0x00000000u,0x00000000u,0x00000000u,0x00000000u,0x00000000u,0x00000000u,0x3bc453b0u,0xbbc453a6u,0xbcf63973u,0x3cf63973u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 136: { const unsigned u[17]={0x3b6d8f74u,0x37d0e7c0u,0x3e7fe6a8u,0x3bba5f12u,0xbf3092aeu,0x3bb8339au,0x3f395906u,0xbf88bba4u,0xbc705185u,0x3da4a175u,0xbccfe86au,0x41762f33u,0x40565f49u,0x3bb619bcu,0xbbb5e7cau,0x3e03f9d0u,0xbe03f9d0u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 139: { const unsigned u[17]={0x3c198ea9u,0x3ad7ac51u,0x3e81035au,0x3d0e000fu,0xbf3ffaf6u,0x3d1d77a9u,0x3f28d4c0u,0x3f060384u,0x3d997beeu,0x3d75868fu,0xbf33b63eu,0xc179ab70u,0x41091492u,0x3bbe5dabu,0xbbbe69cau,0xbc01478cu,0x3c01478cu}; std::memcpy(a,u,sizeof(a)); break; }\n      default: std::fprintf(stderr,\"Missing PX577_START 135/136/139\\n\"); return 2;\n    }\n    std::printf(\"RESTART %d\\n\",from);\n    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);\n    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);\n    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);\n    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));\n    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));\n    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));\n    body->wakeUp();\n",
+   [
+    137,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    // Use only the existing public per-body depenetration speed control on the plate.\n    const char* limitText = std::getenv(\"PX577_CAP\");\n    const PxReal cap = limitText ? PxReal(std::atof(limitText)) : 0.0f;\n    auto reportSettings = [&](const char* name, const PxRigidBody& actor) {\n      std::printf(\"LIMIT %s maxDepen=%.9g maxImpulse=%.9g\\n\", name,\n        actor.getMaxDepenetrationVelocity(),actor.getMaxContactImpulse());\n    };\n    reportSettings(\"before\",*body);\n    if (cap > 0.f) body->setMaxDepenetrationVelocity(cap);\n    reportSettings(\"plate\",*body);\n    reportSettings(\"jaw7\",j7->getChildArticulationLink());\n    reportSettings(\"jaw8\",j8->getChildArticulationLink());\n    std::printf(\"CAP_REQUEST %.9g\\n\",cap);\n    inspectGrasp(-1);\n",
+   [
+    139,
+    145
+   ],
+   "      if (frame<=30) inspectGrasp(frame);\n",
+   [
+    145,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "300551bdd8d5f0cec9bba4c3df66e985065c42da163ca7de69b8546025d5a02b": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    137
+   ],
+   "    const char* startFrame=std::getenv(\"PX577_START\");\n    const int from=startFrame ? std::atoi(startFrame):0;\n    float a[17]={};\n    switch (from) {\n      case 135: { const unsigned u[17]={0x3be56041u,0x00000000u,0x3e800000u,0x00000000u,0xbf3504f3u,0x00000000u,0x3f3504f3u,0x00000000u,0x00000000u,0x00000000u,0x00000000u,0x00000000u,0x00000000u,0x3bc453b0u,0xbbc453a6u,0xbcf63973u,0x3cf63973u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 136: { const unsigned u[17]={0x3b6d8f74u,0x37d0e7c0u,0x3e7fe6a8u,0x3bba5f12u,0xbf3092aeu,0x3bb8339au,0x3f395906u,0xbf88bba4u,0xbc705185u,0x3da4a175u,0xbccfe86au,0x41762f33u,0x40565f49u,0x3bb619bcu,0xbbb5e7cau,0x3e03f9d0u,0xbe03f9d0u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 139: { const unsigned u[17]={0x3c198ea9u,0x3ad7ac51u,0x3e81035au,0x3d0e000fu,0xbf3ffaf6u,0x3d1d77a9u,0x3f28d4c0u,0x3f060384u,0x3d997beeu,0x3d75868fu,0xbf33b63eu,0xc179ab70u,0x41091492u,0x3bbe5dabu,0xbbbe69cau,0xbc01478cu,0x3c01478cu}; std::memcpy(a,u,sizeof(a)); break; }\n      default: std::fprintf(stderr,\"Missing PX577_START 135/136/139\\n\"); return 2;\n    }\n    std::printf(\"RESTART %d\\n\",from);\n    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);\n    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);\n    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);\n    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));\n    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));\n    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));\n    body->wakeUp();\n",
+   [
+    137,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    inspectGrasp(-1);\n",
+   [
+    139,
+    145
+   ],
+   "      if (frame<=30) inspectGrasp(frame);\n",
+   [
+    145,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "ed28af2b4beba4f5e99a12bac11f61b0e446edab7d88903e69be5bc1bf6f9444": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    62
+   ],
+   "    auto tipactor = static_cast<PxRigidActor *>(get(h,\"/World/Tip\",OVPHYSX_PHYSX_TYPE_ACTOR));\n    auto tip = tipactor ? tipactor->is<PxRigidDynamic>() : nullptr;\n    if (!scene || !body || !tip) {rc=1;goto cleanup;}\n",
+   [
+    91,
+    94
+   ],
+   "    std::printf(\"MASS %.8f toleranceLength=%.8f\\n\",body->getMass(),scene->getPhysics().getTolerancesScale().length);\n    body->setGlobalPose(PxTransform(PxIdentity));\n    tip->setGlobalPose(PxTransform(PxVec3(.8f*.00599f,.6f*.00599f,0.f)));\n    for (PxRigidDynamic* rb : {body,tip}) {\n      rb->setLinearVelocity(PxVec3(0)); rb->setAngularVelocity(PxVec3(0)); rb->wakeUp();\n      PxShape* sh=nullptr;\n      if (rb->getShapes(&sh,1)!=1) {rc=1;goto cleanup;}\n      sh->setContactOffset(.00055556f); sh->setRestOffset(0.f);\n",
+   [
+    107,
+    108
+   ],
+   "    if(std::strstr(argv[1],\"_moving.usda\"))\n       tip->setLinearVelocity(-.020f*PxVec3(.8f,.6f,0.f).getNormalized());\n    shapes(body,\"Object\"); shapes(tip,\"Tip\");\n    inspectBody(\"plate\",*body,-1);\n    inspectBody(\"tip\",*tip,-1);\n",
+   [
+    137,
+    145
+   ],
+   "      inspectBody(\"plate\",*body,frame); inspectBody(\"tip\",*tip,frame);\n",
+   [
+    145,
+    171
+   ],
+   "                  v.y, v.z, w.magnitude(), pose.q.x, pose.q.y, np, frameMin);\n",
+   [
+    173,
+    197
+   ]
+  ]
+ },
+ "7ff579644a4a266a0b09bb628697b532e32d9b06a8345356f64575c39f324d24": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    137
+   ],
+   "    const char* startFrame=std::getenv(\"PX577_START\");\n    const int from=startFrame ? std::atoi(startFrame):0;\n    float a[17]={};\n    switch (from) {\n      case 137: { const unsigned u[17]={0x3b980081u,0x39afdce9u,0x3e8031adu,0x3c60bcdbu,0xbf346b1bu,0x3c6e5201u,0x3f358bcfu,0x3f060386u,0x3d997bf3u,0x3d75869du,0xbeae36c9u,0xc17ab18du,0x41072a5au,0x3bc4cfc8u,0xbbc4f850u,0xbe03c5f6u,0x3e03c5f5u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 138: { const unsigned u[17]={0x3be14eeeu,0x3a742100u,0x3e808fd7u,0x3cc7a235u,0xbf3a225au,0x3cdce14du,0x3f2f825eu,0x3f060387u,0x3d997bf1u,0x3d7586a0u,0xbf04951cu,0xc17a2c6du,0x41082706u,0x3bc2fd51u,0xbbc2fc3bu,0xbd018960u,0x3d018960u}; std::memcpy(a,u,sizeof(a)); break; }\n      default: std::fprintf(stderr,\"Missing PX577_START 137/138\\n\"); return 2;\n    }\n    const char* test=std::getenv(\"PX577_SLICE\");\n    const int slice=test ? std::atoi(test) : 4000;\n    if (slice!=4000 && slice!=1000 && slice!=250 && slice!=125 && slice!=975) return 2;\n    int elapsed=0;\n    std::printf(\"RESTART %d\\n\",from);\n    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);\n    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);\n    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);\n    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));\n    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));\n    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));\n    body->wakeUp();\n",
+   [
+    137,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    inspectGrasp(-1);\n",
+   [
+    139,
+    141
+   ],
+   "      // First 12 ms only. All variants return to 4 ms for the follow-up.\n      int us = 4000;\n      if (slice==975) {\n        if (frame==0) us=975;\n        if (frame==1) us=3025;\n      } else if (elapsed<12000) us=slice;\n      std::printf(\"INTERVAL %d %d %d\\n\",frame,elapsed,us);\n      elapsed+=us;\n      if (!check(ovphysx_step_sync(h, float(us)/1000000.f), \"step\")) {\n",
+   [
+    142,
+    145
+   ],
+   "      if (frame<=100) inspectGrasp(frame);\n",
+   [
+    145,
+    167
+   ],
+   "                  \"{\\\"frame\\\":%d,\\\"t\\\":%.6f,\\\"position\\\":[%.8f,%.8f,%.8f],\"\n",
+   [
+    168,
+    170
+   ],
+   "                  frame, elapsed/1000000., pose.p.x, pose.p.y, pose.p.z, v.x,\n",
+   [
+    171,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "600fabffdcca46091864df98b3befd4f2bec09f3860b838c08d2dcbd70b8438e": {
+  "base": "plate_10p00mm.usda",
+  "commands": [
+   [
+    0,
+    6
+   ],
+   [
+    7,
+    14
+   ],
+   "        float physics:gravityMagnitude = 9.81\n",
+   [
+    15,
+    20
+   ],
+   "    def Cube \"Ground\" (\n        apiSchemas = [\"PhysicsCollisionAPI\",\"PhysxCollisionAPI\"]\n    )\n",
+   [
+    22,
+    23
+   ],
+   "        double size = 1\n        bool physics:collisionEnabled = 1\n        double3 xformOp:translate = (0, 0, -0.025)\n        float3 xformOp:scale = (0.8, 0.8, 0.05)\n        uniform token[] xformOpOrder = [\"xformOp:translate\",\"xformOp:scale\"]\n        custom float physxCollision:restOffset = 0\n    }\n    def Xform \"Lower\" (\n        apiSchemas = [\"PhysicsRigidBodyAPI\",\"PhysicsMassAPI\",\"PhysxRigidBodyAPI\",\"PhysxContactReportAPI\"]\n    )\n    {\n        float physics:mass = 0.45\n        custom float physxContactReport:threshold = 0\n        custom bool physxRigidBody:disableGravity = 0\n        custom int physxRigidBody:solverPositionIterationCount = 16\n        custom int physxRigidBody:solverVelocityIterationCount = 2\n        double3 xformOp:translate = (0,0,0.045)\n        uniform token[] xformOpOrder = [\"xformOp:translate\"]\n        def Mesh \"collider\" (\n            apiSchemas = [\"PhysicsCollisionAPI\",\"PhysicsMeshCollisionAPI\",\"PhysxCollisionAPI\",\"PhysxConvexHullCollisionAPI\"]\n",
+   [
+    25,
+    27
+   ],
+   "            int[] faceVertexCounts = [3,3,3,3,3,3,3,3,3,3,3,3]\n            int[] faceVertexIndices = [0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7]\n            uniform token physics:approximation = \"convexHull\"\n            bool physics:collisionEnabled = 1\n            custom float physxCollision:restOffset = 0\n            point3f[] points = [(-0.06, -0.055, -0.025), (0.06, -0.055, -0.025), (0.06, 0.055, -0.025), (-0.06, 0.055, -0.025), (-0.06, -0.055, 0.025), (0.06, -0.055, 0.025), (0.06, 0.055, 0.025), (-0.06, 0.055, 0.025)]\n            uniform token subdivisionScheme = \"none\"\n",
+   [
+    49,
+    50
+   ],
+   "    }\n    def Xform \"Middle\" (\n        apiSchemas = [\"PhysicsRigidBodyAPI\",\"PhysicsMassAPI\",\"PhysxRigidBodyAPI\",\"PhysxContactReportAPI\"]\n    )\n    {\n        float physics:mass = 0.15\n        custom float physxContactReport:threshold = 0\n        custom bool physxRigidBody:disableGravity = 0\n        custom int physxRigidBody:solverPositionIterationCount = 16\n        custom int physxRigidBody:solverVelocityIterationCount = 2\n        double3 xformOp:translate = (0,0,0.085)\n        uniform token[] xformOpOrder = [\"xformOp:translate\"]\n        def Mesh \"collider\" (\n            apiSchemas = [\"PhysicsCollisionAPI\",\"PhysicsMeshCollisionAPI\",\"PhysxCollisionAPI\",\"PhysxConvexHullCollisionAPI\"]\n",
+   [
+    53,
+    55
+   ],
+   "            int[] faceVertexCounts = [3,3,3,3,3,3,3,3,3,3,3,3]\n            int[] faceVertexIndices = [0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7]\n            uniform token physics:approximation = \"convexHull\"\n            bool physics:collisionEnabled = 1\n            custom float physxCollision:restOffset = 0\n            point3f[] points = [(-0.065, -0.0575, -0.005), (0.065, -0.0575, -0.005), (0.065, 0.0575, -0.005), (-0.065, 0.0575, -0.005), (-0.065, -0.0575, 0.005), (0.065, -0.0575, 0.005), (0.065, 0.0575, 0.005), (-0.065, 0.0575, 0.005)]\n            uniform token subdivisionScheme = \"none\"\n",
+   [
+    79,
+    80
+   ],
+   "    }\n    def Xform \"Top\" (\n        apiSchemas = [\"PhysicsRigidBodyAPI\",\"PhysicsMassAPI\",\"PhysxRigidBodyAPI\",\"PhysxContactReportAPI\"]\n    )\n    {\n        float physics:mass = 0.25\n        custom float physxContactReport:threshold = 0\n        custom bool physxRigidBody:disableGravity = 0\n        custom int physxRigidBody:solverPositionIterationCount = 16\n        custom int physxRigidBody:solverVelocityIterationCount = 2\n        double3 xformOp:translate = (0.003,0,0.13)\n        uniform token[] xformOpOrder = [\"xformOp:translate\"]\n        def Mesh \"collider\" (\n            apiSchemas = [\"PhysicsCollisionAPI\",\"PhysicsMeshCollisionAPI\",\"PhysxCollisionAPI\",\"PhysxConvexHullCollisionAPI\"]\n",
+   [
+    83,
+    85
+   ],
+   "            int[] faceVertexCounts = [3,3,3,3,3,3,3,3,3,3,3,3]\n            int[] faceVertexIndices = [0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7]\n",
+   [
+    186,
+    188
+   ],
+   [
+    189,
+    190
+   ],
+   "            point3f[] points = [(-0.037, -0.036, -0.02), (0.037, -0.036, -0.02), (0.037, 0.036, -0.02), (-0.037, 0.036, -0.02), (-0.037, -0.036, 0.02), (0.037, -0.036, 0.02), (0.037, 0.036, 0.02), (-0.037, 0.036, 0.02)]\n",
+   [
+    192,
+    196
+   ]
+  ]
+ },
+ "715a6ddb3a55e0e86632a02070eaf65cd876ce7cdf28b6e418dd9b21c5968d51": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    2
+   ],
+   "#include <ovphysx/ovphysx.h>\n#include <ovphysx/ovphysx_types.h>\n",
+   [
+    3,
+    5
+   ],
+   "#include <algorithm>\n#include <chrono>\n",
+   [
+    7,
+    8
+   ],
+   "static bool ok(ovphysx_result_t r,const char* where) {\n    if(r.status==OVPHYSX_API_SUCCESS) return true;\n    const auto err=ovphysx_get_last_error();\n    std::fprintf(stderr,\"FAIL %s %.*s\\n\",where,(int)err.length,err.ptr?err.ptr:\"\");\n    return false;\n",
+   [
+    15,
+    16
+   ],
+   "static void* fetch(ovphysx_handle_t h,const char* path,ovphysx_physx_type_t kind){\n    void* p=nullptr;\n    return ok(ovphysx_get_physx_ptr(h,ovphysx_cstr(path),kind,&p),path) ? p : nullptr;\n",
+   [
+    22,
+    23
+   ],
+   "static int simulate(ovphysx_handle_t h) {\n    using clock=std::chrono::steady_clock;\n    const char* names[]={\"Lower\",\"Middle\",\"Top\"};\n    PxRigidDynamic* body[3]={};\n    PxScene* scene=nullptr;\n    double elapsed=0.0;\n    const int n=750;\n    for(int i=0;i<n;i++) {\n        auto a=clock::now();\n        if(!ok(ovphysx_step_sync(h,.004f),\"step\"))return 3;\n        auto b=clock::now();\n        if(i>0)elapsed+=std::chrono::duration<double,std::milli>(b-a).count();\n        if(!i) {\n            scene=static_cast<PxScene*>(fetch(h,\"/World/physicsScene\",OVPHYSX_PHYSX_TYPE_SCENE));\n            if(!scene)return 4;\n            PxVec3 g=scene->getGravity();\n            printf(\"SETUP %d %d %d %.9g %.9g %.9g %u %u\\n\",int(bool(scene->getFlags()&PxSceneFlag::eENABLE_GPU_DYNAMICS)),\n                   int(scene->getBroadPhaseType()),int(scene->getSolverType()),g.x,g.y,g.z,\n                   scene->getNbActors(PxActorTypeFlag::eRIGID_STATIC),scene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC));\n            if(!scene->getFlags().isSet(PxSceneFlag::eENABLE_GPU_DYNAMICS))return 5;\n            for(int j=0;j<3;j++){\n                char path[64];std::snprintf(path,sizeof(path),\"/World/%s\",names[j]);\n                auto* actor=static_cast<PxRigidActor*>(fetch(h,path,OVPHYSX_PHYSX_TYPE_ACTOR));\n                if(!actor||!(body[j]=actor->is<PxRigidDynamic>())) return 6;\n                PxShape* s=nullptr;\n                if(actor->getNbShapes()!=1 || actor->getShapes(&s,1)!=1)return 7;\n                auto& geo=s->getGeometry();\n                if(geo.getType()!=PxGeometryType::eCONVEXMESH)return 8;\n                auto* mesh=static_cast<const PxConvexMeshGeometry&>(geo).convexMesh;\n                const PxVec3 span=mesh->getLocalBounds().getDimensions();\n                printf(\"HULL %s %u %u %d %.9g %.9g %.9g %.9g %.9g %.9g\\n\",names[j],\n                   mesh->getNbVertices(),mesh->getNbPolygons(),int(mesh->isGpuCompatible()),body[j]->getMass(),\n                   s->getContactOffset(),s->getRestOffset(),span.x,span.y,span.z);\n            }\n        }\n        const ovphysx_contact_event_header_t* heads=nullptr;\n        const ovphysx_contact_point_t* pts=nullptr;\n        uint32_t nh=0,np=0;\n        if(!ok(ovphysx_get_contact_report(h,&heads,&nh,&pts,&np,nullptr,nullptr),\"contacts\"))return 9;\n        float minSep=1.f,maxImp=0.f;\n        for(uint32_t k=0;k<np;k++){\n            const auto& p=pts[k];\n            if(!std::isfinite(p.separation))return 10;\n            float imp=0;\n            for(int j=0;j<3;j++){\n                if(!std::isfinite(p.position[j])||!std::isfinite(p.normal[j])||!std::isfinite(p.impulse[j]))return 11;\n                imp+=p.impulse[j]*p.impulse[j];\n            }\n            minSep=std::min(minSep,p.separation);\n            maxImp=std::max(maxImp,std::sqrt(imp));\n        }\n        printf(\"STEP %d %u %u %.9g %.9g\\n\",i,nh,np,minSep,maxImp);\n        for(int j=0;j<3;j++){\n            const auto t=body[j]->getGlobalPose();\n            const auto v=body[j]->getLinearVelocity();\n            const auto w=body[j]->getAngularVelocity();\n            if(!t.isValid()||!v.isFinite()||!w.isFinite())return 12;\n            printf(\"BODY %d %s %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %d\\n\",\n                i,names[j],t.p.x,t.p.y,t.p.z,t.q.x,t.q.y,t.q.z,t.q.w,\n                v.x,v.y,v.z,w.x,w.y,w.z,(int)body[j]->isSleeping());\n        }\n    }\n    printf(\"SYNC_STEP_MS_EXCLUDING_FIRST %.6f\\n\",elapsed);\n",
+   [
+    25,
+    26
+   ],
+   [
+    34,
+    35
+   ],
+   "int main(int argc,char** argv) {\n    if(argc!=2 || !ok(ovphysx_initialize(),\"initialize\"))return 1;\n    ovphysx_handle_t h=0;\n    ovphysx_create_args opts=OVPHYSX_CREATE_ARGS_DEFAULT;\n    if(!ok(ovphysx_create_instance(&opts,&h),\"create\"))return 2;\n    ovphysx_sample_stage_attachment_t attachment={};\n    int code=ovphysx_sample_attach_usd_with_ovstage(h,argv[1],&attachment)?simulate(h):13;\n    ovphysx_sample_destroy_stage(h,&attachment);\n    ovphysx_destroy_instance(h);ovphysx_shutdown();\n    return code;\n",
+   [
+    196,
+    197
+   ]
+  ]
+ },
+ "aa0e1a9c0e00a4332af8054561d0fe221567592786ee5f8f057ad3c6dd3098ea": {
+  "base": "main.cpp",
+  "commands": [
+   "#include <cstring>\n#include <cstdlib>\n",
+   [
+    0,
+    35
+   ],
+   "static unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    137
+   ],
+   "    const char* startFrame=std::getenv(\"PX577_START\");\n    const int from=startFrame ? std::atoi(startFrame):0;\n    float a[17]={};\n    switch (from) {\n      case 137: { const unsigned u[17]={0x3b980081u,0x39afdce9u,0x3e8031adu,0x3c60bcdbu,0xbf346b1bu,0x3c6e5201u,0x3f358bcfu,0x3f060386u,0x3d997bf3u,0x3d75869du,0xbeae36c9u,0xc17ab18du,0x41072a5au,0x3bc4cfc8u,0xbbc4f850u,0xbe03c5f6u,0x3e03c5f5u}; std::memcpy(a,u,sizeof(a)); break; }\n      case 138: { const unsigned u[17]={0x3be14eeeu,0x3a742100u,0x3e808fd7u,0x3cc7a235u,0xbf3a225au,0x3cdce14du,0x3f2f825eu,0x3f060387u,0x3d997bf1u,0x3d7586a0u,0xbf04951cu,0xc17a2c6du,0x41082706u,0x3bc2fd51u,0xbbc2fc3bu,0xbd018960u,0x3d018960u}; std::memcpy(a,u,sizeof(a)); break; }\n      default: std::fprintf(stderr,\"Missing PX577_START 137/138\\n\"); return 2;\n    }\n    const char* test=std::getenv(\"PX577_WINDOW\");\n    const int slice=test ? std::atoi(test) : 250;\n    if (from!=137 || (slice!=250 && slice!=125 && slice!=74 && slice!=50 && slice!=25 && slice!=10 && slice!=5)) return 2;\n    int elapsed=0;\n    std::printf(\"RESTART %d\\n\",from);\n    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);\n    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);\n    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);\n    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));\n    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));\n    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));\n    body->wakeUp();\n",
+   [
+    137,
+    139
+   ],
+   "    auto inspectGrasp=[&](int step) {\n        inspectBody(\"plate\",*body,step);\n        inspectBody(\"link7\",j7->getChildArticulationLink(),step);\n        inspectBody(\"link8\",j8->getChildArticulationLink(),step);\n    };\n    inspectGrasp(-1);\n",
+   [
+    139,
+    141
+   ],
+   "      if (elapsed==830 || elapsed==835) {\n        const char *val=std::getenv(\"PX577_STICK\");\n        int mode=val ? std::atoi(val) : 0;\n        if(slice!=5 || mode<0 || mode>7) return 2;\n        int onset=mode>=5 ? 835 : 830;\n        int action=mode>=5 ? mode-3 : mode;\n        if(elapsed==onset) {\n          PxRigidBody *parts[3]={body,&j7->getChildArticulationLink(),&j8->getChildArticulationLink()};\n          PxMaterial *mats[3]={nullptr,nullptr,nullptr};\n          for(int k=0;k<3;k++){\n            PxShape *sh=nullptr;\n            if(parts[k]->getNbShapes()!=1 || parts[k]->getShapes(&sh,1)!=1 || sh->getMaterials(&mats[k],1)!=1) return 2;\n          }\n          for(int phase=0;phase<2;phase++){\n            if (phase==1) {\n              if(action==3 || action==4) body->setMaxDepenetrationVelocity(.1f);\n              for(auto mat:mats){\n                if(action==1 || action==4) mat->setRestitution(0.f);\n                if(action==2 || action==4) {mat->setStaticFriction(0.f); mat->setDynamicFriction(0.f);}\n              }\n            }\n            for(int k=0;k<3;k++){\n              auto mat=mats[k];\n              std::printf(\"STICK %d %d %d %d %.9g %.9g %.9g %.9g\\n\",mode,elapsed,phase,k,mat->getStaticFriction(),mat->getDynamicFriction(),mat->getRestitution(),parts[k]->getMaxDepenetrationVelocity());\n            }\n          }\n        }\n      }\n      // Identical 3 x 250 us into the approach. Vary only [750,1000) us.\n      int us=elapsed<12000 ? 250 : 4000;\n      if (elapsed>=750 && elapsed<1000)\n        us = (slice==74) ? (elapsed==750 ? 74 : 176) : slice;\n      std::printf(\"INTERVAL %d %d %d\\n\",frame,elapsed,us);\n      elapsed+=us;\n      if (!check(ovphysx_step_sync(h, float(us)/1000000.f), \"step\")) {\n",
+   [
+    142,
+    145
+   ],
+   "      if (frame<=100) inspectGrasp(frame);\n",
+   [
+    145,
+    167
+   ],
+   "                  \"{\\\"frame\\\":%d,\\\"t\\\":%.6f,\\\"position\\\":[%.8f,%.8f,%.8f],\"\n",
+   [
+    168,
+    170
+   ],
+   "                  frame, elapsed/1000000., pose.p.x, pose.p.y, pose.p.z, v.x,\n",
+   [
+    171,
+    173
+   ],
+   "      if (first >= 0 && frame <= first + 499) {\n",
+   [
+    174,
+    197
+   ]
+  ]
+ },
+ "68abc467d857575899dd7d785dd3333757ae4248d967fb7767e1f368a4320d84": {
+  "base": "plate_10p00mm.usda",
+  "commands": [
+   [
+    0,
+    55
+   ],
+   "            point3f physics:centerOfMass = (-0.01224999874830246, 0, -0.033250004053115845)\n",
+   [
+    55,
+    85
+   ],
+   "            point3f physics:centerOfMass = (0.01224999874830246, 0, -0.033250004053115845)\n",
+   [
+    85,
+    172
+   ],
+   "        point3f physics:centerOfMass = (0, 0, 0.0070000002160668373)\n            float physics:mass = 1.24\n",
+   [
+    173,
+    197
+   ]
+  ]
+ },
+ "782060a779deefd9d8bf2bcbab5e02e33331c3ea34ba2a41f5ae84858cd3c217": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    141
+   ],
+   "\n      if(frame==0 || (frame>=100 && frame<=142)) {\n        inspectBody(\"plate\",*body,frame-1);\n        inspectBody(\"left\",j7->getChildArticulationLink(),frame-1);\n        inspectBody(\"right\",j8->getChildArticulationLink(),frame-1);\n        std::printf(\"BITS %d joints qv %08x %08x %08x %08x\\n\",frame-1,\n          fp(j7->getJointPosition(axis7)),fp(j8->getJointPosition(axis8)),\n          fp(j7->getJointVelocity(axis7)),fp(j8->getJointVelocity(axis8)));\n      }\n\n",
+   [
+    141,
+    197
+   ]
+  ]
+ },
+ "f54df1692327e391a4dec281ce6bdc528eb49224e0f7cc6652240565c30b9819": {
+  "base": "main.cpp",
+  "commands": [
+   [
+    0,
+    35
+   ],
+   "\n#include <cstring>\nstatic unsigned fp(float x) {\n  unsigned n;\n  static_assert(sizeof(n)==sizeof(x));\n  std::memcpy(&n,&x,sizeof(n));\n  return n;\n}\nstatic void vec(const PxVec3& v) {\n  std::printf(\" %08x %08x %08x\",fp(v.x),fp(v.y),fp(v.z));\n}\nstatic void quat(const PxQuat& q) {\n  std::printf(\" %08x %08x %08x %08x\",fp(q.x),fp(q.y),fp(q.z),fp(q.w));\n}\nstatic void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }\nstatic void inspectBody(const char* name, PxRigidBody& rb, int frame) {\n  std::printf(\"BITS %d %s pose\",frame,name);\n  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());\n  std::printf(\"\\n\");\n  if(frame!=-1) return;\n  std::printf(\"BITS -1 %s mass %08x\",name,fp(rb.getMass()));\n  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());\n  std::printf(\"\\n\");\n  PxShape *sh[16];\n  auto n=rb.getShapes(sh,16);\n  for(PxU32 k=0;k<n;++k) {\n    auto& g=sh[k]->getGeometry();\n    std::printf(\"BITS -1 %s shape %u %d %08x %08x\",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));\n    poseBits(sh[k]->getLocalPose());\n    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf(\"\\n\"); continue;}\n    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);\n    vec(cg.scale.scale); quat(cg.scale.rotation);\n    const auto *h=cg.convexMesh;\n    std::printf(\" gpu=%d verts=%u polys=%u\\n\",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());\n    for(PxU32 i=0;i<h->getNbVertices();++i) {\n      std::printf(\"BITS -1 %s vertex %u %u\",name,k,i); vec(h->getVertices()[i]); std::printf(\"\\n\");\n    }\n    for(PxU32 i=0;i<h->getNbPolygons();++i) {\n      PxHullPolygon poly;\n      if(!h->getPolygonData(i,poly))continue;\n      std::printf(\"BITS -1 %s face %u %u\",name,k,i);\n      for(float val:poly.mPlane) std::printf(\" %08x\",fp(val));\n      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(\" %u\",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));\n      std::printf(\"\\n\");\n    }\n  }\n}\n\n",
+   [
+    35,
+    62
+   ],
+   "    auto tipactor = static_cast<PxRigidActor *>(get(h,\"/World/Tip\",OVPHYSX_PHYSX_TYPE_ACTOR));\n    auto tip = tipactor ? tipactor->is<PxRigidDynamic>() : nullptr;\n    if (!scene || !body || !tip) {rc=1;goto cleanup;}\n",
+   [
+    91,
+    94
+   ],
+   "    std::printf(\"MASS %.8f toleranceLength=%.8f\\n\",body->getMass(),scene->getPhysics().getTolerancesScale().length);\n    body->setGlobalPose(PxTransform(PxIdentity));\n    tip->setGlobalPose(PxTransform(PxVec3(.8f*.00599f,.6f*.00599f,0.f)));\n    for (PxRigidDynamic* rb : {body,tip}) {\n      rb->setLinearVelocity(PxVec3(0)); rb->setAngularVelocity(PxVec3(0)); rb->wakeUp();\n      PxShape* sh=nullptr;\n      if (rb->getShapes(&sh,1)!=1) {rc=1;goto cleanup;}\n      sh->setContactOffset(.00055556f); sh->setRestOffset(0.f);\n",
+   [
+    107,
+    108
+   ],
+   "\n    bool found=false, fixed=false;\n    float lever=0.f;\n    const float pressure=0.053f;\n    const PxVec3 axis(.8f,.6f,0.f);\n    const PxVec3 tangent(-.6f,.8f,0.f);\n        if(std::strstr(argv[1],\"dynamic_below.usda\")) {fixed=false; lever=-0.0015f; found=true;}\n    if(std::strstr(argv[1],\"dynamic_centre.usda\")) {fixed=false; lever=0.0f; found=true;}\n    if(std::strstr(argv[1],\"dynamic_above.usda\")) {fixed=false; lever=0.0015f; found=true;}\n    if(std::strstr(argv[1],\"edge_below.usda\")) {fixed=true; lever=-0.0015f; found=true;}\n    if(std::strstr(argv[1],\"edge_centre.usda\")) {fixed=true; lever=0.0f; found=true;}\n    if(std::strstr(argv[1],\"edge_above.usda\")) {fixed=true; lever=0.0015f; found=true;}\n    if(std::strstr(argv[1],\"face_below.usda\")) {fixed=true; lever=-0.0015f; found=true;}\n    if(std::strstr(argv[1],\"face_centre.usda\")) {fixed=true; lever=0.0f; found=true;}\n    if(std::strstr(argv[1],\"face_above.usda\")) {fixed=true; lever=0.0015f; found=true;}\n    if(!found) {rc=4; goto cleanup;}\n    if(fixed) {\n      for(PxRigidDynamic* rb : {body,tip}) {\n        PxShape* sh=nullptr; PxMaterial* mat=nullptr;\n        if(rb->getShapes(&sh,1)!=1 || sh->getMaterials(&mat,1)!=1) {rc=5;goto cleanup;}\n        mat->setDynamicFriction(0.f); mat->setStaticFriction(0.f); mat->setRestitution(0.f);\n        rb->setLinearDamping(0.f); rb->setAngularDamping(0.f);\n      }\n      body->setRigidBodyFlag(PxRigidBodyFlag::eKINEMATIC,true);\n      body->setKinematicTarget(body->getGlobalPose());\n",
+   [
+    112,
+    113
+   ],
+   "    tip->setLinearVelocity(-.020f*axis.getNormalized());\n    std::printf(\"SUPPORT fixed=%d lever=%.10g normal=%.10g torque=%.10g start=12 end=36\\n\",\n                int(bool(body->getRigidBodyFlags() & PxRigidBodyFlag::eKINEMATIC)),lever,pressure,-lever*pressure);\n    for(PxRigidDynamic* rb : {body,tip}) {\n      PxShape* sh=nullptr; PxMaterial* mat=nullptr;\n      if(rb->getShapes(&sh,1)!=1 || sh->getMaterials(&mat,1)!=1) {rc=6;goto cleanup;}\n      std::printf(\"MAT %s %.10g %.10g %.10g %.10g %.10g\\n\",rb==body?\"plate\":\"tip\",\n                  mat->getStaticFriction(),mat->getDynamicFriction(),mat->getRestitution(),\n                  rb->getLinearDamping(),rb->getAngularDamping());\n    }\n    shapes(body,\"Object\"); shapes(tip,\"Tip\");\n    inspectBody(\"plate\",*body,-1);\n    inspectBody(\"tip\",*tip,-1);\n",
+   [
+    137,
+    141
+   ],
+   "      if (frame>=12 && frame<37) {\n        tip->addForce(-pressure*axis,PxForceMode::eFORCE,true);\n        tip->addTorque((-lever*pressure)*tangent,PxForceMode::eFORCE,true);\n      }\n",
+   [
+    141,
+    145
+   ],
+   "      inspectBody(\"plate\",*body,frame); inspectBody(\"tip\",*tip,frame);\n",
+   [
+    145,
+    159
+   ],
+   "      for (uint32_t k=0;k<np;++k) {\n        const auto& point=pts[k];\n        std::printf(\"REACTION %d %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g %.10g\\n\",\n          frame,point.position[0],point.position[1],point.position[2],\n          point.normal[0],point.normal[1],point.normal[2],\n          point.impulse[0],point.impulse[1],point.impulse[2],point.separation);\n      }\n",
+   [
+    159,
+    171
+   ],
+   "                  v.y, v.z, w.magnitude(), pose.q.x, pose.q.y, np, frameMin);\n",
+   [
+    173,
+    197
+   ]
+  ]
+ }
+}

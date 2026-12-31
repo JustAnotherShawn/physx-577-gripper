@@ -1,0 +1,2 @@
+# Keep numerical captures, patches and SHA-256 manifests byte-for-byte on checkout.
+* -text

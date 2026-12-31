@@ -1,0 +1,111 @@
+@@ 35 35 @@
+
+#include <cstring>
+static unsigned fp(float x) {
+  unsigned n;
+  static_assert(sizeof(n)==sizeof(x));
+  std::memcpy(&n,&x,sizeof(n));
+  return n;
+}
+static void vec(const PxVec3& v) {
+  std::printf(" %08x %08x %08x",fp(v.x),fp(v.y),fp(v.z));
+}
+static void quat(const PxQuat& q) {
+  std::printf(" %08x %08x %08x %08x",fp(q.x),fp(q.y),fp(q.z),fp(q.w));
+}
+static void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }
+static void inspectBody(const char* name, PxRigidBody& rb, int frame) {
+  std::printf("BITS %d %s pose",frame,name);
+  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());
+  std::printf("\n");
+  if(frame!=-1) return;
+  std::printf("BITS -1 %s mass %08x",name,fp(rb.getMass()));
+  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());
+  std::printf("\n");
+  PxShape *sh[16];
+  auto n=rb.getShapes(sh,16);
+  for(PxU32 k=0;k<n;++k) {
+    auto& g=sh[k]->getGeometry();
+    std::printf("BITS -1 %s shape %u %d %08x %08x",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));
+    poseBits(sh[k]->getLocalPose());
+    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf("\n"); continue;}
+    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);
+    vec(cg.scale.scale); quat(cg.scale.rotation);
+    const auto *h=cg.convexMesh;
+    std::printf(" gpu=%d verts=%u polys=%u\n",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());
+    for(PxU32 i=0;i<h->getNbVertices();++i) {
+      std::printf("BITS -1 %s vertex %u %u",name,k,i); vec(h->getVertices()[i]); std::printf("\n");
+    }
+    for(PxU32 i=0;i<h->getNbPolygons();++i) {
+      PxHullPolygon poly;
+      if(!h->getPolygonData(i,poly))continue;
+      std::printf("BITS -1 %s face %u %u",name,k,i);
+      for(float val:poly.mPlane) std::printf(" %08x",fp(val));
+      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(" %u",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));
+      std::printf("\n");
+    }
+  }
+}
+
+@@ 130 130 @@
+    if (std::strstr(argv[1],"tiltY_m3_5.usda")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_m0p25_5.usda")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_m0p01_5.usda")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_0p01_5.usda")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_0p25_5.usda")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_3_5.usda")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_m3_5.usda")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_m0p25_5.usda")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_m0p01_5.usda")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_0p01_5.usda")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_0p25_5.usda")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_3_5.usda")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_m3_10.usda")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_m0p25_10.usda")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_m0p01_10.usda")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_0p01_10.usda")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_0p25_10.usda")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_3_10.usda")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_m3_10.usda")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_m0p25_10.usda")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_m0p01_10.usda")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_0p01_10.usda")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_0p25_10.usda")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_3_10.usda")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_m3_12.usda")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_m0p25_12.usda")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_m0p01_12.usda")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_0p01_12.usda")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_0p25_12.usda")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltY_3_12.usda")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,1.f,0.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_m3_12.usda")) { initialQ=PxQuat(float(-0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_m0p25_12.usda")) { initialQ=PxQuat(float(-0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_m0p01_12.usda")) { initialQ=PxQuat(float(-0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_0p01_12.usda")) { initialQ=PxQuat(float(0.00017453292519943296),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_0p25_12.usda")) { initialQ=PxQuat(float(0.0043633231299858239),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+    if (std::strstr(argv[1],"tiltZ_3_12.usda")) { initialQ=PxQuat(float(0.05235987755982989),PxVec3(0.f,0.f,1.f))*initialQ; initialQ.normalize(); }
+@@ 141 141 @@
+
+      if(frame==0 || (frame>=100 && frame<=142)) {
+        inspectBody("plate",*body,frame-1);
+        inspectBody("left",j7->getChildArticulationLink(),frame-1);
+        inspectBody("right",j8->getChildArticulationLink(),frame-1);
+        std::printf("BITS %d joints qv %08x %08x %08x %08x\n",frame-1,
+          fp(j7->getJointPosition(axis7)),fp(j8->getJointPosition(axis8)),
+          fp(j7->getJointVelocity(axis7)),fp(j8->getJointVelocity(axis8)));
+      }
+
+      if (frame==310) j7->setDriveTarget(axis7, .05f);
+      if ((frame>=250 && frame<300) || (frame>=440 && frame<490))
+        body->addForce(PxVec3(0.f,0.f,0.10f),PxForceMode::eFORCE,true);
+@@ 159 159 @@
+      double sumImpulse=0,peakImpulse=0; int leftCount=0,rightCount=0;
+      for (uint32_t k=0;k<np;k++) {
+        double imp=PxVec3(pts[k].impulse[0],pts[k].impulse[1],pts[k].impulse[2]).magnitude();
+        sumImpulse+=imp;
+        peakImpulse=std::max(peakImpulse,imp);
+        if (pts[k].normal[0] > .5f) ++leftCount;
+        if (pts[k].normal[0] < -.5f) ++rightCount;
+      }
+      std::printf("LOAD %d %.10g %.10g %d %d %.9g %.9g %.9g %.9g\n", frame,sumImpulse,peakImpulse,
+          leftCount,rightCount,pose.q.x,pose.q.y,pose.q.z,pose.q.w);

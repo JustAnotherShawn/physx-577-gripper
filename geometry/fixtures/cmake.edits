@@ -1,0 +1,6 @@
+@@ 11 11 @@
+
+if(WIN32)
+  target_compile_definitions(ovphysx_simple_gripper PRIVATE NOMINMAX)
+  ovphysx_copy_runtime_dlls(ovphysx_simple_gripper)
+endif()

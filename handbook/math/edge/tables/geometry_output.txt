@@ -1,0 +1,61 @@
+case A: 144 binary32 words compared with inputs.json, mismatches = 0
+case B: 144 binary32 words compared with inputs.json, mismatches = 0
+plate: geometry, pose, mass data identical in A and B: True
+tip: geometry, pose, mass data identical in A and B: True
+
+quaternion norms (actor->world): plate 1.0000001192 tip 1.0000001192 -> normalised = identity exactly (x=y=z=0)
+tip   COM world  = [0.004792000108864158, 0.0035940001398557797, -9.440548343064847e-10]
+plate COM world  = [-0.019999992102384567, -0.01999998465180397, 0.03590661287307739]
+
+-- face-plane vs vertex rounding (residual n.x+d at the face's own vertices, and |n|-1) --
+  plate face 0: residuals -1.86e-09..+3.92e-10 m, max over all vertices +3.92e-10, |n|-1 +2.1e-08, angle to vertex plane 2.1e-08 rad, 4th-vertex out of plane +0.0e+00 m
+  plate face 1: residuals +0.00e+00..+0.00e+00 m, max over all vertices +0.00e+00, |n|-1 -6.0e-08, angle to vertex plane 1.5e-08 rad, 4th-vertex out of plane +0.0e+00 m
+  plate face 2: residuals +0.00e+00..+0.00e+00 m, max over all vertices +0.00e+00, |n|-1 +0.0e+00, angle to vertex plane 0.0e+00 rad, 4th-vertex out of plane +0.0e+00 m
+  plate face 3: residuals +1.34e-09..+1.34e-09 m, max over all vertices +1.34e-09, |n|-1 -6.0e-08, angle to vertex plane 1.5e-08 rad, 4th-vertex out of plane +0.0e+00 m
+  plate face 4: residuals -2.60e-09..-2.16e-10 m, max over all vertices -2.16e-10, |n|-1 -4.6e-08, angle to vertex plane 2.6e-08 rad, 4th-vertex out of plane +9.9e-10 m
+  plate face 5: residuals +1.34e-09..+1.34e-09 m, max over all vertices +1.34e-09, |n|-1 -6.0e-08, angle to vertex plane 1.5e-08 rad, 4th-vertex out of plane +0.0e+00 m
+  plate: worst plane/vertex mismatch 2.60e-09 m
+  tip face 0: residuals +0.00e+00..+0.00e+00 m, max over all vertices +0.00e+00, |n|-1 +0.0e+00, angle to vertex plane 0.0e+00 rad, 4th-vertex out of plane +0.0e+00 m
+  tip face 1: residuals -2.61e-11..+3.84e-10 m, max over all vertices +3.84e-10, |n|-1 +6.0e-08, angle to vertex plane 4.2e-08 rad, 4th-vertex out of plane +0.0e+00 m
+  tip face 2: residuals +1.94e-11..+1.18e-10 m, max over all vertices +1.18e-10, |n|-1 -1.2e-08, angle to vertex plane 1.5e-08 rad, 4th-vertex out of plane +0.0e+00 m
+  tip face 3: residuals +1.94e-11..+1.18e-10 m, max over all vertices +1.18e-10, |n|-1 -1.2e-08, angle to vertex plane 1.5e-08 rad, 4th-vertex out of plane +0.0e+00 m
+  tip face 4: residuals +0.00e+00..+0.00e+00 m, max over all vertices +0.00e+00, |n|-1 +0.0e+00, angle to vertex plane 0.0e+00 rad, 4th-vertex out of plane +0.0e+00 m
+  tip face 5: residuals -2.61e-11..+3.84e-10 m, max over all vertices +3.84e-10, |n|-1 +6.0e-08, angle to vertex plane 4.2e-08 rad, 4th-vertex out of plane +0.0e+00 m
+  tip: worst plane/vertex mismatch 3.84e-10 m
+
+-- tip vertices relative to tip COM, in (n,t,k) [mm] --
+  T0 ['+5.0000001', '+3.0000001', '-3.0000000']
+  T1 ['+5.0000000', '-3.0000000', '-3.0000000']
+  T2 ['-5.0000000', '-3.0000002', '-3.0000000']
+  T3 ['-4.9999999', '+2.9999999', '-3.0000000']
+  T4 ['-4.9999999', '+2.9999999', '+3.0000000']
+  T5 ['+5.0000001', '+3.0000001', '+3.0000000']
+  T6 ['-5.0000000', '-3.0000002', '+3.0000000']
+  T7 ['+5.0000000', '-3.0000000', '+3.0000000']
+-- plate vertices, world, in (n,t,k) [mm] --
+  P0 ['+0.0000123', '+0.0000071', '-0.0000186']
+  P1 ['-31.9999870', '+24.0000065', '+45.3557223']
+  P2 ['-55.9999865', '-7.9999927', '+90.7114632']
+  P3 ['-23.9999872', '-31.9999922', '+45.3557223']
+  P4 ['-23.9999872', '-31.9999922', '+26.4575016']
+  P5 ['+0.0000123', '+0.0000071', '-18.8982394']
+  P6 ['-31.9999870', '+24.0000065', '+26.4575016']
+  P7 ['-55.9999865', '-7.9999927', '+71.8132444']
+
+opposing features: tip face 2 (vertices [4, 3, 2, 6], outward normal [-0.800000011920929, -0.5999999642372131, 0.0]) and plate edge P0-P5 (between plate faces 1 and 2)
+plate edge P0->P5 direction (world) = [0.0, 0.0, -0.018898220732808113]  (exactly -k), length 0.018898221 m
+tip face-2 unit normal from vertices = [-0.8000000116415319, -0.5999999844779571, 0.0]  angle to -n nominal 2.11e-08 rad
+gap, vertex-defined tip face plane to P0 and P5: 9.899878990838e-04  9.899878990838e-04 m
+gap, stored tip face plane (n.x+d)        : 9.899879557345e-04  9.899879557345e-04 m
+gap along nominal n (tip support - edge)  : 9.899878408760e-04 m
+   tip vertices n-coordinate world [mm]: ['10.990000283', '10.990000167', '0.990000134', '0.990000251', '0.990000251', '10.990000283', '0.990000134', '10.990000167']
+   plate edge n-coordinate [mm]: 0.000012293, t-coordinate [mm]: 0.000007078
+   tip COM (n,t,k) [mm]: ['5.990000171', '0.000000047', '-0.000000944']
+projected overlap along k: tip face z in [-3.0000009574e-03, 2.9999990948e-03], plate edge z in [-1.8898239359e-02, -1.8626451492e-08]
+   -> overlap segment z in [-3.0000009574e-03, -1.8626451492e-08] m (length 2.9999823309e-03 m); relative to tip COM: [-3.0000000133e-03, -1.7682396658e-08]
+   along t: tip face spans [-3.000000166e-03, 2.999999886e-03] m about COM; plate edge at t = 7.031e-09 m about COM
+
+tip approach speed along -n: 2.000000067055e-02 m/s; along t: 3.725e-10 m/s
+unloaded time to touch g0/v = 4.949939038e-02 s
+case A: force along -n 5.300000011921e-02 N (t-comp -2.24e-09), moment about t +1.457500082324e-04 N m (n-comp +1.46e-12), equivalent height M/F = -2.750000149 mm
+case B: force along -n 5.300000011921e-02 N (t-comp -2.24e-09), moment about t +7.950000508572e-05 N m (n-comp +0.00e+00), equivalent height M/F = -1.500000093 mm

@@ -1,0 +1,48 @@
+EVENTS - CASE A, event-resolved reference (planar_A.py, step 1e-6 s in contact, gap tolerance 1e-13 m)
+  t=0.048000000000 LOAD_ON: pitch=0.000000000e+00 rad (0.000000 deg) (vn,vk,w)=(-2.000000067e-02,0.000e+00,0.000000000) cn=5.030000139e-03 ck=-9.441e-10 gaps B=2.999e-05 T=2.999e-05; active after: ()
+  t=0.049343476663 IMPACT closing ['B'] (closed set ('B',)): P={'B': '3.642018912e-04'} N s; z={'B': '-2.997809921e-03'} m; pre (vn,vk,w)=(-2.268695422e-02,0.000e+00,0.651981405) post (-8.943485502e-03,0.000e+00,-2.983339750); pitch=4.379609010e-04 rad; dKE=-4.487235e-06 J; active after: ('B',)
+  t=0.049490214348 IMPACT closing ['T'] (closed set ('B', 'T')): P={'T': '2.373831195e-04'} N s; z={'B': '-3.000000014e-03', 'T': '-1.768239666e-08'} m; pre (vn,vk,w)=(-8.957907100e-03,0.000e+00,-2.985969020) post (-5.279883808e-08,2.986e-13,-2.985982996); pitch=-3.333356573e-11 rad; dKE=-1.063222e-06 J; active after: ('T',)
+  t=0.061662925371 IMPACT closing ['B'] (closed set ('B', 'T')): P={'B': '1.322588500e-04'} N s; z={'B': '-3.000000013e-03', 'T': '-9.131987663e-07'} m; pre (vn,vk,w)=(2.726504258e-06,1.471e-04,2.985662986) post (4.993626915e-03,1.471e-04,1.664542298); pitch=3.334345412e-11 rad; dKE=-5.921402e-07 J; active after: ('B',)
+  t=0.148000000000 LOAD_OFF: pitch=1.365510414e-01 rad (7.823798 deg) (vn,vk,w)=(5.929468118e-03,1.471e-04,2.587661589) cn=5.361850428e-03 ck=1.360e-05 gaps B=-9.758e-20 T=3.101e-04; active after: (); lam before={'B': '5.570789e-02'}
+  event-time sensitivity to the solver settings (step 4e-6 instead of 1e-6; gap tolerance 1e-12 instead of 1e-13):
+    load_on   t=0.048000000000   dt(step)=+0.0e+00 s   dt(tol)=+0.0e+00 s
+    impact    t=0.049343476663   dt(step)=+0.0e+00 s   dt(tol)=+3.7e-11 s
+    impact    t=0.049490214348   dt(step)=-2.5e-16 s   dt(tol)=+1.4e-10 s
+    impact    t=0.061662925371   dt(step)=-1.6e-14 s   dt(tol)=+3.5e-10 s
+    load_off  t=0.148000000000   dt(step)=+0.0e+00 s   dt(tol)=+0.0e+00 s
+
+EVENTS - CASE B, reference (sim3d.py with landing, h = 61 ns in frames 11-55; time = start of the step that carries the impulse; impulses summed over the landing and impact steps)
+  t = 0.049368564 s (h=244 ns run: 0.049368549)  relative pitch +0.014204 deg, yaw +0.000000 deg; relative pitch rate +0.362255 -> -1.456316 rad/s; KE 6.869651e-06 -> 1.722975e-06 J
+      tip bottom-front edge T2-T3 x plate edge P0-P5 [stick]: impulse on tip (n,t,k) = (+4.441779e-04, +1.828277e-09, +1.592056e-04) N s, |tangential|/normal = 0.3584, at (n,t,k) = (-5.000744e-03, +7.013187e-09, -2.998760e-03) m from tip COM (height z = -2.998760e-03 m)
+          moment of this impulse about the tip COM (n,t,k) = (+6.599104e-12, -5.358368e-07, -1.225785e-11) N m s
+      tip   w (n,t,k): (+0.000000, +0.362255, -0.000000) -> (+0.000042, -1.421870, -0.000041) rad/s ;  v: (-2.273713e-02, +2.571226e-10, -0.000000e+00) -> (-5.975820e-03, +6.924871e-08, +6.007758e-03) m/s
+      plate w (n,t,k): (+0.000000, +0.000000, +0.000000) -> (-0.002439, +0.034446, +0.003403) rad/s ;  v: (+0.000000e+00, +0.000000e+00, +0.000000e+00) -> (-3.582080e-04, -1.474417e-09, -1.283916e-04) m/s
+  t = 0.049538108 s (h=244 ns run: 0.049538111)  relative pitch +0.000000 deg, yaw -0.000034 deg; relative pitch rate -1.467964 -> -1.497728 rad/s; KE 1.757695e-06 -> 1.518986e-06 J
+      plate vertex P0 on tip front face [stick]: impulse on tip (n,t,k) = (+1.084481e-04, +1.596522e-07, -1.395400e-06) N s, |tangential|/normal = 0.0130, at (n,t,k) = (-5.000000e-03, +8.342623e-09, -1.227852e-06) m from tip COM (height z = -1.227852e-06 m)
+          moment of this impulse about the tip COM (n,t,k) = (+1.843879e-13, -7.110158e-09, -7.991655e-10) N m s
+      tip   w (n,t,k): (+0.000083, -1.433017, -0.000078) -> (+0.000084, -1.456691, -0.002738) rad/s ;  v: (-6.036796e-03, +1.521139e-07, +6.047566e-03) -> (-1.944416e-03, +6.176724e-06, +5.994909e-03) m/s
+      plate w (n,t,k): (-0.002469, +0.034947, +0.003459) -> (-0.002850, +0.041037, +0.004369) rad/s ;  v: (-3.641515e-04, -3.245631e-09, -1.292423e-04) -> (-4.516096e-04, -1.319974e-07, -1.281170e-04) m/s
+  t = 0.092360040 s (h=244 ns run: 0.092359849)  relative pitch -0.000000 deg, yaw -0.098305 deg; relative pitch rate +1.505806 -> +1.198162 rad/s; KE 1.231896e-05 -> 1.212307e-05 J
+      tip bottom-front edge T2-T3 x plate edge P0-P5 [stick]: impulse on tip (n,t,k) = (+8.688781e-05, -8.404821e-08, +3.364844e-05) N s, |tangential|/normal = 0.3873, at (n,t,k) = (-5.011638e-03, +5.065311e-06, -2.980513e-03) m from tip COM (height z = -2.980513e-03 m)
+          moment of this impulse about the tip COM (n,t,k) = (-8.006698e-11, -9.033642e-08, -1.889451e-11) N m s
+      tip   w (n,t,k): (-0.006696, +1.646264, -0.052814) -> (-0.006894, +1.345476, -0.052877) rad/s ;  v: (-7.345692e-03, +8.803683e-05, -1.191949e-02) -> (-4.066907e-03, +8.486520e-05, -1.064974e-02) m/s
+      plate w (n,t,k): (-0.007439, +0.140473, +0.022329) -> (-0.007930, +0.147330, +0.023002) rad/s ;  v: (-2.166471e-03, -1.881504e-06, +2.547311e-04) -> (-2.236542e-03, -1.813723e-06, +2.275952e-04) m/s
+  t = 0.128715606 s (h=244 ns run: 0.128714875)  relative pitch -0.000000 deg, yaw -0.296867 deg; relative pitch rate -1.186711 -> -1.210762 rad/s; KE 3.246546e-05 -> 3.230946e-05 J
+      plate vertex P0 on tip front face [stick]: impulse on tip (n,t,k) = (+8.764981e-05, -7.966585e-08, -2.109994e-06) N s, |tangential|/normal = 0.0241, at (n,t,k) = (-4.999667e-03, +1.812916e-05, +5.480340e-05) m from tip COM (height z = +5.480340e-05 m)
+          moment of this impulse about the tip COM (n,t,k) = (-3.388646e-11, -5.745759e-09, -1.190715e-09) N m s
+      tip   w (n,t,k): (-0.013572, -0.931210, -0.083672) -> (-0.013685, -0.950341, -0.087636) rad/s ;  v: (-1.643544e-02, +3.198402e-05, -2.362672e-03) -> (-1.312790e-02, +2.897776e-05, -2.442294e-03) m/s
+      plate w (n,t,k): (-0.014437, +0.255576, +0.035567) -> (-0.014733, +0.260497, +0.036324) rad/s ;  v: (-3.526122e-03, -6.836670e-07, +5.049258e-05) -> (-3.596807e-03, -6.194203e-07, +5.219418e-05) m/s
+  t = 0.148000000 s (h=244 ns run: 0.148000000)  relative pitch -0.538705 deg, yaw -0.462286 deg; relative pitch rate +0.232811 -> +0.232811 rad/s; KE 4.666590e-05 -> 4.666590e-05 J
+      all contacts open (reaction has vanished)
+      tip   w (n,t,k): (-0.051388, +0.537702, -0.131448) -> (-0.051388, +0.537702, -0.131448) rad/s ;  v: (-1.566850e-02, -3.710472e-05, -1.087868e-02) -> (-1.566850e-02, -3.710472e-05, -1.087868e-02) m/s
+      plate w (n,t,k): (-0.016671, +0.305135, +0.044818) -> (-0.016671, +0.305135, +0.044818) rad/s ;  v: (-4.366762e-03, +7.927914e-07, +2.324879e-04) -> (-4.366762e-03, +7.927914e-07, +2.324879e-04) m/s
+  t = 0.194013932 s (h=244 ns run: 0.193990238)  relative pitch +0.073961 deg, yaw -0.927270 deg; relative pitch rate +0.232691 -> +0.212954 rad/s; KE 4.652823e-05 -> 4.652465e-05 J
+      tip bottom-front edge T2-T3 x plate edge P0-P5 [slide]: impulse on tip (n,t,k) = (+1.144393e-05, +2.662538e-07, +5.273963e-06) N s, |tangential|/normal = 0.4614, at (n,t,k) = (-5.093023e-03, +5.322404e-05, -2.838715e-03) m from tip COM (height z = -2.838715e-03 m)
+          moment of this impulse about the tip COM (n,t,k) = (+1.036520e-09, -5.625637e-09, -1.965129e-09) N m s
+      tip   w (n,t,k): (-0.051256, +0.536619, -0.130526) -> (-0.044360, +0.517847, -0.137179) rad/s ;  v: (-1.566850e-02, -3.710472e-05, -1.087868e-02) -> (-1.523665e-02, -2.705741e-05, -1.067966e-02) m/s
+      plate w (n,t,k): (-0.016719, +0.304367, +0.045310) -> (-0.016801, +0.305313, +0.045386) rad/s ;  v: (-4.366762e-03, +7.927914e-07, +2.324879e-04) -> (-4.375991e-03, +5.780706e-07, +2.282347e-04) m/s
+  t = 0.194013993 s (h=244 ns run: 0.193990482)  relative pitch +0.073961 deg, yaw -0.927271 deg; relative pitch rate +0.212954 -> +0.212954 rad/s; KE 4.652465e-05 -> 4.652465e-05 J
+      all contacts open (reaction has vanished)
+      tip   w (n,t,k): (-0.044360, +0.517847, -0.137179) -> (-0.044360, +0.517847, -0.137179) rad/s ;  v: (-1.523665e-02, -2.705741e-05, -1.067966e-02) -> (-1.523665e-02, -2.705741e-05, -1.067966e-02) m/s
+      plate w (n,t,k): (-0.016801, +0.305313, +0.045386) -> (-0.016801, +0.305313, +0.045386) rad/s ;  v: (-4.375991e-03, +5.780706e-07, +2.282347e-04) -> (-4.375991e-03, +5.780706e-07, +2.282347e-04) m/s
+  (each impulse includes the smooth contact force of the one or two steps it spans, at most F h = 3.2e-09 N s per step)

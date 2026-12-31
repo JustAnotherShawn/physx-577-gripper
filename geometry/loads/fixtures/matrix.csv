@@ -1,0 +1,6 @@
+case,rig,mm,pose_x_m,x_offset_mm,min_initial_gap_mm,low_bits,high_bits,span_bits,float_span_mm,world_y_degrees,world_z_degrees
+original_10,stock,10,0.007,0,45,0x3b03126f,0x3c449ba6,0x3c23d70a,9.999999776482582,0.0,0.0
+tiltY_m0p25_10,stock,10,0.007,0,see_pose,0x3b03126f,0x3c449ba6,0x3c23d70a,9.999999776482582,-0.25,0.0
+tiltY_0p25_10,stock,10,0.007,0,see_pose,0x3b03126f,0x3c449ba6,0x3c23d70a,9.999999776482582,0.25,0.0
+tiltZ_m0p25_10,stock,10,0.007,0,see_pose,0x3b03126f,0x3c449ba6,0x3c23d70a,9.999999776482582,0.0,-0.25
+tiltZ_0p25_10,stock,10,0.007,0,see_pose,0x3b03126f,0x3c449ba6,0x3c23d70a,9.999999776482582,0.0,0.25

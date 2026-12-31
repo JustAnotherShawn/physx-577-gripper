@@ -1,0 +1,11 @@
+--- a/physx/source/compiler/cmakegpu/CMakeLists.txt
++++ b/physx/source/compiler/cmakegpu/CMakeLists.txt
+@@ -74,7 +74,7 @@
+ 	GENERATE_ARCH_CODE_LIST(SASS "80,86,89,90,100,120" PTX "120")
+ ELSE()
+ 	# Volta is the minimum compute arch required because NGC supports V100
+-	GENERATE_ARCH_CODE_LIST(SASS "70,80,86,89,90,100,120" PTX "120")
++	SET(ARCH_CODE_LIST "") # rely on CMAKE_CUDA_ARCHITECTURES=86-real
+ ENDIF()
+ 
+ # Force response files off because clangd does not parse them

@@ -1,0 +1,28 @@
+diff --git a/physx/source/simulationcontroller/include/ScBodyCore.h b/physx/source/simulationcontroller/include/ScBodyCore.h
+--- a/physx/source/simulationcontroller/include/ScBodyCore.h
++++ b/physx/source/simulationcontroller/include/ScBodyCore.h
+@@ -62,7 +62,7 @@
+ 						void				clearSpatialVelocity(bool force, bool torque);
+ 
+ 		PX_FORCE_INLINE PxReal				getMaxPenetrationBias() const		{ return mCore.maxPenBias; }
+-		PX_FORCE_INLINE void				setMaxPenetrationBias(PxReal p)		{ mCore.maxPenBias = p; }
++						void				setMaxPenetrationBias(PxReal p);
+ 
+ 						PxReal				getInverseMass()			const;
+ 						void				setInverseMass(PxReal m);
+diff --git a/physx/source/simulationcontroller/src/ScBodyCore.cpp b/physx/source/simulationcontroller/src/ScBodyCore.cpp
+--- a/physx/source/simulationcontroller/src/ScBodyCore.cpp
++++ b/physx/source/simulationcontroller/src/ScBodyCore.cpp
+@@ -451,6 +451,12 @@
+ 	}
+ }
+ 
++void Sc::BodyCore::setMaxPenetrationBias(PxReal p)
++{
++	mCore.maxPenBias = p;
++	gpu_updateBodySim(*this);
++}
++
+ void Sc::BodyCore::setMaxContactImpulse(PxReal m)	
+ { 
+ 	mCore.maxContactImpulse = m; 

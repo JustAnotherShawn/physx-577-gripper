@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "output_sha256": "cb7b117b8a2daf9a88fcdbf5f2a928bda963e6cc1c54e401dcfddbb5ae7e58b8",
+  "loaded_gpu_sha256": "44898ce8e367bc9afe2f24dafb8d8810e5a5befb0bbcd36eb13946673c128e54",
+  "source_commit": "6dc53585d7db07346f53d0598a5fd3bfdce47d8d",
+  "driver_sha256": "f2f4ad73bf96224c936b753d791f61fb31eb1bf94e22fa10010ccc304c59bf72",
+  "executable_sha256": "d5bdec8f0720413d69e4de2df2f5f7cb95441b0d20a43d9e8466adf72d772425"
+}

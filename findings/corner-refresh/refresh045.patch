@@ -1,0 +1,26 @@
+--- a/physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu
++++ b/physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu
+@@ -2420,6 +2420,8 @@
+ 	
+ 	bool keep = tidInGroup < initialNbContacts && distance2d <= sqProjectBreakingThreshold;
+ 	PxU32 keepContactW = __ballot_sync(FULL_MASK, keep);
++	// Diagnostic only. Count refreshed distances, not impulses. Assisted by Codex
++	const PxU32 touchingMask045 = __ballot_sync(FULL_MASK, keep && dist <= 0.f);
+ 	PxU32 keepContactGroup = keepContactW & (0xF << (threadIdx.x & ~0x3));
+ 	//ML: calculate number of manifold contacts after updating based on new transform
+ 	PxU32 newNbContacts = __popc(keepContactGroup);
+@@ -2472,6 +2474,14 @@
+ 			const PxReal radiusA = PxSqrt(extents0.x * extents0.x + extents0.y * extents0.y + extents0.z * extents0.z);
+ 			bRunNarrowphase = invalidate_BoxConvex(aToB.p, t0.q, t1.q, relativePos, quatA, quatB, minMargin,
+ 				radiusA, radiusB, newNbContacts, local_invalidateThresholdsConvex, local_invalidateQuatThresholdsConvex);
++			// Keep every point. For four surviving convex contacts with just
++			// one nonpositive distance, test the one-point translation limit too.
++			if (type0 == PxGeometryType::eCONVEXMESH && type1 == PxGeometryType::eCONVEXMESH &&
++				newNbContacts == 4 && __popc(touchingMask045 & keepContactGroup) == 1)
++			{
++				bRunNarrowphase |= maxTransformPositionDelta(aToB.p, relativePos) >
++					minMargin * local_invalidateThresholdsConvex[1];
++			}
+ 		}
+ 	}
+ 

@@ -1,0 +1,4 @@
+set(ovphysx_VERSION "0.6.4")
+set(ovphysx_OVSTAGE_VERSION "0.2.1.385922")
+ovphysx.dll sha256 ccce829e7cb612afc0bd8a50f72286b02c1d330a667da5bb492040b31d3491cb
+ovstage.dll sha256 141585c20c958e3806914085a65c8b75f51b227e90bcf095a87d11d3265974db

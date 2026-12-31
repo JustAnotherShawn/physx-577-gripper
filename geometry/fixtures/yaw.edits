@@ -1,0 +1,127 @@
+@@ 0 0 @@
+#include <cstring>
+#include <cstdlib>
+@@ 35 35 @@
+static unsigned fp(float x) {
+  unsigned n;
+  static_assert(sizeof(n)==sizeof(x));
+  std::memcpy(&n,&x,sizeof(n));
+  return n;
+}
+static void vec(const PxVec3& v) {
+  std::printf(" %08x %08x %08x",fp(v.x),fp(v.y),fp(v.z));
+}
+static void quat(const PxQuat& q) {
+  std::printf(" %08x %08x %08x %08x",fp(q.x),fp(q.y),fp(q.z),fp(q.w));
+}
+static void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }
+static void inspectBody(const char* name, PxRigidBody& rb, int frame) {
+  std::printf("BITS %d %s pose",frame,name);
+  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());
+  std::printf("\n");
+  if(frame!=-1) return;
+  std::printf("BITS -1 %s mass %08x",name,fp(rb.getMass()));
+  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());
+  std::printf("\n");
+  PxShape *sh[16];
+  auto n=rb.getShapes(sh,16);
+  for(PxU32 k=0;k<n;++k) {
+    auto& g=sh[k]->getGeometry();
+    std::printf("BITS -1 %s shape %u %d %08x %08x",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));
+    poseBits(sh[k]->getLocalPose());
+    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf("\n"); continue;}
+    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);
+    vec(cg.scale.scale); quat(cg.scale.rotation);
+    const auto *h=cg.convexMesh;
+    std::printf(" gpu=%d verts=%u polys=%u\n",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());
+    for(PxU32 i=0;i<h->getNbVertices();++i) {
+      std::printf("BITS -1 %s vertex %u %u",name,k,i); vec(h->getVertices()[i]); std::printf("\n");
+    }
+    for(PxU32 i=0;i<h->getNbPolygons();++i) {
+      PxHullPolygon poly;
+      if(!h->getPolygonData(i,poly))continue;
+      std::printf("BITS -1 %s face %u %u",name,k,i);
+      for(float val:poly.mPlane) std::printf(" %08x",fp(val));
+      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(" %u",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));
+      std::printf("\n");
+    }
+  }
+}
+
+@@ 137 137 @@
+    const char *val=std::getenv("PX577_EXTRA");
+    if(!val) return 2;
+    const int mode=std::atoi(val);
+    // Plate centre x (mm), jaw half gap (mm), vx, vy, wy, yaw (deg), step schedule.
+    // No initial joint speed, motor force, gravity or restitution. Rotate around COM.
+    struct Trial { float x, q, vx, vy, wy, yaw; int clock; };
+    const Trial table[]={
+      {-1.50f, 6.f, 0, 0, 0, 0, 0},   // 0 repeat SLOW 2
+      { 1.50f, 6.f, 0, 0, 0, 0, 0},   // 1 right instead
+      {-1.50f, 6.f, 0, 0, 0, 0, 1},   // 2 short then longer
+      {-1.50f, 6.f, 0, 0, 0, 0, 2},   // 3 longer then short
+      { 0, 4.5f, 0, 0, 0, 0, 1},      // 4 two jaws
+      {-1.299f, 6.f, .0001f, 0, 0, 0, 0}, // 5 either side of 300 um
+      {-1.301f, 6.f, .0001f, 0, 0, 0, 0}, // 6
+      {-1.5f, 6.f, 0, .4f, 0, 0, 0},  // 7 tangent
+      {-1.5f, 6.f, .2f, 0, 3, 0, 0},  // 8 COM opening, lower contact closing
+      {-1.5f, 6.f,-.2f, 0,-3, 0, 0},  // 9 COM closing, lower contact opening
+      {-.9f, 6.f, -.5f, 0, 0, 0, 0},  // 10 actual approach, nominal 0.2 ms
+      { .9f, 6.f,  .5f, 0, 0, 0, 0},  // 11 other side
+      {-.9f, 6.f,  .5f, 0, 0, 0, 0},  // 12 separating near left, later right
+      { 0, 5.1f, 0, 0, 0, 0, 0},      // 13 positive gaps, at rest
+      { 0, 5.1f, 0, 0, 0, 1, 0},      // 14 diagonal overlap
+      { 0, 5.1f, 0, 0, 0,-1, 0},      // 15 other diagonal
+      {-1.002f, 6.f, 0, 0, 0, 0, 0},   // 16 2 um overlap
+      { -.998f, 6.f, 0, 0, 0, 0, 0},   // 17 2 um clearance
+      {-.9f, 6.f,-.5f,.4f,0,0,0},      // 18 oblique approach
+      { 0, 5.1f, 0, 0, 4, 0, 0}        // 19 pure rotation, initially separated
+    };
+    if(mode<0 || mode>=int(sizeof(table)/sizeof(table[0])))return 2;
+    const auto &t0=table[mode];
+    PxQuat rot=PxQuat(t0.yaw*(PxPi/180.f),PxVec3(0,0,1))*initialQ;
+    if(t0.yaw==0.f)rot=initialQ; else rot.normalize();
+    const PxVec3 origin=PxVec3(t0.x*.001f,0,.25f)-rot.rotate(body->getCMassLocalPose().p);
+    float q=t0.q*.001f;
+    int elapsed=0;
+    float a[17]={origin.x,origin.y,origin.z,rot.x,rot.y,rot.z,rot.w,
+                 t0.vx,t0.vy,0.f,0.f,t0.wy,0.f,q,-q,0.f,0.f};
+    if(mode==0 || mode==2 || mode==3) a[0]=.0055f;
+    if(mode==0 || mode==2 || mode==3) {a[13]=.006f; a[14]=-.006f;}
+    auto drive=j7->getDriveParams(axis7);
+    drive.stiffness=0.f;drive.damping=0.f;drive.maxForce=0.f;
+    j7->setDriveParams(axis7,drive);
+    std::printf("EXTRA %d %.10g %.10g %.10g %.10g %.10g %.10g %d %.10g\n",
+        mode,t0.x,t0.q,t0.vx,t0.vy,t0.wy,t0.yaw,t0.clock,j7->getDriveParams(axis7).maxForce);
+    j7->setJointPosition(axis7,a[13]); j8->setJointPosition(axis8,a[14]);
+    j7->setJointVelocity(axis7,a[15]); j8->setJointVelocity(axis8,a[16]);
+    art->updateKinematic(PxArticulationKinematicFlag::ePOSITION | PxArticulationKinematicFlag::eVELOCITY);
+    body->setGlobalPose(PxTransform(PxVec3(a[0],a[1],a[2]),PxQuat(a[3],a[4],a[5],a[6])));
+    body->setLinearVelocity(PxVec3(a[7],a[8],a[9]));
+    body->setAngularVelocity(PxVec3(a[10],a[11],a[12]));
+    body->wakeUp();
+@@ 139 139 @@
+    auto inspectGrasp=[&](int step) {
+        inspectBody("plate",*body,step);
+        inspectBody("link7",j7->getChildArticulationLink(),step);
+        inspectBody("link8",j8->getChildArticulationLink(),step);
+    };
+    inspectGrasp(-1);
+@@ 141 142 @@
+      int us=100;
+      if(t0.clock==1)us=frame<50 ? 5 : frame<69 ? 250 : 100;
+      if(t0.clock==2)us=frame<19 ? 250 : frame<69 ? 5 : 100;
+      if(frame>=69 && t0.clock!=0 && frame<88)us=200;
+      std::printf("INTERVAL %d %d %d\n",frame,elapsed,us);
+      std::fflush(stdout);
+      elapsed+=us;
+      if (!check(ovphysx_step_sync(h, float(us)/1000000.f), "step")) {
+@@ 145 145 @@
+      std::printf("ENDSTEP %d\n",frame); std::fflush(stdout);
+      inspectGrasp(frame);
+@@ 167 168 @@
+                  "{\"frame\":%d,\"t\":%.6f,\"position\":[%.8f,%.8f,%.8f],"
+@@ 170 171 @@
+                  frame, elapsed/1000000., pose.p.x, pose.p.y, pose.p.z, v.x,
+@@ 173 174 @@
+      if (first >= 0 && frame <= first + 499) {

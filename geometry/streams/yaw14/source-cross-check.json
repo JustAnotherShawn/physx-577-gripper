@@ -1,0 +1,198 @@
+{
+  "inputs": {
+    "SUPPORT-PLANAR046.md": "c772da59a39cf7edf174da30f095826f8325a1c3868cbcc3090e87a46bc4110d",
+    "planar046.patch": "f8063ddb1ac739b589be261e43045eeb794f0508cc3e0c21e0c1d329fae86d6f",
+    "planar046-targets.csv": "c689a3e04ae90e283215a28e342831c25b763cb58221a58522ab8cf0485540e6"
+  },
+  "stock": "f37d026a34006c33c2f8e4849fb69de01be1d1362cefb90295372f30b8ed56da",
+  "source_commit": "6dc53585d7db07346f53d0598a5fd3bfdce47d8d",
+  "archive_sha256": "ac2e3609b7ffb0c5c91014083dafd31e92d2d490e8991880c0e45eda18922a6e",
+  "pristine_sha256": "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+  "final_cuda_sha256": "512fb06257cb1926444c34432858d553eba4603223c2d9ffe03c93e6a3cd1f66",
+  "runs": {
+    "gripper": "20261230T055649747701Z-patch-control-full",
+    "impact": "20261230T061821320488Z-impact-control",
+    "regression": "20261230T060600552276Z-regression-control",
+    "yaw14": "20261230T093201005755Z-challenge-stock-14",
+    "yaw15": "20261230T093205761238Z-challenge-stock-15"
+  },
+  "cases": [
+    {
+      "suite": "gripper",
+      "case": "original_9p99",
+      "scene_sha256": "7133a446a36e16f01dd5abcfe6081e40ab7f5d0fe7629a1872d06bb5fe1a4c02",
+      "exe_sha256": "2d3badade3f7b97586fedd746a0cfa6668c55e4449b1640763f8ca8bdb08b2aa",
+      "stock_pc_log_sha256": "636db115df76823772aed9a27579dc831a6fffe55a52adbd1030bb9e40163bbf",
+      "stock_gpu_through_summary_lf_sha256": "b108becd0daf6135812a7cafc615bd66540b9a955f31bf9178cc24998ded5dc5",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "gripper",
+      "case": "original_10",
+      "scene_sha256": "edf175cd59bb7a0162f71a0a94acaa2545c2c7e63ef8c796183a73e0e2bb716d",
+      "exe_sha256": "2d3badade3f7b97586fedd746a0cfa6668c55e4449b1640763f8ca8bdb08b2aa",
+      "stock_pc_log_sha256": "b98c0edb1c5dae4c81be0c3296e3c6b16424608fd49333a731b1d548832a5692",
+      "stock_gpu_through_summary_lf_sha256": "6abd5b529231d317b5c71226f152e1d2c648f4d6153e738c49876e782e4e607a",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "gripper",
+      "case": "original_10p01",
+      "scene_sha256": "df622e093e4b11cfebd13f0137516f35e2b741c7a86fa5bab6c306ceea79365f",
+      "exe_sha256": "2d3badade3f7b97586fedd746a0cfa6668c55e4449b1640763f8ca8bdb08b2aa",
+      "stock_pc_log_sha256": "4335b01ef06d245047f2715ef444160b3742a2903933c85c85f29ffabb38d60f",
+      "stock_gpu_through_summary_lf_sha256": "ecde960a3710ee10a746ce98d990f10dc28af8080d612d6609fc3f6d06a5d316",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "gripper",
+      "case": "original_9p999999",
+      "scene_sha256": "ef671c9a5c39720aca920215685b14625ff0088ee24fe5c11181065dd3907141",
+      "exe_sha256": "2d3badade3f7b97586fedd746a0cfa6668c55e4449b1640763f8ca8bdb08b2aa",
+      "stock_pc_log_sha256": "4f0f480d4c0a6b2245c55f5931e71159741b5702c163914fa3c80d18e9101761",
+      "stock_gpu_through_summary_lf_sha256": "336117d96dc71095341c3a69bd4891f696a149426657f629fb2ca45d6f64e54a",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "yaw14",
+      "case": "original_10",
+      "scene_sha256": "edf175cd59bb7a0162f71a0a94acaa2545c2c7e63ef8c796183a73e0e2bb716d",
+      "exe_sha256": "6ec4405fe00575140b10ed5bf0b295a367d62f9889f844dff17d8ec9e655ada7",
+      "stock_pc_log_sha256": "935c0b791c003340fb4d4791ea26daae4d86257e04ec7a498e10d69eca39791c",
+      "stock_gpu_through_summary_lf_sha256": "3fe26937c48c46338036cbbdeb110cd52f5feebcd0c80779fda69f7b2f75d160",
+      "mac_scope": "full delivered log",
+      "matches_mac": true
+    },
+    {
+      "suite": "yaw15",
+      "case": "original_10",
+      "scene_sha256": "edf175cd59bb7a0162f71a0a94acaa2545c2c7e63ef8c796183a73e0e2bb716d",
+      "exe_sha256": "6ec4405fe00575140b10ed5bf0b295a367d62f9889f844dff17d8ec9e655ada7",
+      "stock_pc_log_sha256": "07931a12589f5812132625ba263224bc887463d19dadb5b07ce076fddf3159b0",
+      "stock_gpu_through_summary_lf_sha256": "e7151d526441cb427e9ed772f37666902ad5b91ca6d3eedd038aaeaea9a0f00f",
+      "mac_scope": "full delivered log",
+      "matches_mac": true
+    },
+    {
+      "suite": "impact",
+      "case": "plusX_250_moving",
+      "scene_sha256": "e82fdef1cdcc45c0e17881b6f6a189ce7b50a9660b91e3b3a119e400bf29960d",
+      "exe_sha256": "d9dc1bded0ca1af25bf2257cbd200c8d47cc3eadf31dd5aba344fb49322ee80d",
+      "stock_pc_log_sha256": "6cf01670a159827fdc63677a0315ac17e03fd3e18c3460b1be9f3b5ff9495d4d",
+      "stock_gpu_through_summary_lf_sha256": "b9986195131d4bdace8b9bfb55813299bf853e5627ee2b3fb02549000b1c30d1",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "impact",
+      "case": "nominal_125_moving",
+      "scene_sha256": "e82fdef1cdcc45c0e17881b6f6a189ce7b50a9660b91e3b3a119e400bf29960d",
+      "exe_sha256": "d9dc1bded0ca1af25bf2257cbd200c8d47cc3eadf31dd5aba344fb49322ee80d",
+      "stock_pc_log_sha256": "4f18bdc19c5c292b232153b36e94e1db67fb6359ff83bc2c16d89d12af5711c5",
+      "stock_gpu_through_summary_lf_sha256": "4c844d2cf1f96fb07c734b7282f80194648926ef67699234eedde05259933c18",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "impact",
+      "case": "nominal_250_moving",
+      "scene_sha256": "e82fdef1cdcc45c0e17881b6f6a189ce7b50a9660b91e3b3a119e400bf29960d",
+      "exe_sha256": "d9dc1bded0ca1af25bf2257cbd200c8d47cc3eadf31dd5aba344fb49322ee80d",
+      "stock_pc_log_sha256": "7c659c6877c403593e3d51a99df3aceade8685179c0264c694e8325fdd93140e",
+      "stock_gpu_through_summary_lf_sha256": "e571034b10ac7f51c8487e9067a3a00484b376c2823d1d9ee1661595f965c8fb",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "impact",
+      "case": "minusX_250_moving",
+      "scene_sha256": "e82fdef1cdcc45c0e17881b6f6a189ce7b50a9660b91e3b3a119e400bf29960d",
+      "exe_sha256": "d9dc1bded0ca1af25bf2257cbd200c8d47cc3eadf31dd5aba344fb49322ee80d",
+      "stock_pc_log_sha256": "b667f259c479ec7260e94493a803d67417bff94d07d47fe85861c166e87042ec",
+      "stock_gpu_through_summary_lf_sha256": "7ec68e4f4ec958e2f9e6e804959653e881ba2df7b7c9766310c08edc8ceb7e74",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "impact",
+      "case": "plateFace_250_moving",
+      "scene_sha256": "e82fdef1cdcc45c0e17881b6f6a189ce7b50a9660b91e3b3a119e400bf29960d",
+      "exe_sha256": "d9dc1bded0ca1af25bf2257cbd200c8d47cc3eadf31dd5aba344fb49322ee80d",
+      "stock_pc_log_sha256": "553ab7d4c90acf637979fcd00c01356a70c9f27a7335348c78841aa5ea49f11f",
+      "stock_gpu_through_summary_lf_sha256": "a917a945252a746a929a3b305b12b1679d20a5d7a9dc5d450a4759f7aa2c2189",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "regression",
+      "case": "original_10",
+      "scene_sha256": "edf175cd59bb7a0162f71a0a94acaa2545c2c7e63ef8c796183a73e0e2bb716d",
+      "exe_sha256": "cbe94a0d02de1d8f837060758c20bd09fc049103d3c2470d7496921edf960631",
+      "stock_pc_log_sha256": "1990821c2a3f600d4372852643bb7568d956ba477845e38267b57f3d0c2016c8",
+      "stock_gpu_through_summary_lf_sha256": "b618aa8fcccf5a054b3f9532043ca8f98fdba01d61c8e3641be34fe5f117ad41",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "regression",
+      "case": "tiltY_m0p25_10",
+      "scene_sha256": "edf175cd59bb7a0162f71a0a94acaa2545c2c7e63ef8c796183a73e0e2bb716d",
+      "exe_sha256": "cbe94a0d02de1d8f837060758c20bd09fc049103d3c2470d7496921edf960631",
+      "stock_pc_log_sha256": "4d110ef4ed8772af0790238d4ee5ea830a609008be6b9d9a37de67dd48f16194",
+      "stock_gpu_through_summary_lf_sha256": "f581d8f9b709ae45a920ea1a3456f55d6863d3a45ea06fffe6dc4028512e96e7",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "regression",
+      "case": "tiltY_0p25_10",
+      "scene_sha256": "edf175cd59bb7a0162f71a0a94acaa2545c2c7e63ef8c796183a73e0e2bb716d",
+      "exe_sha256": "cbe94a0d02de1d8f837060758c20bd09fc049103d3c2470d7496921edf960631",
+      "stock_pc_log_sha256": "e80e65a0d2179ff7f0834d9feff288737c9e136e47c9c90e2803c8e6e04e8348",
+      "stock_gpu_through_summary_lf_sha256": "1dcc1c819b878def7c972a9516bc3d7f2c128611315a7522239b7f4c63c5cc3f",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "regression",
+      "case": "tiltZ_m0p25_10",
+      "scene_sha256": "edf175cd59bb7a0162f71a0a94acaa2545c2c7e63ef8c796183a73e0e2bb716d",
+      "exe_sha256": "cbe94a0d02de1d8f837060758c20bd09fc049103d3c2470d7496921edf960631",
+      "stock_pc_log_sha256": "38107ef40722e407a25c13e870eb7d773f4aae7398c795740ded1bad5450f107",
+      "stock_gpu_through_summary_lf_sha256": "a6e5ccf689891d65977f01add02e47c4f17b54df3431df9204ae66884e01dcb6",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    },
+    {
+      "suite": "regression",
+      "case": "tiltZ_0p25_10",
+      "scene_sha256": "edf175cd59bb7a0162f71a0a94acaa2545c2c7e63ef8c796183a73e0e2bb716d",
+      "exe_sha256": "cbe94a0d02de1d8f837060758c20bd09fc049103d3c2470d7496921edf960631",
+      "stock_pc_log_sha256": "c8f24b51d88da7f5fafa46f16f5a20744709dc21bf1a86d3c01aa6cfa08e0291",
+      "stock_gpu_through_summary_lf_sha256": "9ac221bf0708c3c1bd428523aedd9d2a36964b5f617e72f65706399c7c6d3d43",
+      "mac_scope": "GPU through SUMMARY LF",
+      "matches_mac": true
+    }
+  ],
+  "files_checked": 2171,
+  "physx_members": 2170,
+  "arch_config": "f3fdcae99ccd5d9316f5ad07e6d8d44f2fdc2b738f3f650a8f8662937336c982",
+  "changed_from_stock": [
+    "PhysX-0.6.4/physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu"
+  ],
+  "source_proof": "3d412132d5627b49f55280ec7ed56385beb544e3d90357f796f16728d614fabe",
+  "receipt_sha256": "42ee2be76c90fe34eb2fbe9284c303b049d5108e4cadb1dca33661553ed34a09",
+  "library_sha256": "befc274ac6669b69d4290401672c535b7158d4d2d2cbbdc6d4a0c25f29a8afe9",
+  "library_bytes": 35997696,
+  "stage_proof_sha256": "8f40a9659782d14b56673b5d0fa28c887419f485b3dac4d1ed4eb1ae6ac749d8",
+  "matched_plan": 145,
+  "matched_configuration": 622,
+  "matched_nvcc": 61,
+  "arch": "sm_86",
+  "compiler_sha256": "313cc032fb84bb9d53cb967843bc761f1f8959cb3aa924246659fde13afd8f14",
+  "command_check": "All prior command lines compared with build root, path separators and whitespace normalized. Multiplicity preserved."
+}

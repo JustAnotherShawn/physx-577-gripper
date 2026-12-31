@@ -1,0 +1,121 @@
+baseline,test,gpu,lane,first_step,different_calls,fields,gap_change_um,wake_change_nJ,wake_impulse_change_uNs,final_gap_change_um
+stock,settle,0,0,5,35,gap_um q q_error_um xL xR,3.814697265625,0.0,0.0,0.0
+stock,settle,0,1,5,35,gap_um q q_error_um xL xR,-3.814697265625,0.0,0.0,-0.0009313225746154785
+stock,settle,0,2,,0,,0.0,0.0,0.0,0.0
+stock,settle,0,3,,0,,0.0,0.0,0.0,0.0
+stock,settle,0,4,,0,,0.0,0.0,0.0,0.0
+stock,settle,0,5,,0,,0.0,0.0,0.0,0.0
+stock,settle,0,6,,0,,0.0,0.0,0.0,0.0
+stock,settle,0,7,,0,,0.0,0.0,0.0,0.0
+stock,settle,0,8,,0,,0.0,0.0,0.0,0.0
+stock,settle,0,9,,0,,0.0,0.0,0.0,0.0
+stock,settle,0,10,,0,,0.0,0.0,0.0,0.0
+stock,settle,0,11,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,0,5,35,gap_um q q_error_um xL xR,3.814697265625,0.0,0.0,0.0
+stock,settle,1,1,5,35,gap_um xR,-3.814697265625,0.0,0.0,-3.814697265625
+stock,settle,1,2,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,3,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,4,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,5,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,6,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,7,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,8,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,9,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,10,,0,,0.0,0.0,0.0,0.0
+stock,settle,1,11,,0,,0.0,0.0,0.0,0.0
+stock,still,0,0,,0,,0.0,0.0,0.0,0.0
+stock,still,0,1,,0,,0.0,0.0,0.0,0.0
+stock,still,0,2,,0,,0.0,0.0,0.0,0.0
+stock,still,0,3,,0,,0.0,0.0,0.0,0.0
+stock,still,0,4,,0,,0.0,0.0,0.0,0.0
+stock,still,0,5,,0,,0.0,0.0,0.0,0.0
+stock,still,0,6,,0,,0.0,0.0,0.0,0.0
+stock,still,0,7,,0,,0.0,0.0,0.0,0.0
+stock,still,0,8,,0,,0.0,0.0,0.0,0.0
+stock,still,0,9,,0,,0.0,0.0,0.0,0.0
+stock,still,0,10,,0,,0.0,0.0,0.0,0.0
+stock,still,0,11,,0,,0.0,0.0,0.0,0.0
+stock,still,1,0,32,8,J kinetic_uJ momentum_mNs q q_error_um qdot vxL vxR xL xR,0.0,-238.4185791015625,-488.28125,0.0
+stock,still,1,1,32,8,gap_um kinetic_uJ momentum_mNs q qdot vxL xL,0.0,-476.837158203125,0.0,-30.517578125
+stock,still,1,2,,0,,0.0,0.0,0.0,0.0
+stock,still,1,3,,0,,0.0,0.0,0.0,0.0
+stock,still,1,4,,0,,0.0,0.0,0.0,0.0
+stock,still,1,5,,0,,0.0,0.0,0.0,0.0
+stock,still,1,6,,0,,0.0,0.0,0.0,0.0
+stock,still,1,7,,0,,0.0,0.0,0.0,0.0
+stock,still,1,8,,0,,0.0,0.0,0.0,0.0
+stock,still,1,9,,0,,0.0,0.0,0.0,0.0
+stock,still,1,10,,0,,0.0,0.0,0.0,0.0
+stock,still,1,11,,0,,0.0,0.0,0.0,0.0
+still,both,0,0,5,35,gap_um q q_error_um xL xR,3.814697265625,0.0,0.0,0.0
+still,both,0,1,5,35,gap_um q q_error_um xL xR,-3.814697265625,0.0,0.0,-0.0009313225746154785
+still,both,0,2,,0,,0.0,0.0,0.0,0.0
+still,both,0,3,,0,,0.0,0.0,0.0,0.0
+still,both,0,4,,0,,0.0,0.0,0.0,0.0
+still,both,0,5,,0,,0.0,0.0,0.0,0.0
+still,both,0,6,,0,,0.0,0.0,0.0,0.0
+still,both,0,7,,0,,0.0,0.0,0.0,0.0
+still,both,0,8,,0,,0.0,0.0,0.0,0.0
+still,both,0,9,,0,,0.0,0.0,0.0,0.0
+still,both,0,10,,0,,0.0,0.0,0.0,0.0
+still,both,0,11,,0,,0.0,0.0,0.0,0.0
+still,both,1,0,5,35,gap_um q q_error_um xL xR,3.814697265625,0.0,0.0,0.0
+still,both,1,1,5,35,gap_um xR,-3.814697265625,0.0,0.0,-3.814697265625
+still,both,1,2,,0,,0.0,0.0,0.0,0.0
+still,both,1,3,,0,,0.0,0.0,0.0,0.0
+still,both,1,4,,0,,0.0,0.0,0.0,0.0
+still,both,1,5,,0,,0.0,0.0,0.0,0.0
+still,both,1,6,,0,,0.0,0.0,0.0,0.0
+still,both,1,7,,0,,0.0,0.0,0.0,0.0
+still,both,1,8,,0,,0.0,0.0,0.0,0.0
+still,both,1,9,,0,,0.0,0.0,0.0,0.0
+still,both,1,10,,0,,0.0,0.0,0.0,0.0
+still,both,1,11,,0,,0.0,0.0,0.0,0.0
+settle,both,0,0,,0,,0.0,0.0,0.0,0.0
+settle,both,0,1,,0,,0.0,0.0,0.0,0.0
+settle,both,0,2,,0,,0.0,0.0,0.0,0.0
+settle,both,0,3,,0,,0.0,0.0,0.0,0.0
+settle,both,0,4,,0,,0.0,0.0,0.0,0.0
+settle,both,0,5,,0,,0.0,0.0,0.0,0.0
+settle,both,0,6,,0,,0.0,0.0,0.0,0.0
+settle,both,0,7,,0,,0.0,0.0,0.0,0.0
+settle,both,0,8,,0,,0.0,0.0,0.0,0.0
+settle,both,0,9,,0,,0.0,0.0,0.0,0.0
+settle,both,0,10,,0,,0.0,0.0,0.0,0.0
+settle,both,0,11,,0,,0.0,0.0,0.0,0.0
+settle,both,1,0,32,8,J kinetic_uJ momentum_mNs q qdot vxL vxR xL xR,0.0,-238.4185791015625,-488.28125,0.0
+settle,both,1,1,32,8,gap_um kinetic_uJ momentum_mNs q qdot vxL xL,0.0,-476.837158203125,0.0,-30.517578125
+settle,both,1,2,,0,,0.0,0.0,0.0,0.0
+settle,both,1,3,,0,,0.0,0.0,0.0,0.0
+settle,both,1,4,,0,,0.0,0.0,0.0,0.0
+settle,both,1,5,,0,,0.0,0.0,0.0,0.0
+settle,both,1,6,,0,,0.0,0.0,0.0,0.0
+settle,both,1,7,,0,,0.0,0.0,0.0,0.0
+settle,both,1,8,,0,,0.0,0.0,0.0,0.0
+settle,both,1,9,,0,,0.0,0.0,0.0,0.0
+settle,both,1,10,,0,,0.0,0.0,0.0,0.0
+settle,both,1,11,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,0,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,1,32,8,gap_um q q_error_um xL xR,0.0,0.0,0.0,-3.8137659430503845
+both,syncpose,0,2,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,3,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,4,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,5,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,6,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,7,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,8,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,9,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,10,,0,,0.0,0.0,0.0,0.0
+both,syncpose,0,11,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,0,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,1,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,2,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,3,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,4,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,5,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,6,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,7,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,8,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,9,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,10,,0,,0.0,0.0,0.0,0.0
+both,syncpose,1,11,,0,,0.0,0.0,0.0,0.0

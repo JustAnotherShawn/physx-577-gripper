@@ -1,0 +1,103 @@
+suite,case,host,source,initial_left_mm,initial_right_mm
+gripper,original_9p99,gripper,matrix endpoints and opening,45.01000043749809,45.0000000949949
+gripper,original_10,gripper,matrix endpoints and opening,44.99999989569187,45.0000000949949
+gripper,original_10p01,gripper,matrix endpoints and opening,44.990000285208225,45.0000000949949
+gripper,original_10p0000001,gripper,matrix endpoints and opening,44.99999989569187,45.0000000949949
+gripper,original_10p000001,gripper,matrix endpoints and opening,44.9999989643693,45.0000000949949
+gripper,original_9p999999,gripper,matrix endpoints and opening,45.000000827014446,45.0000000949949
+gripper,original_9p9999999,gripper,matrix endpoints and opening,44.99999989569187,45.0000000949949
+gripper,original_10p0000005,gripper,matrix endpoints and opening,44.99999989569187,45.0000000949949
+gripper,original_10p0000006,gripper,matrix endpoints and opening,44.9999989643693,45.0000000949949
+gripper,original_10p00001,gripper,matrix endpoints and opening,44.99998965114355,45.0000000949949
+gripper,original_10p0001,gripper,matrix endpoints and opening,44.99990024417639,45.0000000949949
+gripper,original_10p001,gripper,matrix endpoints and opening,44.998999655246735,45.0000000949949
+gripper,centred_8,gripper,matrix endpoints and opening,46.000000059604645,46.00000002607703
+gripper,centred_9,gripper,matrix endpoints and opening,45.49999997764826,45.499999944120646
+gripper,centred_9p99,gripper,matrix endpoints and opening,45.00500016659498,45.004999900236726
+gripper,centred_10p01,gripper,matrix endpoints and opening,44.99499962478876,44.995000056922436
+gripper,centred_11,gripper,matrix endpoints and opening,44.499999813735485,44.500000013038516
+gripper,centred_12,gripper,matrix endpoints and opening,43.9999997317791,44.00000004749745
+gripper,centred_14,gripper,matrix endpoints and opening,42.999999567866325,43.0
+gripper,centred_15,gripper,matrix endpoints and opening,42.50000041723251,42.499999976251274
+gripper,centred_16,gripper,matrix endpoints and opening,42.00000033527613,41.99999995250255
+gripper,centred_18,gripper,matrix endpoints and opening,40.99999924004078,40.9999999050051
+gripper,centred_19p99,gripper,matrix endpoints and opening,40.00500027835369,40.005000011995435
+gripper,centred_20,gripper,matrix endpoints and opening,39.999999076128006,39.99999997392297
+gripper,centred_20p01,gripper,matrix endpoints and opening,39.99499973654747,39.9949999358505
+gripper,centred_22,gripper,matrix endpoints and opening,39.00000077486038,38.999999810010195
+gripper,centred_30,gripper,matrix endpoints and opening,35.00000011920929,34.99999962002039
+gripper,centred_40,gripper,matrix endpoints and opening,29.999999299645427,29.999999731779102
+gripper,centred_50,gripper,matrix endpoints and opening,24.999998480081562,25.000000774860386
+gripper,centred_80,gripper,matrix endpoints and opening,10.00000160932541,10.000000178813938
+gripper,shiftL_10,pose,matrix endpoints and opening,44.994999895691876,45.005000094994905
+gripper,shiftR_10,pose,matrix endpoints and opening,45.004999895691874,44.99500009499491
+gripper,rawQ_9p99,rawQ,matrix endpoints and opening,45.01000043749809,45.0000000949949
+gripper,rawQ_10,rawQ,matrix endpoints and opening,44.99999989569187,45.0000000949949
+gripper,rawQ_10p01,rawQ,matrix endpoints and opening,44.990000285208225,45.0000000949949
+gripper,pose20_20,pose,matrix endpoints and opening,40.00000011920929,40.00000009499491
+gripper,wide_10,wide,matrix endpoints and opening,54.99999989569188,55.0000000949949
+gripper,wide_20,wide,matrix endpoints and opening,49.99999907612801,49.99999997392297
+gripper,wide_99p99,wide,matrix endpoints and opening,10.004999309778217,10.005001604557036
+gripper,wide_100,wide,matrix endpoints and opening,9.999999970197681,9.999998539686201
+gripper,wide_100p01,wide,matrix endpoints and opening,9.995000630617145,9.994999200105665
+regression,original_10,regression,pre-step cooked points,45.00000085681674,45.00000062398609
+regression,P0X0Z0_10,regression,pre-step cooked points,45.00000085681674,45.00000062398609
+regression,P0X0Z1_10,regression,pre-step cooked points,45.00000085681674,45.00000062398609
+regression,original_9p999999,regression,pre-step cooked points,45.000001788139315,45.00000062398609
+regression,original_10p000001,regression,pre-step cooked points,44.999999925494166,45.00000062398609
+regression,size_1,regression,pre-step cooked points,49.500001128762925,49.50000066310164
+regression,size_2,regression,pre-step cooked points,49.00000058114526,49.00000058114525
+regression,size_3,regression,pre-step cooked points,48.50000049918887,48.500000499188864
+regression,size_4,regression,pre-step cooked points,48.00000134855506,48.00000041723248
+regression,size_5,regression,pre-step cooked points,47.50000126659867,47.50000033527609
+regression,size_6,regression,pre-step cooked points,47.00000118464229,47.00000071898099
+regression,size_7,regression,pre-step cooked points,46.5000011026859,46.500000637024606
+regression,size_8,regression,pre-step cooked points,46.00000102072951,46.00000055506822
+regression,size_9,regression,pre-step cooked points,45.50000093877313,45.50000047311183
+regression,size_9p5,regression,pre-step cooked points,45.25000136345622,45.25000043213364
+regression,size_9p9,regression,pre-step cooked points,45.05000077188012,45.05000053904947
+regression,size_9p99,regression,pre-step cooked points,45.00500112771985,45.00500042922791
+regression,size_9p999999,regression,pre-step cooked points,45.000001788139315,45.00000108964738
+regression,size_10,regression,pre-step cooked points,45.00000085681674,45.00000062398609
+regression,size_10p000001,regression,pre-step cooked points,45.00000085681674,44.99999992549416
+regression,size_10p01,regression,pre-step cooked points,44.99500058591363,44.99500058591362
+regression,size_11,regression,pre-step cooked points,44.500000774860354,44.5000005420297
+regression,size_12,regression,pre-step cooked points,44.00000069290397,44.00000057648864
+regression,size_20,regression,pre-step cooked points,40.000000037252875,40.000000502914155
+regression,size_40,regression,pre-step cooked points,30.000000260770292,30.000000260770292
+regression,tiltY_m3_5,regression,pre-step cooked points,39.61028031829222,39.59109281894957
+regression,tiltY_m0p25_5,regression,pre-step cooked points,46.84122308326252,46.84108887841541
+regression,tiltY_m0p01_5,regression,pre-step cooked points,47.47365373351631,47.47365258907145
+regression,tiltY_0p01_5,regression,pre-step cooked points,47.47365373351625,47.47365258907139
+regression,tiltY_0p25_5,regression,pre-step cooked points,46.84122308326251,46.8410888784154
+regression,tiltY_3_5,regression,pre-step cooked points,39.610280318292205,39.591092818949555
+regression,tiltZ_m3_5,regression,pre-step cooked points,41.93924117878661,41.92005373346748
+regression,tiltZ_m0p25_5,regression,pre-step cooked points,47.03539926775643,47.03526506653222
+regression,tiltZ_m0p01_5,regression,pre-step cooked points,47.481413654650375,47.4814125100956
+regression,tiltZ_0p01_5,regression,pre-step cooked points,47.481413654650375,47.4814125100956
+regression,tiltZ_0p25_5,regression,pre-step cooked points,47.03539926775643,47.03526506653222
+regression,tiltZ_3_5,regression,pre-step cooked points,41.93924117878661,41.92005373346748
+regression,tiltY_m3_10,regression,pre-step cooked points,37.11370608205477,37.09451928024679
+regression,tiltY_m0p25_10,regression,pre-step cooked points,44.34124647232901,44.341112965967184
+regression,tiltY_m0p01_10,regression,pre-step cooked points,44.97365336179193,44.97365291583899
+regression,tiltY_0p01_10,regression,pre-step cooked points,44.973653361791875,44.97365291583894
+regression,tiltY_0p25_10,regression,pre-step cooked points,44.341246472329,44.34111296596716
+regression,tiltY_3_10,regression,pre-step cooked points,37.113706082054755,37.09451928024678
+regression,tiltZ_m3_10,regression,pre-step cooked points,39.442666932902114,39.42348018511765
+regression,tiltZ_m0p25_10,regression,pre-step cooked points,44.535422656175975,44.53528915343704
+regression,tiltZ_m0p01_10,regression,pre-step cooked points,44.98141328294563,44.981412836882775
+regression,tiltZ_0p01_10,regression,pre-step cooked points,44.98141328294563,44.981412836882775
+regression,tiltZ_0p25_10,regression,pre-step cooked points,44.535422656175975,44.53528915343704
+regression,tiltZ_3_10,regression,pre-step cooked points,39.442666932902114,39.42348018511765
+regression,tiltY_m3_12,regression,pre-step cooked points,36.115076387559796,36.0958897020076
+regression,tiltY_m0p25_12,regression,pre-step cooked points,43.3412558279556,43.341122438007986
+regression,tiltY_m0p01_12,regression,pre-step cooked points,43.97365321310218,43.97365288356456
+regression,tiltY_0p01_12,regression,pre-step cooked points,43.97365321310213,43.97365288356451
+regression,tiltY_0p25_12,regression,pre-step cooked points,43.341255827955585,43.34112243800797
+regression,tiltY_3_12,regression,pre-step cooked points,36.115076387559775,36.095889702007575
+regression,tiltZ_m3_12,regression,pre-step cooked points,38.44403723454831,38.42485060301962
+regression,tiltZ_m0p25_12,regression,pre-step cooked points,43.53543201154379,43.53529862521907
+regression,tiltZ_m0p01_12,regression,pre-step cooked points,43.98141313426373,43.9814128046162
+regression,tiltZ_0p01_12,regression,pre-step cooked points,43.98141313426373,43.9814128046162
+regression,tiltZ_0p25_12,regression,pre-step cooked points,43.53543201154379,43.53529862521907
+regression,tiltZ_3_12,regression,pre-step cooked points,38.44403723454831,38.42485060301962

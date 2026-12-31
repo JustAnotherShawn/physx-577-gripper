@@ -1,0 +1,75 @@
+MOMENTUM AND ENERGY CHECKS (end of run, t = 2 s)
+
+Case A, 4 ms discrete scheme
+  linear momentum: initial (n,t,k) = (-5.299999743e-04, +9.872e-12, +0.000e+00) N s
+     load impulse       (n,t,k) = (-5.300000012e-03, -2.235e-10, +0.000e+00) N s
+     support reaction on tip (n,t,k) = (+5.829999986e-03, -9.084e-09, +5.750e-18) N s  (the fixed plate absorbs the opposite)
+     final              (n,t,k) = (-3.331252917e-14, -9.297e-09, +5.750e-18) N s ; residual = 1.75e-18 N s
+  angular momentum about the world origin: initial (n,t,k) = (+9.319727e-21, +5.003490e-13, +8.381344e-14) N m s
+     external angular impulse (load force and moment, support reaction) (n,t,k) = (-2.477903e-11, -5.002585e-13, -5.568089e-11)
+     final (n,t,k) = (-2.477903e-11, +9.048905e-17, -5.559708e-11) ; residual = 3.17e-21 N m s
+  energy: KE initial 5.299999920e-06 J, final 3.699946145e-15 J
+     work of the load          +4.117568507e-05 J   (per-step value; at 4 ms each load impulse is first added and then removed by the contact, which inflates both this and the contact loss by the same amount)
+     contact, normal impulses  -4.647568499e-05 J
+     contact, tangential       +0.000000000e+00 J   (in a sticking impact this part alone can be positive; the contact total is what is dissipated)
+     contact total             -4.647568499e-05 J
+     angular damping           -0.000000000e+00 J
+     orientation-update error  +5.582e-27 J  (integrator artefact, -> 0 with h)
+     balance residual          -5.58e-27 J
+
+Case A, 3D stepper with landing, h = 61 ns (cross-check of the event-resolved solution)
+  linear momentum: initial (n,t,k) = (-5.299999743e-04, +9.872e-12, +0.000e+00) N s
+     load impulse       (n,t,k) = (-5.300000012e-03, -2.235e-10, +0.000e+00) N s
+     support reaction on tip (n,t,k) = (+5.987126919e-03, -9.115e-09, +3.899e-06) N s  (the fixed plate absorbs the opposite)
+     final              (n,t,k) = (+1.571269331e-04, -9.329e-09, +3.899e-06) N s ; residual = 9.86e-14 N s
+  angular momentum about the world origin: initial (n,t,k) = (+9.319727e-21, +5.003490e-13, +8.381344e-14) N m s
+     external angular impulse (load force and moment, support reaction) (n,t,k) = (-2.310623e-11, +7.583650e-07, -5.756402e-11)
+     final (n,t,k) = (-2.310621e-11, +7.583655e-07, -5.748024e-11) ; residual = 4.66e-17 N m s
+  energy: KE initial 5.299999920e-06 J, final 1.471564752e-06 J
+     work of the load          +2.314779448e-06 J   (per-step value; at 4 ms each load impulse is first added and then removed by the contact, which inflates both this and the contact loss by the same amount)
+     contact, normal impulses  -6.143214616e-06 J
+     contact, tangential       +0.000000000e+00 J   (in a sticking impact this part alone can be positive; the contact total is what is dissipated)
+     contact total             -6.143214616e-06 J
+     angular damping           -0.000000000e+00 J
+     orientation-update error  +2.476e-20 J  (integrator artefact, -> 0 with h)
+     balance residual          -3.05e-17 J
+
+Case A, event-resolved planar reference
+  linear momentum along n: m(vn_end - vn_0) = +6.871308664814e-04 ; load -F*0.1 = -5.300000011921e-03 ; support reaction = +5.987130878397e-03 ; residual 5.2e-15 N s
+  linear momentum along k: m vk_end = +3.899296668e-06 ; support reaction (k) = +3.899296642e-06 ; residual 2.6e-14 N s
+  angular momentum about the tip COM (t): I w_end = +7.771609753481e-07 ; load M*0.1 = +1.457500082324e-05 ; support reaction moment = -1.379783984799e-05 ; residual 9.3e-17 N m s
+  energy: KE0 = 5.299999920e-06 J ; load work = +2.314250068e-06 J ; lost in the three impacts = -6.142597017e-06 J (-4.487235e-06, -1.063222e-06, -5.921402e-07) ; KE_end = 1.471652988e-06 J ; residual 1.6e-14 J
+
+Case B, 4 ms discrete scheme
+  linear momentum: initial (n,t,k) = (-5.299999743e-04, +9.872e-12, +0.000e+00) N s
+     load impulse       (n,t,k) = (-5.300000012e-03, -2.235e-10, +0.000e+00) N s
+     impulse passed tip -> plate (n,t,k) = (-5.413120557e-03, +9.760e-07, +2.597e-04) N s (internal)
+     final              (n,t,k) = (-5.829999986e-03, -2.136e-10, +0.000e+00) N s ; residual = 2.60e-18 N s
+  angular momentum about the world origin: initial (n,t,k) = (+9.319727e-21, +5.003490e-13, +8.381344e-14) N m s
+     external angular impulse (load force and moment, damping torques) (n,t,k) = (-9.741119e-08, -8.724934e-06, -1.956739e-06)
+     final (n,t,k) = (-9.741119e-08, -8.724933e-06, -1.956739e-06) ; residual = 6.89e-18 N m s
+  energy: KE initial 5.299999920e-06 J, final 4.154881824e-05 J
+     work of the load          +7.566743331e-05 J   (per-step value; at 4 ms each load impulse is first added and then removed by the contact, which inflates both this and the contact loss by the same amount)
+     contact, normal impulses  -3.358866751e-05 J
+     contact, tangential       -6.059570629e-07 J   (in a sticking impact this part alone can be positive; the contact total is what is dissipated)
+     contact total             -3.419462457e-05 J
+     angular damping           -5.224202708e-06 J
+     orientation-update error  +2.123e-10 J  (integrator artefact, -> 0 with h)
+     balance residual          +7.75e-20 J
+
+Case B, reference stepper with landing, h = 61 ns
+  linear momentum: initial (n,t,k) = (-5.299999743e-04, +9.872e-12, +0.000e+00) N s
+     load impulse       (n,t,k) = (-5.300000012e-03, -2.235e-10, +0.000e+00) N s
+     impulse passed tip -> plate (n,t,k) = (-5.426228827e-03, +7.168e-07, +2.830e-04) N s (internal)
+     final              (n,t,k) = (-5.829999986e-03, -2.136e-10, +0.000e+00) N s ; residual = 1.03e-13 N s
+  angular momentum about the world origin: initial (n,t,k) = (+9.319727e-21, +5.003490e-13, +8.381344e-14) N m s
+     external angular impulse (load force and moment, damping torques) (n,t,k) = (-1.047647e-07, -8.789497e-06, -1.962610e-06)
+     final (n,t,k) = (-1.047647e-07, -8.789497e-06, -1.962610e-06) ; residual = 1.42e-14 N m s
+  energy: KE initial 5.299999920e-06 J, final 4.156239146e-05 J
+     work of the load          +4.721513476e-05 J   (per-step value; at 4 ms each load impulse is first added and then removed by the contact, which inflates both this and the contact loss by the same amount)
+     contact, normal impulses  -5.884839103e-06 J
+     contact, tangential       +1.435788901e-07 J   (in a sticking impact this part alone can be positive; the contact total is what is dissipated)
+     contact total             -5.741260213e-06 J
+     angular damping           -5.211483208e-06 J
+     orientation-update error  +1.991e-13 J  (integrator artefact, -> 0 with h)
+     balance residual          +1.66e-16 J

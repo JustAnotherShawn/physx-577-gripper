@@ -1,0 +1,73 @@
+case,quantity,reported,computed,reported_minus_computed
+common,threshold_mm,66.667,66.666666666666667,0.00033333333333333333
+common,gamma_per_kg,12.5786,12.578616352201258,-0.000016352201257861635
+common,a_over_I,188.679,188.67924528301887,-0.00024528301886792453
+common,first_us,15.625,15.625,0
+common,second_us,46.875,46.875,0
+common,Lplus_first_mNs,.19875,0.19875,0
+common,Lminus_first_mNs,.19875,0.19875,0
+common,v_first_mm_s,-2.5,-2.5,0
+common,u_first_mm_s,2.5,2.5,0
+common,w_first_rad_s,0,0,0
+common,initial_uJ,2.650,2.65,0
+common,after_first_uJ,.6625,0.6625,0
+common,right_at_first_nm,156.25,156.25,0
+common,right_closing_mm_s,5,5,0
+0 m,increment_mNs_Lplus,0,0,0
+0 m,increment_mNs_Lminus,0,0,0
+0 m,increment_mNs_R,.198750,0.19875,0
+0 m,total_mNs_Lplus,.198750,0.19875,0
+0 m,total_mNs_Lminus,.198750,0.19875,0
+0 m,total_mNs_R,.198750,0.19875,0
+0 m,end_gap_nm_Lplus,39.0625,39.0625,0
+0 m,end_gap_nm_Lminus,39.0625,39.0625,0
+0 m,end_gap_nm_R,0,0,0
+0 m,end_rate_mm_s_Lplus,2.5,2.5,0
+0 m,end_rate_mm_s_Lminus,2.5,2.5,0
+0 m,end_rate_mm_s_R,0,0,0
+0 m,forced_stop_mNs_Lplus,-.06625,-0.06625,0
+0 m,forced_stop_mNs_Lminus,-.06625,-0.06625,0
+0 m,forced_stop_mNs_R,.265,0.265,0
+0 m,restart_total_mNs_Lplus,.1325,0.1325,0
+0 m,restart_total_mNs_Lminus,.1325,0.1325,0
+0 m,restart_total_mNs_R,.2650,0.265,0
+0 m,v_mm_s,1.250000,1.25,0
+0 m,u_mm_s,1.250000,1.25,0
+0 m,w_rad_s,0,0,0
+0 m,right_alone_Lplus_mm_s,2.5,2.5,0
+0 m,right_alone_Lminus_mm_s,2.5,2.5,0
+0 m,end_uJ,.165625,0.165625,0
+0 m,forced_stop_left_mNs,-.1325,-0.1325,0
+0 m,restart_v_mm_s,0,0,0
+0 m,restart_u_mm_s,0,0,0
+0 m,restart_w_rad_s,0,0,0
+0 m,restart_uJ,0,0,0
+0.12 m,increment_mNs_Lplus,0,0,0
+0.12 m,increment_mNs_Lminus,.0145205,0.014520547945205479,-4.7945205479452055E-8
+0.12 m,increment_mNs_R,.0444692,0.044469178082191781,2.1917808219178082E-8
+0.12 m,total_mNs_Lplus,.198750,0.19875,0
+0.12 m,total_mNs_Lminus,.213271,0.21327054794520548,4.5205479452054795E-7
+0.12 m,total_mNs_R,.0444692,0.044469178082191781,2.1917808219178082E-8
+0.12 m,end_gap_nm_Lplus,28.8955,28.895547945205479,-0.000047945205479452055
+0.12 m,end_gap_nm_Lminus,0,0,0
+0.12 m,end_gap_nm_R,0,0,0
+0.12 m,end_rate_mm_s_Lplus,1.849315,1.8493150684931507,-6.8493150684931507E-8
+0.12 m,end_rate_mm_s_Lminus,0,0,0
+0.12 m,end_rate_mm_s_R,0,0,0
+0.12 m,forced_stop_mNs_Lplus,-.59625,-0.59625,0
+0.12 m,forced_stop_mNs_Lminus,.46375,0.46375,0
+0.12 m,forced_stop_mNs_R,.265,0.265,0
+0.12 m,restart_total_mNs_Lplus,0,0,0
+0.12 m,restart_total_mNs_Lminus,.363014,0.36301369863013699,3.0136986301369863E-7
+0.12 m,restart_total_mNs_R,.117979,0.11797945205479452,-4.5205479452054795E-7
+0.12 m,v_mm_s,-1.386986,-1.3869863013698630,3.0136986301369863E-7
+0.12 m,u_mm_s,2.311644,2.3116438356164384,1.6438356164383562E-7
+0.12 m,w_rad_s,.0308219,0.030821917808219178,-1.7808219178082192E-8
+0.12 m,right_alone_Lplus_mm_s,1.5217,1.5217391304347826,-0.000039130434782608696
+0.12 m,right_alone_Lminus_mm_s,-.4348,-0.43478260869565217,-0.000017391304347826087
+0.12 m,end_uJ,.551327,0.55132705479452055,-5.4794520547945205E-8
+0.12 m,forced_stop_left_mNs,-.1325,-0.1325,0
+0.12 m,restart_v_mm_s,-.9247,-0.92465753424657534,-0.000042465753424657534
+0.12 m,restart_u_mm_s,1.5411,1.5410958904109589,0.0000041095890410958904
+0.12 m,restart_w_rad_s,.0205,0.020547945205479452,-0.000047945205479452055
+0.12 m,restart_uJ,.245034,0.24503424657534247,-2.4657534246575342E-7

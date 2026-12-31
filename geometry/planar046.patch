@@ -1,0 +1,126 @@
+--- a/physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu
++++ b/physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu
+@@ -796,6 +796,108 @@
+ 	return gjkResult;
+ }
+ 
++// PLANAR046 private convex-pair diagnostic. Assisted by Codex
++// For a failed stock orientation only, require a unique facing quadrilateral
++// at each supporting witness. All vertex positions are already in B space.
++__device__ static bool supportingQuad046(const CollideScratch& s, bool sideB,
++	const float4* planes, const PxU32* desc, const PxU8* indices, PxI32 retained,
++	const PxVec3& w, const PxVec3& n, PxReal e, PxPlane& face, PxVec3& vertex)
++{
++	const PxU32 lane = threadIdx.x;
++	const PxVec3 localW = sideB ? w : s.aToB.transformInv(w);
++	const PxVec3 localN = sideB ? n : s.aToB.rotateInv(n);
++	const PxU32 count = sideB ? s.nbPolygons1 : s.nbPolygons0;
++	const PxVec3* vertices = sideB ? s.vB : s.vA;
++	bool valid = true;
++	for (PxU32 i = lane; i < (sideB ? s.nbVertices1 : s.nbVertices0); i += 32)
++		valid &= (vertices[i] - w).dot(n) <= e;
++
++	PxI32 match = -1;
++	for (PxU32 i = lane; i < count; i += 32)
++	{
++		const float4 p = planes[i];
++		PxPlane f(shape2Vertex(PxVec3(p.x, p.y, p.z),
++			sideB ? s.scale1 : s.scale0, sideB ? s.rot1 : s.rot0), p.w);
++		f.normalize();
++		if (f.n.dot(localN) > 1.f - 8.f * PX_EPS_F32 && PxAbs(f.distance(localW)) <= e)
++		{
++			valid &= match < 0;
++			match = PxI32(i);
++		}
++	}
++	const PxU32 mask = __ballot_sync(FULL_MASK, match >= 0);
++	if (__popc(mask) != 1 || !__all_sync(FULL_MASK, valid))
++		return false;
++
++	match = __shfl_sync(FULL_MASK, match, __ffs(mask) - 1);
++	if ((retained >= 0 && retained != match) || getNbVerts(desc[match]) != 4)
++		return false;
++
++	const float4 p = planes[match];
++	face = PxPlane(shape2Vertex(PxVec3(p.x, p.y, p.z),
++		sideB ? s.scale1 : s.scale0, sideB ? s.rot1 : s.rot0), p.w);
++	face.normalize();
++	if (lane < 4)
++	{
++		const PxU8* ids = indices + getVRef8(desc[match]);
++		vertex = vertices[ids[lane]];
++		const PxVec3 edge = vertices[ids[(lane + 1) & 3]] - vertex;
++		const PxReal length = edge.magnitude();
++		valid = length > 8.f * e && PxAbs((vertex - w).dot(n)) <= e
++			&& (w - vertex).dot(edge.cross(n)) <= e * length;
++	}
++	return __all_sync(FULL_MASK, valid);
++}
++
++__device__ static bool planar046(CollideScratch& s, TemporaryContacts& tmp, PxU8& count,
++	const float4* planesA, const PxU32* descA, const PxU8* indicesA, PxI32 retainA,
++	const float4* planesB, const PxU32* descB, const PxU8* indicesB, PxI32 retainB)
++{
++	const PxReal e = 4.f * PX_EPS_F32 * s.toleranceLength;
++	const PxVec3 n = s.gjkOutput.direction;
++	const PxVec3 wA = s.gjkOutput.closestPointA, wB = s.gjkOutput.closestPointB;
++	const PxReal d = (wB - wA).dot(n);
++	if (s.gjkOutput.degenerate || !(e > 0.f && d > 8.f * e && d < s.contactDistance
++		&& PxAbs(n.magnitudeSquared() - 1.f) <= 8.f * PX_EPS_F32
++		&& (wB - wA - d * n).magnitudeSquared() <= e * e))
++		return false;
++
++	PxPlane a, b;
++	PxVec3 va(0.f), vb(0.f);
++	if (!supportingQuad046(s, false, planesA, descA, indicesA, retainA, wA, n, e, a, va)
++		|| !supportingQuad046(s, true, planesB, descB, indicesB, retainB, wB, -n, e, b, vb))
++		return false;
++
++	const bool refB = PxAbs(b.n.dot(n)) > PxAbs(a.n.dot(s.aToB.rotateInv(-n)));
++	a = a.transform(s.aToB);
++	a.normalize();
++	const PxPlane ref = refB ? b : a;
++	const int size = polyClip(ref, refB ? vb : va, 4, refB ? a : b, refB ? va : vb, 4,
++		ref.n, s.contactDistance, tmp);
++	__syncwarp();
++	if (size < 3 || size > 4)
++		return false;
++
++	const PxU32 lane = threadIdx.x;
++	const PxVec3 p = tmp.pos[lane % size];
++	const PxReal sep = tmp.sep[lane % size];
++	const PxVec3 u = tmp.pos[1] - tmp.pos[0], v = p - tmp.pos[0];
++	const PxReal area = u.cross(v).dot(n);
++	const PxReal span2 = PxMax(u.magnitudeSquared(), v.magnitudeSquared());
++	const bool resolved = span2 > 0.f && area * area > 64.f * e * e * span2;
++	const bool consistent = p.isFinite() && PxAbs(sep - d) <= 4.f * e;
++	const bool accept = __all_sync(FULL_MASK, consistent) && __any_sync(FULL_MASK, resolved);
++	__syncwarp(); // finish reads before a stock retry reuses the clip scratch
++	if (!accept)
++		return false;
++
++	const PxVec3 q = p + ref.n * sep;
++	count = writeContacts(s.manifoldContactPointsLocalNormalPen, s.manifoldContactPointsA,
++		s.manifoldContactPointsB, (1 << size) - 1, s.aToB.transformInv(refB ? q : p),
++		refB ? p : q, refB ? ref.n : -ref.n, sep);
++	return true;
++}
++
+ __device__ static
+ bool generateConvexContacts(EpaAndClipScratch& ss_epa_clip_scratch, CollideScratch& ss_scratch,
+ 	PxU32& persistentContactManifoldMoreDataW,
+@@ -911,6 +1013,14 @@
+ 		incidentPolygon_plane.normalize();
+ 
+ 		PxReal orthoEps = 1e-6;
++
++		const bool faceA046 = normal.dot(incidentPolygon_plane.n) >= orthoEps;
++		const bool faceB046 = normal.dot(referencePolygon_plane.n) <= -orthoEps;
++		if ((!faceA046 || !faceB046) && planar046(ss_scratch,
++			*reinterpret_cast<TemporaryContacts*>(&ss_epa_clip_scratch), numManifoldContacts,
++			pPolygonPlanes0, vRef8NbVertsMinIndex0, polyData0_vertexData8, faceA046 ? bestPlaneAIdx : -1,
++			pPolygonPlanes1, vRef8NbVertsMinIndex1, polyData1_vertexData8, faceB046 ? bestPlaneBIdx : -1))
++			return true;
+ 
+ 		if (fabs(normal.dot(referencePolygon_plane.n)) >= orthoEps && fabs(normal.dot(incidentPolygon_plane.n)) >= orthoEps)
+ 		{

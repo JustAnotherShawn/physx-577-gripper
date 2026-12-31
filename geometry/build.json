@@ -1,0 +1,146 @@
+{
+  "name": "planar046",
+  "source_commit": "6dc53585d7db07346f53d0598a5fd3bfdce47d8d",
+  "archive_sha256": "ac2e3609b7ffb0c5c91014083dafd31e92d2d490e8991880c0e45eda18922a6e",
+  "inputs": {
+    "SUPPORT-PLANAR046.md": "c772da59a39cf7edf174da30f095826f8325a1c3868cbcc3090e87a46bc4110d",
+    "planar046.patch": "f8063ddb1ac739b589be261e43045eeb794f0508cc3e0c21e0c1d329fae86d6f",
+    "planar046-targets.csv": "c689a3e04ae90e283215a28e342831c25b763cb58221a58522ab8cf0485540e6"
+  },
+  "receipt_sha256": "42ee2be76c90fe34eb2fbe9284c303b049d5108e4cadb1dca33661553ed34a09",
+  "orig_sha256": "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+  "modified_sha256": "512fb06257cb1926444c34432858d553eba4603223c2d9ffe03c93e6a3cd1f66",
+  "patches": {
+    "planar046.patch": "f8063ddb1ac739b589be261e43045eeb794f0508cc3e0c21e0c1d329fae86d6f"
+  },
+  "patch_chain": [
+    {
+      "step": 1,
+      "file": "physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu",
+      "patch": "planar046.patch",
+      "sha256": "f8063ddb1ac739b589be261e43045eeb794f0508cc3e0c21e0c1d329fae86d6f",
+      "before": "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+      "after": "512fb06257cb1926444c34432858d553eba4603223c2d9ffe03c93e6a3cd1f66"
+    }
+  ],
+  "previous_stock": {
+    "variant": "control",
+    "files_compared": 2171,
+    "changed_from_archive": [
+      "physx/source/compiler/cmakegpu/CMakeLists.txt"
+    ],
+    "cudaGJKEPA.cu": "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+    "PhysXGpu.dll": "f37d026a34006c33c2f8e4849fb69de01be1d1362cefb90295372f30b8ed56da",
+    "staged_Plugins_PhysXGpu_64.dll": "f37d026a34006c33c2f8e4849fb69de01be1d1362cefb90295372f30b8ed56da",
+    "library_bytes": 35885568
+  },
+  "architecture_setup_sha256": "f3fdcae99ccd5d9316f5ad07e6d8d44f2fdc2b738f3f650a8f8662937336c982",
+  "archived_files_checked": 2171,
+  "physx_files_checked": 2170,
+  "changes_against_archive": {
+    "physx/source/compiler/cmakegpu/CMakeLists.txt": [
+      "9e486ef6bfc1c696f4394127d760fc0bb9d3791c83ea200897ae22efb2f85aab",
+      "f3fdcae99ccd5d9316f5ad07e6d8d44f2fdc2b738f3f650a8f8662937336c982"
+    ],
+    "physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu": [
+      "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+      "512fb06257cb1926444c34432858d553eba4603223c2d9ffe03c93e6a3cd1f66"
+    ]
+  },
+  "changes_against_stock": {
+    "physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu": [
+      "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+      "512fb06257cb1926444c34432858d553eba4603223c2d9ffe03c93e6a3cd1f66"
+    ]
+  },
+  "verified": true,
+  "checked": true,
+  "architecture": "sm_86",
+  "compiler_proof": {
+    "checked_utc": "2026-12-31T00:55:39.019641+00:00",
+    "configuration": "cmake -S PhysX-0.6.4/physx -B bc -G Ninja -DCMAKE_BUILD_TYPE=checked -DCMAKE_CUDA_ARCHITECTURES=86-real -DCUDAToolkit_ROOT=PATH_TO_CUDA -DPX_GENERATE_GPU_PROJECTS=ON -DPX_GENERATE_GPU_STATIC_LIBRARIES=OFF -DPX_GENERATE_STATIC_LIBRARIES=ON -DPX_BUILDSNIPPETS=OFF -DPX_BUILDPVDRUNTIME=ON -DNV_USE_STATIC_WINCRT=OFF",
+    "build": "cmake --build bc --target PhysXGpu --config checked --parallel 13",
+    "architecture": "sm_86",
+    "cuda_flags_verified": [
+      "sm_86",
+      "-DPX_CHECKED=1",
+      "-DPX_PHYSX_STATIC_LIB",
+      "-DPX_SUPPORT_OMNI_PVD=1",
+      "-DPX_SUPPORT_PVD=1",
+      "-DNDEBUG",
+      "-Xcompiler=-MD",
+      "-use_fast_math",
+      "-ftz=true",
+      "-prec-div=false",
+      "-prec-sqrt=false",
+      "-std=c++14"
+    ],
+    "nvcc_commands": 61,
+    "configured_commands": 622,
+    "target_commands": 145,
+    "normalized_command_mismatches": 0,
+    "normalization": "Replace the isolated candidate prefix with the original build prefix. Collapse whitespace and compare all commands with multiplicity.",
+    "stock_compile_commands_sha256": "ed4c82f56f86639b5d2907812f627ea51d895c68393baeae9a6c775c5ff472f1",
+    "compile_commands_sha256": "b486cdae48a137593d39c3ec06eadcd078b18295e30bcdfdbe963cd2e9466016",
+    "plan_sha256": "8750929e4a73bc4916c8093fdb60b0a1fd3af8b543a5639f33fe385c188b5e06",
+    "stock_plan_sha256": "05f92eec6a51adf1dafc7753a502eb71e0d39eb8a3d04d494e3974a519198849",
+    "nvcc_sha256": "313cc032fb84bb9d53cb967843bc761f1f8959cb3aa924246659fde13afd8f14",
+    "new_compile_sha256": "791d4f402a463c8343e843836d142a912d9170ffd16548278b5ad8d8614995e6",
+    "prior_compile_sha256": "07fad01d6542d2597dc9a560ffa17e8793c78f28e245e8d736328aa7a5925582"
+  },
+  "source_manifest_sha256": "3d412132d5627b49f55280ec7ed56385beb544e3d90357f796f16728d614fabe",
+  "original_stock": {
+    "dll_sha256": "f37d026a34006c33c2f8e4849fb69de01be1d1362cefb90295372f30b8ed56da",
+    "exports": [
+      "PxCreateCudaContextManager",
+      "PxCreatePhysXGpu",
+      "PxGetSuggestedCudaDeviceOrdinal",
+      "PxGpuCreatePhysicsGpu",
+      "PxGpuCudaRegisterFatBinary",
+      "PxGpuCudaRegisterFunction",
+      "PxGpuGetCudaFunctionTable",
+      "PxGpuGetCudaFunctionTableSize",
+      "PxGpuGetCudaModuleTable",
+      "PxGpuGetCudaModuleTableSize",
+      "PxSetPhysXGpuFoundationInstance",
+      "PxSetPhysXGpuProfilerCallback"
+    ],
+    "source_sha256": "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+    "manifest_sha256": "3f6809a3d8a809fe459acf6b72f1ce9c19c9b55849a162b911a056646bda53f3"
+  },
+  "linked_unit": {
+    "archive_sha256": "6888ea27af1a87e779ca8bec0e37170d89f9344a6afcf2f45e63877082223761",
+    "object_sha256": "cc69bcff39468c9959cc5d1ee649064271e5611b36f4fda2ce50553fbac139d8",
+    "object_bytes": 1520835,
+    "archive_offset": 22675754,
+    "linked_symbol": "0001:00031170       initNarrowphaseKernels6    0000000180032170 f   cudaGJKEPA.cu.obj",
+    "map_sha256": "35073b475be19129db8a4f77007b423eb7b3ead8c929f02c78d49005b5256d28",
+    "unit_map_references": 121,
+    "dll_sha256": "befc274ac6669b69d4290401672c535b7158d4d2d2cbbdc6d4a0c25f29a8afe9",
+    "exports": [
+      "PxCreateCudaContextManager",
+      "PxCreatePhysXGpu",
+      "PxGetSuggestedCudaDeviceOrdinal",
+      "PxGpuCreatePhysicsGpu",
+      "PxGpuCudaRegisterFatBinary",
+      "PxGpuCudaRegisterFunction",
+      "PxGpuGetCudaFunctionTable",
+      "PxGpuGetCudaFunctionTableSize",
+      "PxGpuGetCudaModuleTable",
+      "PxGpuGetCudaModuleTableSize",
+      "PxSetPhysXGpuFoundationInstance",
+      "PxSetPhysXGpuProfilerCallback"
+    ],
+    "architecture": "x64"
+  },
+  "library_sha256": "befc274ac6669b69d4290401672c535b7158d4d2d2cbbdc6d4a0c25f29a8afe9",
+  "library_bytes": 35997696,
+  "gpu_build_exit": 0,
+  "nvcc_commands": 61,
+  "nvcc_px577_flags": [],
+  "build_started_utc": "2026-12-31T00:55:39.063437+00:00",
+  "build_completed_utc": "2026-12-31T00:56:17.142104+00:00",
+  "build_log_sha256": "8c32672a0af266e9539fb7c72207a0bc80c364363dc38c7875d3c0f078457147",
+  "fresh_builds": 1,
+  "host_probe_runs": 0
+}

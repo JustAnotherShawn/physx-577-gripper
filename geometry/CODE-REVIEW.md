@@ -1,0 +1,18 @@
+# PLANAR046 device review
+
+Assisted by Codex
+
+Review of patch SHA-256 `f8063ddb1ac739b589be261e43045eeb794f0508cc3e0c21e0c1d329fae86d6f` against stock commit `6dc53585d7db07346f53d0598a5fd3bfdce47d8d`. References below use stock source line numbers relative to PhysX. Patch lines refer to the unified diff itself. This is a source review only.
+
+## Limits of this candidate
+
+1. A positive gap is insufficient to certify all contact positions. Patch lines 83–105 check the reported distance and a finite point, and require one resolved triangle anchored at the first two points. They do not check reconstructed coordinates against both polygons or insist the fourth point is distinct. Stock `physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu` lines 174–187 compute an edge intersection by division and explicitly reject a zero denominator. A small nonzero denominator can amplify rounding. On nearly parallel faces a misplaced tangential point could pass the distance test and change torque. This is a risk to investigate, with no such failure established on the recorded gripper.
+2. The check applies to any eligible convex pair, including boxes. Cooked face winding, valid scales and ordinary numerical ranges matter. The fixed length band uses scene tolerance length. It does not scale with the magnitude of the transformed coordinates. Projected near-alignment and a band of support heights are approximations to coplanarity. Sub-band tilt, duplicated points and almost touching edges require more coverage. Missing a candidate falls through to the stock choices, including known false penetration on some oblique inputs. Two weakly facing normals can also bypass the test. The diagnostic intentionally excludes true overlap and clips producing five or more points.
+3. A cached pair can skip stage 2 through the refresh and keep flag at lines 2251–2330 and 2633–2636. The helper runs only on full regeneration after adding the GJK/EPA point at 837–870. Live refresh, prior manifold reduction, solver response and the optional average point in the finishing kernel at 1735–1754 are outside the empty-manifold host checks. The 9.999999 mm delayed trace had four prior points. A reconstructed witness establishes the geometry of a regeneration, with no evidence by itself that this path was entered on a later live run.
+4. In the archived fast-contraction host results, 81 of 218 inactive evaluations differed from stock in at least one contact word despite matching counts and printed minimum distances. The exact cause and effect on motion are unmeasured. Report matching fields and measured native outcomes separately. No broad bitwise or performance guarantee follows. The exceptional path scans vertices and faces again, and may clip a second time on fallback. Register usage and timing need native measurement.
+
+## Device-path checks
+
+The stage 2 launch in `physx/source/gpunarrowphase/src/PxgNarrowphaseCore.cpp` lines 899–904 uses a warp across x. `physx/source/gpunarrowphase/include/cudaNpCommon.h` lines 17–18 set one warp per block and 32 temporary contacts. The stage 2 kernel allocates separate pair scratch at 2376–2384 in `cudaGJKEPA.cu`. It sorts geometry types at 2412–2421. Sphere and capsule branch separately at 1376–1438. Their selector is unchanged.
+
+Both prepared vertex arrays are in B space at 1272–1275. The new ballots return uniform decisions, including the single-lane match and the separate multiple-match check. A rejected clip is synchronized before reuse. Only accepted sizes three and four reach the write. The reference choice, A-local conversion, B point, normal sign and contact mask agree with the stock writes at 936–993. No immediate warp-participation, scratch-capacity or sign error was evident under these assumptions.

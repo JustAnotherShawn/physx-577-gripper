@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhysX #577 · Gripper test results</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f4ef;color:#132f32;margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:32px 4vw}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{font-size:13px;font-weight:600;color:#425b5c}
+header{border-bottom:1px solid #b8c7bf;padding-bottom:15px}
+h1,h2,p{margin:0}h1{font-size:clamp(31px,4.2vw,52px);line-height:1.07;letter-spacing:-.047em;max-width:880px;margin:29px 0 15px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.03em;margin:6px 0 9px}
+p{color:#425757;font-size:15px}.intro{font-size:18px;max-width:870px}.tag{font-size:12px;font-weight:750;letter-spacing:.085em;text-transform:uppercase;color:#086653}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 14px}
+article,section{overflow-wrap:anywhere;border:1px solid #d4ddd6;background:white;border-radius:14px;padding:clamp(15px,2vw,24px);min-width:0}
+article.warn{border-top:4px solid #b94d29}.warn .tag,.stock{color:#a23e1c}article.good{border-top:4px solid #148572}.trial{color:#086653}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;line-height:1.35}
+td,th{border-bottom:1px solid #e2e8e3;text-align:right;padding:8px 2px}th:first-child{text-align:left}thead{color:#546765;font-size:12px}tbody th{font-weight:600}
+.good td:nth-child(3){font-weight:750;color:#086653}
+button,select{font:inherit;color:inherit;max-width:100%;border:1px solid #aabeb7;background:white;padding:8px 12px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{background:#e1f2ee}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d88c35}
+.chart{position:relative;height:174px;margin:22px 6px 0 40px}
+.chart svg{width:100%;height:100%;display:block;overflow:visible}.tick{position:absolute;white-space:nowrap;overflow-wrap:normal;width:32px;text-align:right;right:calc(100% + 10px);font:12px system-ui;transform:translateY(-50%);color:#5e6a6a}
+#marker{position:absolute;top:0;bottom:0;width:1px;background:#233e46;pointer-events:none}
+#scrub{width:100%;margin:8px 0;accent-color:#193f42;cursor:pointer}
+.ticks{font-size:12px;color:#536563;display:flex;justify-content:space-between}
+.controls{margin:0 6px 15px 40px}.events{display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:15px 0;font-size:14px}
+.metrics div{padding:10px;background:#f3f6f4;border-radius:9px}
+.metrics strong{display:block;font-size:clamp(15px,2vw,23px);letter-spacing:-.025em;line-height:1.4}
+.med{color:#f4f4e9;background:#143b3e}.med p{color:#d2e1dd}.med .tag{color:#8ad6c2}.med b{color:white}
+.med strong{font-size:32px;display:block;letter-spacing:-.045em;margin:10px 0 0}
+.micro{font-size:13px}footer{border-top:1px solid #b8c7bf;padding:16px 0 0}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.metrics{gap:6px}.metrics div{padding:7px}}
+@media(max-width:540px){main{padding:18px 10px}table{font-size:12px}thead{font-size:11px}table{table-layout:fixed;overflow-wrap:anywhere}.metrics{grid-template-columns:1fr 1fr}.metrics div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}td,th{padding:7px 1px}header{font-size:12px}.intro{font-size:16px}select{font-size:15px}}
+@media(max-width:365px){article,section{padding:11px}.metrics strong{font-size:13px}table{font-size:11px}thead{font-size:10px}.events{gap:3px}.events button{padding:7px;font-size:12px}}
+@media print{main{padding:0}body{background:white}article,section{break-inside:avoid}.events, input{display:none}.med,.med p,.med b,.med .tag{color:#132f32;background:white}}
+</style></head>
+<body><main>
+<header><span>PHYSX #577 &nbsp; / &nbsp; PLANAR046</span><span>Recorded simulation &nbsp; · &nbsp; RTX 3090 &nbsp; · &nbsp; 16 paired cases</span></header>
+<h1>Two unloaded grasps held steady.<br>The loaded tests still failed.</h1>
+<p class="intro">With the contact change, peak plate drift fell to <b>0.88 µm</b> at both 10 mm and 9.999999 mm. In the straight grasp, the first deep report moved from frame 135 to frame 250, when the load began. All four tilted loads reproduced the stock failures exactly.</p>
+<div class="grid">
+<article class="good"><div class="tag">01 &nbsp; Unloaded · 4 ms steps</div><h2>Peak plate drift</h2>
+<p>Maximum displacement from the starting position over 500 steps. The 9.99 mm and 10.01 mm runs serve as controls.</p>
+<table><thead><tr><th>Thickness</th><th>Stock</th><th>PLANAR046</th><th>Result</th></tr></thead><tbody><tr><th>10.00 mm</th><td>1,870.418 mm</td><td>0.88 µm</td><td>Reduced</td></tr><tr><th>9.999999 mm</th><td>109.904 mm</td><td>0.88 µm</td><td>Reduced</td></tr><tr><th>9.99 mm</th><td>5.45 µm</td><td>5.45 µm</td><td>Matching stream</td></tr><tr><th>10.01 mm</th><td>6.71 µm</td><td>6.71 µm</td><td>Matching stream</td></tr></tbody></table>
+<p class="micro">At 10 mm the first reported minimum changed from −10.99143 mm to +0.99141 mm. The positive value describes a gap between the surfaces.</p></article>
+<article class="warn"><div class="tag">02 &nbsp; Loaded · 10 mm plate · 4 ms steps</div><h2>First deep contact frame</h2>
+<p>The first reported separation below −5 mm marks a failure here. The threshold is a diagnostic, independent of plate drift.</p>
+<table><thead><tr><th>Start</th><th>Stock</th><th>PLANAR046</th><th>Result</th></tr></thead><tbody><tr><th>Straight</th><td>135</td><td>250</td><td>Later</td></tr><tr><th>Y −0.25°</th><td>140</td><td>140</td><td>Matching stream</td></tr><tr><th>Y +0.25°</th><td>140</td><td>140</td><td>Matching stream</td></tr><tr><th>Z −0.25°</th><td>137</td><td>137</td><td>Matching stream</td></tr><tr><th>Z +0.25°</th><td>137</td><td>137</td><td>Matching stream</td></tr></tbody></table>
+<p class="micro">At frame 250, the straight grasp reported −9.99955 mm. Two nearby stock 10 mm cases also ejected on the first loaded step, in the opposite direction.</p></article>
+</div>
+<noscript><p>Enable local JavaScript for the frame chart. The summary tables above and below are static.</p><style>section{display:none}</style></noscript>
+<section>
+<div class="line"><div><div class="tag">03 &nbsp; Frame review</div><h2>Reported separation in millimetres</h2></div>
+<select id="scenario" aria-label="Comparison scene"><option>10 mm · unloaded</option><option>9.999999 mm · unloaded</option><option>10 mm · straight load</option></select></div>
+<p>Negative values indicate reported penetration. Shading starts below −5 mm. Blank intervals mean no contact report.</p>
+<div class="metrics" aria-live="polite">
+<div>Frame <strong id="frame"></strong><span id="time"></span></div>
+<div class="stock">● Stock<strong id="a"></strong><span id="ac"></span></div>
+<div class="trial">◆ PLANAR046<strong id="b"></strong><span id="bc"></span></div></div>
+<div class="chart" id="chart">
+<svg id="plot" viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Minimum reported separation from frames 125 to 265, with exact selected values above"></svg>
+<div id="marker"></div></div>
+<div class="controls"><input id="scrub" aria-label="Select frame" type="range" min="125" max="265" step="1" value="135">
+<div class="ticks"><span>125</span><span>160</span><span>195</span><span>230</span><span>265</span></div></div>
+<div class="line"><div class="events"><button data-frame="135">Frame 135</button><button data-frame="140">Frame 140</button><button data-frame="250">Frame 250</button></div>
+<span class="micro">Drag or use arrow keys · Frames start at 0</span></div>
+<p class="micro" id="sceneNote" style="margin-top:12px"></p>
+</section>
+<div class="grid">
+<article><div class="tag">04 &nbsp; Moving impacts</div><h2>All five impact streams matched stock</h2>
+<p>Peak geometric overlap across 500 steps. Each row compares the same step size and starting conditions.</p>
+<table><thead><tr><th>Target</th><th>Step</th><th>Both builds</th></tr></thead><tbody><tr><th>+X</th><td>250 µs</td><td>7.497 µm</td></tr><tr><th>Nominal</th><td>125 µs</td><td>0.313 µm</td></tr><tr><th>Nominal</th><td>250 µs</td><td>0.155 µm</td></tr><tr><th>−X</th><td>250 µs</td><td>29.643 µm</td></tr><tr><th>Plate face</th><td>250 µs</td><td>0.552 µm</td></tr></tbody></table>
+<p class="micro">The 125 µs run covers 62.5 ms. The 250 µs runs cover 125 ms. A matching result can preserve a stock error.</p></article>
+<article class="med"><div class="tag">05 &nbsp; Stationary yaw · 100 µs steps</div><h2>Both yaw trajectories matched</h2>
+<p>These separate tests began with the plate already overlapping the jaws. Both builds retained substantial overlap at the end of 500 steps.</p>
+<strong>11.120 mm</strong><p>Final depth at +1° yaw</p>
+<strong>11.106 mm</strong><p>Final depth at −1° yaw</p>
+<p style="margin-top:14px" class="micro">Body records, states and reported contacts matched in each comparison.</p></article>
+</div>
+<p style="margin:18px 0"><b>What changed</b> &nbsp; PLANAR046 retries the contact calculation when the selected surface faces the wrong way or nearly sideways. It requires two separated, opposing flat faces with a shared contact area. The solver and drive settings stayed the same.</p>
+<footer><span>Stock 6dc53585 &nbsp; / &nbsp; PLANAR046 f8063ddb &nbsp; · &nbsp; Offline review</span><span>Assisted by Codex</span></footer>
+</main>
+<script>
+const data=[[[[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[-10.99143,5],[-10.5708,4],[-3.41305,4],[-6.54725,4],[0.56671,1],[0.00902,1],[0.1438,1],[0.3067,1],[-23.99514,4],[-12.63275,4],[-10.85355,4],[-19.96538,1],[-8.64748,4],[-0.80833,2],[-13.84624,1],[-13.91902,5],[-6.99108,4],[-18.69269,1],[-6.83931,4],[0.76897,2],[-13.51417,4],[-8.66616,4],[-12.59933,4],[-7.93441,4],[-11.02798,4],[-3.25273,4],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0]],[[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[0.99141,8],[0.8724,8],[0.75575,8],[0.64143,8],[0.52937,8],[0.41953,8],[0.31188,8],[0.20637,8],[0.10295,8],[0.00158,8],[-0.00044,8],[-0.00053,8],[-0.00058,8],[-0.00054,8],[-0.00063,8],[-0.00058,8],[-0.00051,8],[-0.00054,8],[-0.00057,8],[-0.00055,8],[-0.00053,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0]]],[[[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[0.99141,5],[0.8724,5],[0.75576,8],[0.64143,8],[0.52937,8],[-10.41954,8],[-11.14283,4],[-3.32651,4],[-10.29881,4],[-11.08099,6],[-0.27611,1],[-10.59101,4],[-0.62831,4],[0.00051,4],[0.04083,5],[0.00374,6],[-0.0002,4],[-0.00067,4],[-0.00081,4],[-0.00215,4],[-0.00233,4],[-0.0022,4],[-0.00209,4],[-0.00199,4],[-14.2701,6],[-10.63599,4],[-3.42914,3],[-8.20205,4],[-0.57669,3],[-7.85515,4],[-0.26899,3],[-7.0697,4],[0.84193,1],[-2.12626,4],[-0.14333,2],[0.00156,2],[0.00409,2],[0.00453,4],[-0.00135,4],[-0.00383,4],[-0.0035,4],[-16.17001,6],[-11.77579,4],[-3.90847,2],[-5.79345,4],[0.50074,4],[-0.00032,2],[4e-05,2],[-0.29115,4],[-0.00176,4],[-0.00048,4],[-0.00031,4],[0.00075,4],[-14.78482,6],[-10.57855,4],[-3.45779,3],[-6.38403,4],[0.56408,2],[-3.65496,4],[-0.06103,2],[0.00274,3],[-0.01279,3],[-0.017,4],[-16.17011,8],[-3.03626,4],[-17.14451,6],[-11.11469,4],[-11.39983,4],[-9.85037,4],[-2.50186,3],[-5.56455,4],[0.83087,3],[-12.18242,4],[-11.53716,4],[-2.86084,4],[-5.82892,4],[1.00302,1],[0.20248,3],[-0.00173,3],[-0.00276,4],[-0.00112,4],[-0.00282,4],[-0.00109,4],[-0.00238,4],[-0.00058,4],[-0.00056,4],[-0.00083,3],[-0.00012,2],[-0.00059,2],[0.0009,2],[0.00625,2],[0.01555,3],[-0.00067,2],[-0.00082,2],[-0.00117,2],[-0.00281,2],[-0.00266,2],[-0.00315,2],[-0.00246,2],[-0.00253,2],[-0.00257,2],[-0.00238,2],[-0.00225,2],[-0.00253,2],[-0.00239,2],[-0.00227,2],[-0.00211,2],[-0.00199,2],[-0.00193,2],[-0.00192,2],[-0.00188,2],[-0.00189,4],[-0.00172,4],[-0.00163,4],[-0.00155,4],[-0.0016,4],[-0.00156,4],[-0.00139,4],[-0.0026,4],[-0.00263,4],[-0.00269,4],[-0.00268,4],[-0.00266,4],[-0.00286,4],[-0.00274,4],[-0.00257,4],[-0.00298,4],[-0.00266,4],[-0.00266,4],[-0.00251,4],[-0.0023,4]],[[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[0.99141,8],[0.8724,8],[0.75576,8],[0.64143,8],[0.52937,8],[0.41953,8],[0.31188,8],[0.20637,8],[0.10295,8],[0.00159,8],[-0.00044,8],[-0.00053,8],[-0.00058,8],[-0.00054,8],[-0.00063,8],[-0.00058,8],[-0.00051,8],[-0.00053,8],[-0.00057,8],[-0.00055,8],[-0.00053,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0]]],[[[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[-10.99143,5],[-10.5708,4],[-3.41305,4],[-6.54725,4],[0.56671,1],[0.00902,1],[0.1438,1],[0.3067,1],[-23.99514,4],[-12.63275,4],[-10.85355,4],[-19.96538,1],[-8.64748,4],[-0.80833,2],[-13.84624,1],[-13.91902,5],[-6.99108,4],[-18.69269,1],[-6.83931,4],[0.76897,2],[-13.51417,4],[-8.66616,4],[-12.59933,4],[-7.93441,4],[-11.02798,4],[-3.25273,4],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0]],[[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[0.99141,8],[0.8724,8],[0.75575,8],[0.64143,8],[0.52937,8],[0.41953,8],[0.31188,8],[0.20637,8],[0.10295,8],[0.00158,8],[-0.00044,8],[-0.00053,8],[-0.00058,8],[-0.00054,8],[-0.00063,8],[-0.00058,8],[-0.00051,8],[-0.00054,8],[-0.00057,8],[-0.00055,8],[-0.00053,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00054,8],[-0.00054,8],[-0.00055,8],[-0.00055,8],[-0.00054,8],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[null,0],[-9.99955,5],[-1.57509,2],[-10.15904,4],[-11.3661,6],[-3.69977,4],[-17.93415,1],[-11.85134,4],[-4.38727,3],[-15.24331,4],[-11.05324,6],[-3.95822,4],[-18.14778,1],[-8.05826,4],[-0.64637,2],[-12.62074,1],[-14.9846,8]]]], el=id=>document.getElementById(id), pick=el('scenario'), bar=el('scrub');
+const X=i=>(i-125)/140*1000,Y=v=>(2-v)*10;
+for(const y of [0,-5,-10,-15,-20,-25]){
+ const t=document.createElement('span'); t.className='tick'; t.style.top=Y(y)/3+'%';t.textContent=y;el('chart').append(t);
+}
+function update(){
+ const i=Number(bar.value), pair=data[pick.selectedIndex];
+ el('frame').textContent=i;el('time').textContent=(i+1)*4+' ms elapsed';
+ el('marker').style.left=X(i)/10+'%';
+ for(let j=0;j<2;j++){
+  const [v,count]=pair[j][i-125], name=j?'b':'a';
+  el(name).textContent=count?(v>0?'+':'')+v.toFixed(5)+' mm':'No report';
+  el(name+'c').textContent=count+' point'+(count==1?'':'s');
+ }
+}
+function draw(){
+ el('sceneNote').textContent=[
+  'The stock run reports five points at frame 135. PLANAR046 reports eight points and a positive gap.',
+  'Stock reports −10.41954 mm at frame 140. PLANAR046 still reports a positive gap.',
+  'At frame 250, PLANAR046 reports five points. Stock has already lost contact. The two runs have different motion histories. The reconstructed overlap at entry was about 0.5 µm.'
+ ][pick.selectedIndex];
+ let svg='<rect x="0" width="1000" y="70" height="230" fill="#fdf1eb"/>';
+ for(const v of [0,-5,-10,-15,-20,-25])svg+='<path d="M0 '+Y(v)+'h1000" stroke="'+(v===-5?'#b4512d':'#b5c5c5')+'" stroke-width="1.5" '+(v===-5?'stroke-dasharray="6 5"':'')+'/>';
+ data[pick.selectedIndex].forEach((arr,j)=>{
+  const color=j?'#087765':'#b14a22';
+  let path='',prev=false,dots='';
+  arr.forEach(([v,count],k)=>{
+   if(!count){prev=false;return}
+   const x=X(125+k),y=Y(v);
+   path+=(prev?'L':'M')+x+' '+y;prev=true;
+   dots+=j?'<path transform="translate('+x+' '+y+')" d="M-3 0L0 -4L3 0L0 4Z"/>':'<circle cx="'+x+'" cy="'+y+'" r="3.5"/>';
+  });
+  svg+='<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="1.5" vector-effect="non-scaling-stroke"/><g fill="'+color+'">'+dots+'</g>';
+ });
+ el('plot').innerHTML=svg;bar.value=[135,140,250][pick.selectedIndex];update();
+}
+bar.oninput=update;pick.onchange=draw;
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{bar.value=b.dataset.frame;update()};
+draw();
+</script></body></html>

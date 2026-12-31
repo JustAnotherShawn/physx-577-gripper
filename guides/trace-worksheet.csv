@@ -1,0 +1,1 @@
+﻿date,run,case,variant,gpu_sha256,exe_sha256,scene_sha256,actor0,actor1,shape0,shape1,step,start_us,dt_us,phase,partition,batch,link0,link1,row,lane,pass,patch,anchor,frame_of_reference,units,guide_id,source_line,field,previous_value,new_value,condition,taken_branch,printed_or_derived,evidence_file,notes

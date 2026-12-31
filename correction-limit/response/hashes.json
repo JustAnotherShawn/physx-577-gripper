@@ -1,0 +1,19 @@
+{
+  "patches": {
+    "v5.patch": "6945670bd570b7fa1b4e60e0fbcb6012af0c71dd28458c84214d80f783b69949",
+    "PhysX-GPU-depenetration-update.patch": "221e5889fe2174af8f515b65e12380d3bfd63a7da281d3e6e18968e35e1252d9",
+    "R1.patch": "cd4d9cb2809b23eb343f1550295f68566fa77766f7bbd86c8627c0e7ccac79b9"
+  },
+  "base": {
+    "physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu": "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+    "physx/source/simulationcontroller/src/ScBodyCore.cpp": "a3b009ac92ccef171bd067a7b8bc9a516e2fc0ce77c97237ecbf7068bcac9dbe",
+    "physx/source/simulationcontroller/include/ScBodyCore.h": "395c2ac9f9ba76a0387d2956b624a07e40f50ad502f812b6367de387608a1241",
+    "physx/source/gpusolver/src/CUDA/artiConstraintPrep2.cu": "f0d03a17762d2269e4dc13abbd1c49f7670610f863b65c4ac31b8eeacf6f39d9"
+  },
+  "result": {
+    "physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu": "8162eb0a39504f8cea49d4e8d3bfe8787e6bcbea04166401f91bfe82ebd3da15",
+    "physx/source/simulationcontroller/src/ScBodyCore.cpp": "17b172a043300c53006b4252a5b614e44a51681a9517ee92d568f528c667bb92",
+    "physx/source/simulationcontroller/include/ScBodyCore.h": "9ae794d0139ebf72b4917bd76cdfca2658eac793fc44c8f97fe4dfa4a3124d2f",
+    "physx/source/gpusolver/src/CUDA/artiConstraintPrep2.cu": "f63edd71ccdd8a33f2a036a237fd1ed39d296091286e83866b905024edf01b76"
+  }
+}

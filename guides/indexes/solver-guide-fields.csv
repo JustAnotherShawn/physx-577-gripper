@@ -1,0 +1,741 @@
+﻿id,area,step,direction,field,guide_link
+start,Inputs,Identify the exact run,reads,case name · variant,../PhysX-577-Trace-Guide.html#map/start
+start,Inputs,Identify the exact run,reads,USD bytes · executable,../PhysX-577-Trace-Guide.html#map/start
+start,Inputs,Identify the exact run,reads,loaded-modules.csv,../PhysX-577-Trace-Guide.html#map/start
+start,Inputs,Identify the exact run,reads,scene and module SHA-256,../PhysX-577-Trace-Guide.html#map/start
+start,Inputs,Identify the exact run,writes,SDK instance,../PhysX-577-Trace-Guide.html#map/start
+start,Inputs,Identify the exact run,writes,stage attachment,../PhysX-577-Trace-Guide.html#map/start
+start,Inputs,Identify the exact run,writes,first synchronous step,../PhysX-577-Trace-Guide.html#map/start
+start,Inputs,Identify the exact run,writes,actor and joint handles,../PhysX-577-Trace-Guide.html#map/start
+stage,Inputs,Attach the USD stage,reads,ovphysx_handle_t,../PhysX-577-Trace-Guide.html#map/stage
+stage,Inputs,Attach the USD stage,reads,ovstage handle and read ordinal,../PhysX-577-Trace-Guide.html#map/stage
+stage,Inputs,Attach the USD stage,reads,/World/physicsScene,../PhysX-577-Trace-Guide.html#map/stage
+stage,Inputs,Attach the USD stage,reads,/World/Object,../PhysX-577-Trace-Guide.html#map/stage
+stage,Inputs,Attach the USD stage,writes,attached stage,../PhysX-577-Trace-Guide.html#map/stage
+stage,Inputs,Attach the USD stage,writes,PxScene,../PhysX-577-Trace-Guide.html#map/stage
+stage,Inputs,Attach the USD stage,writes,PxRigidDynamic,../PhysX-577-Trace-Guide.html#map/stage
+stage,Inputs,Attach the USD stage,writes,articulation or tip handles,../PhysX-577-Trace-Guide.html#map/stage
+scene,Inputs,Build the CPU and GPU scene,reads,PhysxSceneAPI,../PhysX-577-Trace-Guide.html#map/scene
+scene,Inputs,Build the CPU and GPU scene,reads,GPU dynamics request,../PhysX-577-Trace-Guide.html#map/scene
+scene,Inputs,Build the CPU and GPU scene,reads,CUDA context,../PhysX-577-Trace-Guide.html#map/scene
+scene,Inputs,Build the CPU and GPU scene,reads,broadPhaseType · solverType,../PhysX-577-Trace-Guide.html#map/scene
+scene,Inputs,Build the CPU and GPU scene,writes,PxSceneDesc.flags,../PhysX-577-Trace-Guide.html#map/scene
+scene,Inputs,Build the CPU and GPU scene,writes,mUseGpuDynamics · mUseGpuBp,../PhysX-577-Trace-Guide.html#map/scene
+scene,Inputs,Build the CPU and GPU scene,writes,mDynamicsContext,../PhysX-577-Trace-Guide.html#map/scene
+scene,Inputs,Build the CPU and GPU scene,writes,mSimulationController,../PhysX-577-Trace-Guide.html#map/scene
+cook,Inputs,Turn mesh points into collision hulls,reads,mesh point3f,../PhysX-577-Trace-Guide.html#map/cook
+cook,Inputs,Turn mesh points into collision hulls,reads,convexHull or convexDecomposition,../PhysX-577-Trace-Guide.html#map/cook
+cook,Inputs,Turn mesh points into collision hulls,reads,mesh scale,../PhysX-577-Trace-Guide.html#map/cook
+cook,Inputs,Turn mesh points into collision hulls,reads,cooking data,../PhysX-577-Trace-Guide.html#map/cook
+cook,Inputs,Turn mesh points into collision hulls,writes,PxConvexMeshGeometry,../PhysX-577-Trace-Guide.html#map/cook
+cook,Inputs,Turn mesh points into collision hulls,writes,hull vertices and planes,../PhysX-577-Trace-Guide.html#map/cook
+cook,Inputs,Turn mesh points into collision hulls,writes,shape local pose,../PhysX-577-Trace-Guide.html#map/cook
+cook,Inputs,Turn mesh points into collision hulls,writes,GPU compatibility,../PhysX-577-Trace-Guide.html#map/cook
+mass,Inputs,Assemble mass and inertia,reads,density · explicit mass,../PhysX-577-Trace-Guide.html#map/mass
+mass,Inputs,Assemble mass and inertia,reads,local shape transform,../PhysX-577-Trace-Guide.html#map/mass
+mass,Inputs,Assemble mass and inertia,reads,inertia tensor,../PhysX-577-Trace-Guide.html#map/mass
+mass,Inputs,Assemble mass and inertia,reads,authored centre of mass,../PhysX-577-Trace-Guide.html#map/mass
+mass,Inputs,Assemble mass and inertia,writes,mass,../PhysX-577-Trace-Guide.html#map/mass
+mass,Inputs,Assemble mass and inertia,writes,mass-space inertia,../PhysX-577-Trace-Guide.html#map/mass
+mass,Inputs,Assemble mass and inertia,writes,body2Actor,../PhysX-577-Trace-Guide.html#map/mass
+mass,Inputs,Assemble mass and inertia,writes,mass-frame orientation,../PhysX-577-Trace-Guide.html#map/mass
+offsets,Inputs,Separate contact and rest offsets,reads,AABB dimensions,../PhysX-577-Trace-Guide.html#map/offsets
+offsets,Inputs,Separate contact and rest offsets,reads,scene gravity magnitude,../PhysX-577-Trace-Guide.html#map/offsets
+offsets,Inputs,Separate contact and rest offsets,reads,scene timeStepsPerSecond,../PhysX-577-Trace-Guide.html#map/offsets
+offsets,Inputs,Separate contact and rest offsets,reads,contactOffset · restOffset,../PhysX-577-Trace-Guide.html#map/offsets
+offsets,Inputs,Separate contact and rest offsets,writes,per-shape contact offset,../PhysX-577-Trace-Guide.html#map/offsets
+offsets,Inputs,Separate contact and rest offsets,writes,rest offset,../PhysX-577-Trace-Guide.html#map/offsets
+offsets,Inputs,Separate contact and rest offsets,writes,pair search envelope,../PhysX-577-Trace-Guide.html#map/offsets
+poses,Inputs,Convert actor poses into mass-frame poses,reads,actor-to-world pose,../PhysX-577-Trace-Guide.html#map/poses
+poses,Inputs,Convert actor poses into mass-frame poses,reads,body2Actor,../PhysX-577-Trace-Guide.html#map/poses
+poses,Inputs,Convert actor poses into mass-frame poses,reads,local shape pose,../PhysX-577-Trace-Guide.html#map/poses
+poses,Inputs,Convert actor poses into mass-frame poses,reads,world velocity,../PhysX-577-Trace-Guide.html#map/poses
+poses,Inputs,Convert actor poses into mass-frame poses,writes,body2World,../PhysX-577-Trace-Guide.html#map/poses
+poses,Inputs,Convert actor poses into mass-frame poses,writes,pose cache,../PhysX-577-Trace-Guide.html#map/poses
+poses,Inputs,Convert actor poses into mass-frame poses,writes,wake state,../PhysX-577-Trace-Guide.html#map/poses
+poses,Inputs,Convert actor poses into mass-frame poses,writes,kinematic target,../PhysX-577-Trace-Guide.html#map/poses
+loads,Inputs,"Apply force, moment and wake",reads,force F · moment τ,../PhysX-577-Trace-Guide.html#map/loads
+loads,Inputs,"Apply force, moment and wake",reads,lever z,../PhysX-577-Trace-Guide.html#map/loads
+loads,Inputs,"Apply force, moment and wake",reads,actor mass and inverse inertia,../PhysX-577-Trace-Guide.html#map/loads
+loads,Inputs,"Apply force, moment and wake",reads,wake state,../PhysX-577-Trace-Guide.html#map/loads
+loads,Inputs,"Apply force, moment and wake",writes,spatial acceleration or velocity change,../PhysX-577-Trace-Guide.html#map/loads
+loads,Inputs,"Apply force, moment and wake",writes,external load accumulator,../PhysX-577-Trace-Guide.html#map/loads
+loads,Inputs,"Apply force, moment and wake",writes,awake body,../PhysX-577-Trace-Guide.html#map/loads
+sync,Dispatch,Enter the synchronous step,reads,handle · stage,../PhysX-577-Trace-Guide.html#map/sync
+sync,Dispatch,Enter the synchronous step,reads,step_dt,../PhysX-577-Trace-Guide.html#map/sync
+sync,Dispatch,Enter the synchronous step,reads,instance.sim_time,../PhysX-577-Trace-Guide.html#map/sync
+sync,Dispatch,Enter the synchronous step,writes,queued simulation,../PhysX-577-Trace-Guide.html#map/sync
+sync,Dispatch,Enter the synchronous step,writes,last_step_dt,../PhysX-577-Trace-Guide.html#map/sync
+sync,Dispatch,Enter the synchronous step,writes,sim_time,../PhysX-577-Trace-Guide.html#map/sync
+sync,Dispatch,Enter the synchronous step,writes,all_ops_synced,../PhysX-577-Trace-Guide.html#map/sync
+task,Dispatch,Schedule collision and advance,reads,PxScene · elapsedTime,../PhysX-577-Trace-Guide.html#map/task
+task,Dispatch,Schedule collision and advance,reads,simulation stage,../PhysX-577-Trace-Guide.html#map/task
+task,Dispatch,Schedule collision and advance,reads,task continuations,../PhysX-577-Trace-Guide.html#map/task
+task,Dispatch,Schedule collision and advance,reads,dirty interactions,../PhysX-577-Trace-Guide.html#map/task
+task,Dispatch,Schedule collision and advance,writes,collision work,../PhysX-577-Trace-Guide.html#map/task
+task,Dispatch,Schedule collision and advance,writes,advance continuation,../PhysX-577-Trace-Guide.html#map/task
+task,Dispatch,Schedule collision and advance,writes,completion task,../PhysX-577-Trace-Guide.html#map/task
+task,Dispatch,Schedule collision and advance,writes,GPU update tasks,../PhysX-577-Trace-Guide.html#map/task
+broad,Dispatch,Update bounds and find possible pairs,reads,changed bounds and transforms,../PhysX-577-Trace-Guide.html#map/broad
+broad,Dispatch,Update bounds and find possible pairs,reads,contact distances,../PhysX-577-Trace-Guide.html#map/broad
+broad,Dispatch,Update bounds and find possible pairs,reads,groups and environment IDs,../PhysX-577-Trace-Guide.html#map/broad
+broad,Dispatch,Update bounds and find possible pairs,reads,created and removed handles,../PhysX-577-Trace-Guide.html#map/broad
+broad,Dispatch,Update bounds and find possible pairs,writes,updated AABBs,../PhysX-577-Trace-Guide.html#map/broad
+broad,Dispatch,Update bounds and find possible pairs,writes,sorted projections,../PhysX-577-Trace-Guide.html#map/broad
+broad,Dispatch,Update bounds and find possible pairs,writes,found and lost overlap lists,../PhysX-577-Trace-Guide.html#map/broad
+filter,Dispatch,Filter overlaps and register interactions,reads,shape pair and filter attributes,../PhysX-577-Trace-Guide.html#map/filter
+filter,Dispatch,Filter overlaps and register interactions,reads,kinematic flags,../PhysX-577-Trace-Guide.html#map/filter
+filter,Dispatch,Filter overlaps and register interactions,reads,jointed-body rules,../PhysX-577-Trace-Guide.html#map/filter
+filter,Dispatch,Filter overlaps and register interactions,reads,filter shader and callbacks,../PhysX-577-Trace-Guide.html#map/filter
+filter,Dispatch,Filter overlaps and register interactions,writes,FilterInfo,../PhysX-577-Trace-Guide.html#map/filter
+filter,Dispatch,Filter overlaps and register interactions,writes,pair flags,../PhysX-577-Trace-Guide.html#map/filter
+filter,Dispatch,Filter overlaps and register interactions,writes,shape interaction,../PhysX-577-Trace-Guide.html#map/filter
+filter,Dispatch,Filter overlaps and register interactions,writes,low-level contact manager,../PhysX-577-Trace-Guide.html#map/filter
+np-dispatch,Contacts,Route the actual geometry pair,reads,PxcNpWorkUnit::mFlags,../PhysX-577-Trace-Guide.html#map/np-dispatch
+np-dispatch,Contacts,Route the actual geometry pair,reads,PxsShapeCore::mGeometry,../PhysX-577-Trace-Guide.html#map/np-dispatch
+np-dispatch,Contacts,Route the actual geometry pair,reads,PxConvexMeshGeometryLL::gpuCompatible,../PhysX-577-Trace-Guide.html#map/np-dispatch
+np-dispatch,Contacts,Route the actual geometry pair,reads,mContext.getPCM(),../PhysX-577-Trace-Guide.html#map/np-dispatch
+np-dispatch,Contacts,Route the actual geometry pair,writes,GPU_BUCKET_ID,../PhysX-577-Trace-Guide.html#map/np-dispatch
+np-dispatch,Contacts,Route the actual geometry pair,writes,mGpuContactManagerBitMap,../PhysX-577-Trace-Guide.html#map/np-dispatch
+np-dispatch,Contacts,Route the actual geometry pair,writes,mNbPairCount,../PhysX-577-Trace-Guide.html#map/np-dispatch
+np-manager,Contacts,Bind a pair to its contact manager and output slot,reads,PxsContactManager,../PhysX-577-Trace-Guide.html#map/np-manager
+np-manager,Contacts,Bind a pair to its contact manager and output slot,reads,workUnit.mTransformCache0 / mTransformCache1,../PhysX-577-Trace-Guide.html#map/np-manager
+np-manager,Contacts,Bind a pair to its contact manager and output slot,reads,touching,../PhysX-577-Trace-Guide.html#map/np-manager
+np-manager,Contacts,Bind a pair to its contact manager and output slot,reads,patchCount,../PhysX-577-Trace-Guide.html#map/np-manager
+np-manager,Contacts,Bind a pair to its contact manager and output slot,writes,PxgContactManagerInput,../PhysX-577-Trace-Guide.html#map/np-manager
+np-manager,Contacts,Bind a pair to its contact manager and output slot,writes,PxsContactManagerOutput,../PhysX-577-Trace-Guide.html#map/np-manager
+np-manager,Contacts,Bind a pair to its contact manager and output slot,writes,workUnit.mNpIndex,../PhysX-577-Trace-Guide.html#map/np-manager
+np-manager,Contacts,Bind a pair to its contact manager and output slot,writes,mRestDistances,../PhysX-577-Trace-Guide.html#map/np-manager
+np-manager,Contacts,Bind a pair to its contact manager and output slot,writes,mTorsionalProperties,../PhysX-577-Trace-Guide.html#map/np-manager
+np-layout,Contacts,Read the cooked hull and simulation distances,reads,ConvexHullData,../PhysX-577-Trace-Guide.html#map/np-layout
+np-layout,Contacts,Read the cooked hull and simulation distances,reads,PxgShape::hullOrMeshPtr,../PhysX-577-Trace-Guide.html#map/np-layout
+np-layout,Contacts,Read the cooked hull and simulation distances,reads,shape.scale,../PhysX-577-Trace-Guide.html#map/np-layout
+np-layout,Contacts,Read the cooked hull and simulation distances,reads,contactDistances,../PhysX-577-Trace-Guide.html#map/np-layout
+np-layout,Contacts,Read the cooked hull and simulation distances,writes,Packed hull buffer,../PhysX-577-Trace-Guide.html#map/np-layout
+np-layout,Contacts,Read the cooked hull and simulation distances,writes,mGpuContactDistance,../PhysX-577-Trace-Guide.html#map/np-layout
+np-layout,Contacts,Read the cooked hull and simulation distances,writes,polygon descriptors,../PhysX-577-Trace-Guide.html#map/np-layout
+np-layout,Contacts,Read the cooked hull and simulation distances,writes,polygon vertex indices,../PhysX-577-Trace-Guide.html#map/np-layout
+np-box,Contacts,Separate native boxes and build their contact set,reads,Two eBOX shapes,../PhysX-577-Trace-Guide.html#map/np-box
+np-box,Contacts,Separate native boxes and build their contact set,reads,shape.scale.scale,../PhysX-577-Trace-Guide.html#map/np-box
+np-box,Contacts,Separate native boxes and build their contact set,reads,transformCache,../PhysX-577-Trace-Guide.html#map/np-box
+np-box,Contacts,Separate native boxes and build their contact set,reads,contactDistance,../PhysX-577-Trace-Guide.html#map/np-box
+np-box,Contacts,Separate native boxes and build their contact set,writes,World contact points,../PhysX-577-Trace-Guide.html#map/np-box
+np-box,Contacts,Separate native boxes and build their contact set,writes,normal,../PhysX-577-Trace-Guide.html#map/np-box
+np-box,Contacts,Separate native boxes and build their contact set,writes,contact and force pointers,../PhysX-577-Trace-Guide.html#map/np-box
+np-box,Contacts,Separate native boxes and build their contact set,writes,patch and change flags,../PhysX-577-Trace-Guide.html#map/np-box
+np-plane,Contacts,Recognise the plane–convex branch,reads,planeCacheRef,../PhysX-577-Trace-Guide.html#map/np-plane
+np-plane,Contacts,Recognise the plane–convex branch,reads,convexCacheRef,../PhysX-577-Trace-Guide.html#map/np-plane
+np-plane,Contacts,Recognise the plane–convex branch,reads,planeTransform,../PhysX-577-Trace-Guide.html#map/np-plane
+np-plane,Contacts,Recognise the plane–convex branch,reads,convexTransform,../PhysX-577-Trace-Guide.html#map/np-plane
+np-plane,Contacts,Recognise the plane–convex branch,reads,contactManifolds,../PhysX-577-Trace-Guide.html#map/np-plane
+np-plane,Contacts,Recognise the plane–convex branch,writes,plane-space signed distances,../PhysX-577-Trace-Guide.html#map/np-plane
+np-plane,Contacts,Recognise the plane–convex branch,writes,refreshed or rebuilt manifold,../PhysX-577-Trace-Guide.html#map/np-plane
+np-plane,Contacts,Recognise the plane–convex branch,writes,plane patch,../PhysX-577-Trace-Guide.html#map/np-plane
+np-launch,Contacts,"Schedule refresh, conditional search and output",reads,mCpuContactManagerMapping.size(),../PhysX-577-Trace-Guide.html#map/np-launch
+np-launch,Contacts,"Schedule refresh, conditional search and output",reads,mGpuShapesBuffer,../PhysX-577-Trace-Guide.html#map/np-launch
+np-launch,Contacts,"Schedule refresh, conditional search and output",reads,mGpuTransformCache,../PhysX-577-Trace-Guide.html#map/np-launch
+np-launch,Contacts,"Schedule refresh, conditional search and output",reads,mPersistentContactManifolds,../PhysX-577-Trace-Guide.html#map/np-launch
+np-launch,Contacts,"Schedule refresh, conditional search and output",reads,mTempRunsumArray,../PhysX-577-Trace-Guide.html#map/np-launch
+np-launch,Contacts,"Schedule refresh, conditional search and output",writes,tempKeepPairArray,../PhysX-577-Trace-Guide.html#map/np-launch
+np-launch,Contacts,"Schedule refresh, conditional search and output",writes,mContactManagerOutputData,../PhysX-577-Trace-Guide.html#map/np-launch
+np-launch,Contacts,"Schedule refresh, conditional search and output",writes,touch and patch change arrays,../PhysX-577-Trace-Guide.html#map/np-launch
+np-pcm,Contacts,Initialise the persistent contact manifold,reads,emptyManifold,../PhysX-577-Trace-Guide.html#map/np-pcm
+np-pcm,Contacts,Initialise the persistent contact manifold,reads,nbNewManagers,../PhysX-577-Trace-Guide.html#map/np-pcm
+np-pcm,Contacts,Initialise the persistent contact manifold,reads,sizeof(PxgPersistentContactManifold),../PhysX-577-Trace-Guide.html#map/np-pcm
+np-pcm,Contacts,Initialise the persistent contact manifold,writes,mLocalNormal_PenW[4],../PhysX-577-Trace-Guide.html#map/np-pcm
+np-pcm,Contacts,Initialise the persistent contact manifold,writes,mLocalContactA[4],../PhysX-577-Trace-Guide.html#map/np-pcm
+np-pcm,Contacts,Initialise the persistent contact manifold,writes,mLocalContactB[4],../PhysX-577-Trace-Guide.html#map/np-pcm
+np-pcm,Contacts,Initialise the persistent contact manifold,writes,mRelativePos,../PhysX-577-Trace-Guide.html#map/np-pcm
+np-pcm,Contacts,Initialise the persistent contact manifold,writes,mQuatA / mQuatB,../PhysX-577-Trace-Guide.html#map/np-pcm
+np-pcm,Contacts,Initialise the persistent contact manifold,writes,mNbContacts / mNbWarmStartPoints,../PhysX-577-Trace-Guide.html#map/np-pcm
+np-refresh,Contacts,Refresh each anchor in the second shape’s frame,reads,transformCacheRef0 / transformCacheRef1,../PhysX-577-Trace-Guide.html#map/np-refresh
+np-refresh,Contacts,Refresh each anchor in the second shape’s frame,reads,mLocalContactA / mLocalContactB,../PhysX-577-Trace-Guide.html#map/np-refresh
+np-refresh,Contacts,Refresh each anchor in the second shape’s frame,reads,mLocalNormal_PenW,../PhysX-577-Trace-Guide.html#map/np-refresh
+np-refresh,Contacts,Refresh each anchor in the second shape’s frame,reads,mNbContacts,../PhysX-577-Trace-Guide.html#map/np-refresh
+np-refresh,Contacts,Refresh each anchor in the second shape’s frame,reads,scaled internal extents,../PhysX-577-Trace-Guide.html#map/np-refresh
+np-refresh,Contacts,Refresh each anchor in the second shape’s frame,writes,compacted anchors,../PhysX-577-Trace-Guide.html#map/np-refresh
+np-refresh,Contacts,Refresh each anchor in the second shape’s frame,writes,updated normal.w,../PhysX-577-Trace-Guide.html#map/np-refresh
+np-refresh,Contacts,Refresh each anchor in the second shape’s frame,writes,newNbContacts,../PhysX-577-Trace-Guide.html#map/np-refresh
+np-refresh,Contacts,Refresh each anchor in the second shape’s frame,writes,bRunNarrowphase,../PhysX-577-Trace-Guide.html#map/np-refresh
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,reads,newNbContacts,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,reads,initialNbContacts,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,reads,minMargin,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,reads,mRelativePos,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,reads,mQuatA / mQuatB,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,reads,radiusA / radiusB,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,writes,thresholdP,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,writes,thresholdQ,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,writes,tempKeepPairArray,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,writes,packed mNbContacts,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-invalidate,Contacts,Decide whether relative motion warrants a new search,writes,updated search reference pose,../PhysX-577-Trace-Guide.html#map/np-invalidate
+np-scratch,Contacts,Assemble the convex search in B space,reads,shapeRef0 / shapeRef1,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,reads,PxgShape::scale,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,reads,hullOrMeshPtr,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,reads,transformCache,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,reads,contactDistance[],../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,reads,packed mNbContacts,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,writes,CollideScratch::vA / vB,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,writes,inSphereRadius0 / inSphereRadius1,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,writes,contactDistance,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,writes,replaceBreakingThreshold,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-scratch,Contacts,Assemble the convex search in B space,writes,initialNbContacts,../PhysX-577-Trace-Guide.html#map/np-scratch
+np-simplex,Contacts,Choose the GJK seed and search direction,reads,mNbWarmStartPoints,../PhysX-577-Trace-Guide.html#map/np-simplex
+np-simplex,Contacts,Choose the GJK seed and search direction,reads,mWarmStartA / mWarmStartB,../PhysX-577-Trace-Guide.html#map/np-simplex
+np-simplex,Contacts,Choose the GJK seed and search direction,reads,vA / vB,../PhysX-577-Trace-Guide.html#map/np-simplex
+np-simplex,Contacts,Choose the GJK seed and search direction,reads,aToB.p,../PhysX-577-Trace-Guide.html#map/np-simplex
+np-simplex,Contacts,Choose the GJK seed and search direction,writes,GjkCachedData::vertices,../PhysX-577-Trace-Guide.html#map/np-simplex
+np-simplex,Contacts,Choose the GJK seed and search direction,writes,GjkCachedData::size,../PhysX-577-Trace-Guide.html#map/np-simplex
+np-simplex,Contacts,Choose the GJK seed and search direction,writes,initialDir,../PhysX-577-Trace-Guide.html#map/np-simplex
+np-simplex,Contacts,Choose the GJK seed and search direction,writes,cacheMask,../PhysX-577-Trace-Guide.html#map/np-simplex
+np-gjk,Contacts,Bound separation and construct a witness pair,reads,vA / vB,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-gjk,Contacts,Bound separation and construct a witness pair,reads,initialDir,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-gjk,Contacts,Bound separation and construct a witness pair,reads,minSep,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-gjk,Contacts,Bound separation and construct a witness pair,reads,convergenceRatio,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-gjk,Contacts,Bound separation and construct a witness pair,reads,cached simplex,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-gjk,Contacts,Bound separation and construct a witness pair,writes,GjkResult,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-gjk,Contacts,Bound separation and construct a witness pair,writes,lowerBound / upperBound,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-gjk,Contacts,Bound separation and construct a witness pair,writes,direction,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-gjk,Contacts,Bound separation and construct a witness pair,writes,closestPointDir,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-gjk,Contacts,Bound separation and construct a witness pair,writes,closestPointA / closestPointB,../PhysX-577-Trace-Guide.html#map/np-gjk
+np-epa,Contacts,Resolve overlap and inconsistent directions with EPA,reads,GjkResult,../PhysX-577-Trace-Guide.html#map/np-epa
+np-epa,Contacts,Resolve overlap and inconsistent directions with EPA,reads,gjkOutput.direction / closestPointDir,../PhysX-577-Trace-Guide.html#map/np-epa
+np-epa,Contacts,Resolve overlap and inconsistent directions with EPA,reads,GjkCachedData,../PhysX-577-Trace-Guide.html#map/np-epa
+np-epa,Contacts,Resolve overlap and inconsistent directions with EPA,reads,inSphereRadius0 / inSphereRadius1,../PhysX-577-Trace-Guide.html#map/np-epa
+np-epa,Contacts,Resolve overlap and inconsistent directions with EPA,writes,bestDir,../PhysX-577-Trace-Guide.html#map/np-epa
+np-epa,Contacts,Resolve overlap and inconsistent directions with EPA,writes,bestVerts,../PhysX-577-Trace-Guide.html#map/np-epa
+np-epa,Contacts,Resolve overlap and inconsistent directions with EPA,writes,gjkOutput.degenerate,../PhysX-577-Trace-Guide.html#map/np-epa
+np-epa,Contacts,Resolve overlap and inconsistent directions with EPA,writes,updated witnesses and bounds,../PhysX-577-Trace-Guide.html#map/np-epa
+np-seed,Contacts,Insert the direct witness before clipping,reads,closestPointA / closestPointB,../PhysX-577-Trace-Guide.html#map/np-seed
+np-seed,Contacts,Insert the direct witness before clipping,reads,gjkOutput.direction,../PhysX-577-Trace-Guide.html#map/np-seed
+np-seed,Contacts,Insert the direct witness before clipping,reads,replaceBreakingThreshold,../PhysX-577-Trace-Guide.html#map/np-seed
+np-seed,Contacts,Insert the direct witness before clipping,reads,surviving anchors,../PhysX-577-Trace-Guide.html#map/np-seed
+np-seed,Contacts,Insert the direct witness before clipping,writes,localNor,../PhysX-577-Trace-Guide.html#map/np-seed
+np-seed,Contacts,Insert the direct witness before clipping,writes,incremental manifold,../PhysX-577-Trace-Guide.html#map/np-seed
+np-seed,Contacts,Insert the direct witness before clipping,writes,numManifoldContacts,../PhysX-577-Trace-Guide.html#map/np-seed
+np-seed,Contacts,Insert the direct witness before clipping,writes,fullContactGen,../PhysX-577-Trace-Guide.html#map/np-seed
+np-selector,Contacts,Rank the hull planes around each witness,reads,shape-space witnessPt,../PhysX-577-Trace-Guide.html#map/np-selector
+np-selector,Contacts,Rank the hull planes around each witness,reads,pPolygonPlanes,../PhysX-577-Trace-Guide.html#map/np-selector
+np-selector,Contacts,Rank the hull planes around each witness,reads,scale / rot,../PhysX-577-Trace-Guide.html#map/np-selector
+np-selector,Contacts,Rank the hull planes around each witness,reads,radius,../PhysX-577-Trace-Guide.html#map/np-selector
+np-selector,Contacts,Rank the hull planes around each witness,reads,toleranceLength,../PhysX-577-Trace-Guide.html#map/np-selector
+np-selector,Contacts,Rank the hull planes around each witness,reads,direction n,../PhysX-577-Trace-Guide.html#map/np-selector
+np-selector,Contacts,Rank the hull planes around each witness,writes,localWitness,../PhysX-577-Trace-Guide.html#map/np-selector
+np-selector,Contacts,Rank the hull planes around each witness,writes,minDist,../PhysX-577-Trace-Guide.html#map/np-selector
+np-selector,Contacts,Rank the hull planes around each witness,writes,bestProjection,../PhysX-577-Trace-Guide.html#map/np-selector
+np-selector,Contacts,Rank the hull planes around each witness,writes,bestPlaneAIdx / bestPlaneBIdx,../PhysX-577-Trace-Guide.html#map/np-selector
+np-reference,Contacts,Select the reference face and orient the contact normal,reads,bestPlaneAIdx / bestPlaneBIdx,../PhysX-577-Trace-Guide.html#map/np-reference
+np-reference,Contacts,Select the reference face and orient the contact normal,reads,polygon planes and descriptors,../PhysX-577-Trace-Guide.html#map/np-reference
+np-reference,Contacts,Select the reference face and orient the contact normal,reads,normalIn0,../PhysX-577-Trace-Guide.html#map/np-reference
+np-reference,Contacts,Select the reference face and orient the contact normal,reads,aToB,../PhysX-577-Trace-Guide.html#map/np-reference
+np-reference,Contacts,Select the reference face and orient the contact normal,writes,referenceProject / incidentProject,../PhysX-577-Trace-Guide.html#map/np-reference
+np-reference,Contacts,Select the reference face and orient the contact normal,writes,reference polygon,../PhysX-577-Trace-Guide.html#map/np-reference
+np-reference,Contacts,Select the reference face and orient the contact normal,writes,incident polygon,../PhysX-577-Trace-Guide.html#map/np-reference
+np-reference,Contacts,Select the reference face and orient the contact normal,writes,oriented clipping axis,../PhysX-577-Trace-Guide.html#map/np-reference
+np-clip,Contacts,Construct clipped points from vertices and crossing edges,reads,plane0 / plane1,../PhysX-577-Trace-Guide.html#map/np-clip
+np-clip,Contacts,Construct clipped points from vertices and crossing edges,reads,v0 / v1,../PhysX-577-Trace-Guide.html#map/np-clip
+np-clip,Contacts,Construct clipped points from vertices and crossing edges,reads,nbVerts0 / nbVerts1,../PhysX-577-Trace-Guide.html#map/np-clip
+np-clip,Contacts,Construct clipped points from vertices and crossing edges,reads,axis,../PhysX-577-Trace-Guide.html#map/np-clip
+np-clip,Contacts,Construct clipped points from vertices and crossing edges,reads,contactDist,../PhysX-577-Trace-Guide.html#map/np-clip
+np-clip,Contacts,Construct clipped points from vertices and crossing edges,writes,in0 / out0 / in1 / out1 masks,../PhysX-577-Trace-Guide.html#map/np-clip
+np-clip,Contacts,Construct clipped points from vertices and crossing edges,writes,TemporaryContacts::pos / sep,../PhysX-577-Trace-Guide.html#map/np-clip
+np-clip,Contacts,Construct clipped points from vertices and crossing edges,writes,nbContacts,../PhysX-577-Trace-Guide.html#map/np-clip
+np-reduce,Contacts,Reduce the contact set and commit local anchors,reads,TemporaryContacts,../PhysX-577-Trace-Guide.html#map/np-reduce
+np-reduce,Contacts,Reduce the contact set and commit local anchors,reads,point and separation,../PhysX-577-Trace-Guide.html#map/np-reduce
+np-reduce,Contacts,Reduce the contact set and commit local anchors,reads,normal,../PhysX-577-Trace-Guide.html#map/np-reduce
+np-reduce,Contacts,Reduce the contact set and commit local anchors,reads,allMask,../PhysX-577-Trace-Guide.html#map/np-reduce
+np-reduce,Contacts,Reduce the contact set and commit local anchors,writes,selection mask,../PhysX-577-Trace-Guide.html#map/np-reduce
+np-reduce,Contacts,Reduce the contact set and commit local anchors,writes,mLocalContactA / mLocalContactB,../PhysX-577-Trace-Guide.html#map/np-reduce
+np-reduce,Contacts,Reduce the contact set and commit local anchors,writes,mLocalNormal_PenW,../PhysX-577-Trace-Guide.html#map/np-reduce
+np-reduce,Contacts,Reduce the contact set and commit local anchors,writes,numManifoldContacts,../PhysX-577-Trace-Guide.html#map/np-reduce
+np-persist,Contacts,Separate cached anchors from the current output count,reads,bIntersection,../PhysX-577-Trace-Guide.html#map/np-persist
+np-persist,Contacts,Separate cached anchors from the current output count,reads,numManifoldContacts,../PhysX-577-Trace-Guide.html#map/np-persist
+np-persist,Contacts,Separate cached anchors from the current output count,reads,GjkCachedData,../PhysX-577-Trace-Guide.html#map/np-persist
+np-persist,Contacts,Separate cached anchors from the current output count,reads,mNbContacts,../PhysX-577-Trace-Guide.html#map/np-persist
+np-persist,Contacts,Separate cached anchors from the current output count,writes,persistentContactManifoldMoreData[12],../PhysX-577-Trace-Guide.html#map/np-persist
+np-persist,Contacts,Separate cached anchors from the current output count,writes,mNbContacts high bit,../PhysX-577-Trace-Guide.html#map/np-persist
+np-persist,Contacts,Separate cached anchors from the current output count,writes,warm-start index candidates,../PhysX-577-Trace-Guide.html#map/np-persist
+np-emit,Contacts,Filter world points and reserve contact storage,reads,mLocalContactB,../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,reads,mLocalNormal_PenW,../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,reads,t1,../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,reads,contactDistance[],../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,reads,insertAveragePoint,../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,reads,patchAndContactCounters,../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,writes,world normal,../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,writes,PxContact point and separation,../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,writes,contactPoints,../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,writes,contactForces,../PhysX-577-Trace-Guide.html#map/np-emit
+np-emit,Contacts,Filter world points and reserve contact storage,writes,scratch contact count,../PhysX-577-Trace-Guide.html#map/np-emit
+np-patch,Contacts,Build one convex patch and combine materials,reads,shape0.materialIndex / shape1.materialIndex,../PhysX-577-Trace-Guide.html#map/np-patch
+np-patch,Contacts,Build one convex patch and combine materials,reads,PxsMaterialData,../PhysX-577-Trace-Guide.html#map/np-patch
+np-patch,Contacts,Build one convex patch and combine materials,reads,contactParams,../PhysX-577-Trace-Guide.html#map/np-patch
+np-patch,Contacts,Build one convex patch and combine materials,reads,patchBytesLimit,../PhysX-577-Trace-Guide.html#map/np-patch
+np-patch,Contacts,Build one convex patch and combine materials,writes,PxContactPatch,../PhysX-577-Trace-Guide.html#map/np-patch
+np-patch,Contacts,Build one convex patch and combine materials,writes,materialFlags,../PhysX-577-Trace-Guide.html#map/np-patch
+np-patch,Contacts,Build one convex patch and combine materials,writes,"combined friction, restitution and damping",../PhysX-577-Trace-Guide.html#map/np-patch
+np-patch,Contacts,Build one convex patch and combine materials,writes,cmOutputs.contactPatches,../PhysX-577-Trace-Guide.html#map/np-patch
+np-events,Contacts,Distinguish touch changes from patch-count changes,reads,oldStatusFlags,../PhysX-577-Trace-Guide.html#map/np-events
+np-events,Contacts,Distinguish touch changes from patch-count changes,reads,nbContacts,../PhysX-577-Trace-Guide.html#map/np-events
+np-events,Contacts,Distinguish touch changes from patch-count changes,reads,prevPatches,../PhysX-577-Trace-Guide.html#map/np-events
+np-events,Contacts,Distinguish touch changes from patch-count changes,reads,cmOutputs,../PhysX-577-Trace-Guide.html#map/np-events
+np-events,Contacts,Distinguish touch changes from patch-count changes,reads,mCpuContactManagerMapping,../PhysX-577-Trace-Guide.html#map/np-events
+np-events,Contacts,Distinguish touch changes from patch-count changes,writes,eHAS_TOUCH / eHAS_NO_TOUCH,../PhysX-577-Trace-Guide.html#map/np-events
+np-events,Contacts,Distinguish touch changes from patch-count changes,writes,touchChangeFlags,../PhysX-577-Trace-Guide.html#map/np-events
+np-events,Contacts,Distinguish touch changes from patch-count changes,writes,patchChangeFlags,../PhysX-577-Trace-Guide.html#map/np-events
+np-events,Contacts,Distinguish touch changes from patch-count changes,writes,mLostFoundPairsOutputData,../PhysX-577-Trace-Guide.html#map/np-events
+np-events,Contacts,Distinguish touch changes from patch-count changes,writes,workUnit.mStatusFlags,../PhysX-577-Trace-Guide.html#map/np-events
+np-handoff,Contacts,Resolve the patch in solver preparation,reads,mNpOutputIndices,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,reads,mCmOutputOffsets,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,reads,mRestDistances,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,reads,prevFrictionPatchCount,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,reads,cmOutput.nbContacts / nbPatches,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,reads,contactPoints / contactPatches / contactForces,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,writes,PxgBlockContactData,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,writes,PxgBlockContactPoint,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,writes,mFrictionPatchIndex,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,writes,mWriteback,../PhysX-577-Trace-Guide.html#map/np-handoff
+np-handoff,Contacts,Resolve the patch in solver preparation,writes,mRestDistance,../PhysX-577-Trace-Guide.html#map/np-handoff
+islands,Handoff,Hand active pairs to dynamics,reads,contact-manager output,../PhysX-577-Trace-Guide.html#map/islands
+islands,Handoff,Hand active pairs to dynamics,reads,touch events,../PhysX-577-Trace-Guide.html#map/islands
+islands,Handoff,Hand active pairs to dynamics,reads,island edges,../PhysX-577-Trace-Guide.html#map/islands
+islands,Handoff,Hand active pairs to dynamics,reads,active bodies,../PhysX-577-Trace-Guide.html#map/islands
+islands,Handoff,Hand active pairs to dynamics,writes,sorted contact list,../PhysX-577-Trace-Guide.html#map/islands
+islands,Handoff,Hand active pairs to dynamics,writes,active islands,../PhysX-577-Trace-Guide.html#map/islands
+islands,Handoff,Hand active pairs to dynamics,writes,body data,../PhysX-577-Trace-Guide.html#map/islands
+islands,Handoff,Hand active pairs to dynamics,writes,dynamics tasks,../PhysX-577-Trace-Guide.html#map/islands
+tgs-entry,TGS,Select the GPU TGS solver,reads,useGpuDynamics,../PhysX-577-Trace-Guide.html#map/tgs-entry
+tgs-entry,TGS,Select the GPU TGS solver,reads,desc.solverType,../PhysX-577-Trace-Guide.html#map/tgs-entry
+tgs-entry,TGS,Select the GPU TGS solver,reads,CUDA context and kernel manager,../PhysX-577-Trace-Guide.html#map/tgs-entry
+tgs-entry,TGS,Select the GPU TGS solver,writes,mDynamicsContext,../PhysX-577-Trace-Guide.html#map/tgs-entry
+tgs-entry,TGS,Select the GPU TGS solver,writes,mGpuSolverCore,../PhysX-577-Trace-Guide.html#map/tgs-entry
+tgs-entry,TGS,Select the GPU TGS solver,writes,world solver body,../PhysX-577-Trace-Guide.html#map/tgs-entry
+tgs-tasks,TGS,Schedule active bodies and partition work,reads,active island nodes,../PhysX-577-Trace-Guide.html#map/tgs-tasks
+tgs-tasks,TGS,Schedule active bodies and partition work,reads,mBodyCount,../PhysX-577-Trace-Guide.html#map/tgs-tasks
+tgs-tasks,TGS,Schedule active bodies and partition work,reads,mArticulationCount,../PhysX-577-Trace-Guide.html#map/tgs-tasks
+tgs-tasks,TGS,Schedule active bodies and partition work,reads,narrowphase outputs,../PhysX-577-Trace-Guide.html#map/tgs-tasks
+tgs-tasks,TGS,Schedule active bodies and partition work,writes,mIslandContextPool[0],../PhysX-577-Trace-Guide.html#map/tgs-tasks
+tgs-tasks,TGS,Schedule active bodies and partition work,writes,mPrepTask,../PhysX-577-Trace-Guide.html#map/tgs-tasks
+tgs-tasks,TGS,Schedule active bodies and partition work,writes,mGpuPrePrepTask,../PhysX-577-Trace-Guide.html#map/tgs-tasks
+tgs-tasks,TGS,Schedule active bodies and partition work,writes,mGpuTask,../PhysX-577-Trace-Guide.html#map/tgs-tasks
+tgs-partition,TGS,Separate conflicting constraints into partitions,reads,PartitionEdge,../PhysX-577-Trace-Guide.html#map/tgs-partition
+tgs-partition,TGS,Separate conflicting constraints into partitions,reads,mNodeBitmap,../PhysX-577-Trace-Guide.html#map/tgs-partition
+tgs-partition,TGS,Separate conflicting constraints into partitions,reads,infinite-mass and articulation flags,../PhysX-577-Trace-Guide.html#map/tgs-partition
+tgs-partition,TGS,Separate conflicting constraints into partitions,writes,mPartitionIndexArray,../PhysX-577-Trace-Guide.html#map/tgs-partition
+tgs-partition,TGS,Separate conflicting constraints into partitions,writes,mNodeEntries,../PhysX-577-Trace-Guide.html#map/tgs-partition
+tgs-partition,TGS,Separate conflicting constraints into partitions,writes,mCSlab.mPartitionArray,../PhysX-577-Trace-Guide.html#map/tgs-partition
+tgs-clock,TGS,Set the substep duration and bias coefficient,reads,solverIterationCounts,../PhysX-577-Trace-Guide.html#map/tgs-clock
+tgs-clock,TGS,Set the substep duration and bias coefficient,reads,mDt,../PhysX-577-Trace-Guide.html#map/tgs-clock
+tgs-clock,TGS,Set the substep duration and bias coefficient,reads,mCachedPositionIterations,../PhysX-577-Trace-Guide.html#map/tgs-clock
+tgs-clock,TGS,Set the substep duration and bias coefficient,reads,mCachedVelocityIterations,../PhysX-577-Trace-Guide.html#map/tgs-clock
+tgs-clock,TGS,Set the substep duration and bias coefficient,writes,stepDt,../PhysX-577-Trace-Guide.html#map/tgs-clock
+tgs-clock,TGS,Set the substep duration and bias coefficient,writes,stepInvDtF32,../PhysX-577-Trace-Guide.html#map/tgs-clock
+tgs-clock,TGS,Set the substep duration and bias coefficient,writes,biasCoefficients.rigidContact,../PhysX-577-Trace-Guide.html#map/tgs-clock
+tgs-preintegrate,TGS,"Apply acceleration, damping and velocity limits",reads,PxgBodySim,../PhysX-577-Trace-Guide.html#map/tgs-preintegrate
+tgs-preintegrate,TGS,"Apply acceleration, damping and velocity limits",reads,externalLinearAcceleration,../PhysX-577-Trace-Guide.html#map/tgs-preintegrate
+tgs-preintegrate,TGS,"Apply acceleration, damping and velocity limits",reads,externalAngularAcceleration,../PhysX-577-Trace-Guide.html#map/tgs-preintegrate
+tgs-preintegrate,TGS,"Apply acceleration, damping and velocity limits",reads,gravity,../PhysX-577-Trace-Guide.html#map/tgs-preintegrate
+tgs-preintegrate,TGS,"Apply acceleration, damping and velocity limits",reads,lockFlags,../PhysX-577-Trace-Guide.html#map/tgs-preintegrate
+tgs-preintegrate,TGS,"Apply acceleration, damping and velocity limits",writes,initialLinVelXYZ_invMassW,../PhysX-577-Trace-Guide.html#map/tgs-preintegrate
+tgs-preintegrate,TGS,"Apply acceleration, damping and velocity limits",writes,initialAngVelXYZ_penBiasClamp,../PhysX-577-Trace-Guide.html#map/tgs-preintegrate
+tgs-preintegrate,TGS,"Apply acceleration, damping and velocity limits",writes,outSolverVelocity,../PhysX-577-Trace-Guide.html#map/tgs-preintegrate
+tgs-coordinates,TGS,Transform angular velocity into solver coordinates,reads,body2World.q,../PhysX-577-Trace-Guide.html#map/tgs-coordinates
+tgs-coordinates,TGS,Transform angular velocity into solver coordinates,reads,inverseInertiaXYZ_contactReportThresholdW,../PhysX-577-Trace-Guide.html#map/tgs-coordinates
+tgs-coordinates,TGS,Transform angular velocity into solver coordinates,reads,physical angular velocity ω,../PhysX-577-Trace-Guide.html#map/tgs-coordinates
+tgs-coordinates,TGS,Transform angular velocity into solver coordinates,writes,sqrtInvInertia,../PhysX-577-Trace-Guide.html#map/tgs-coordinates
+tgs-coordinates,TGS,Transform angular velocity into solver coordinates,writes,solver angular velocity u,../PhysX-577-Trace-Guide.html#map/tgs-coordinates
+tgs-coordinates,TGS,Transform angular velocity into solver coordinates,writes,deltaBody2World,../PhysX-577-Trace-Guide.html#map/tgs-coordinates
+tgs-pack,TGS,Pack a contact patch into a warp batch,reads,mNpOutputIndices,../PhysX-577-Trace-Guide.html#map/tgs-pack
+tgs-pack,TGS,Pack a contact patch into a warp batch,reads,cmOutput->contactPatches,../PhysX-577-Trace-Guide.html#map/tgs-pack
+tgs-pack,TGS,Pack a contact patch into a warp batch,reads,cmOutput->contactPoints,../PhysX-577-Trace-Guide.html#map/tgs-pack
+tgs-pack,TGS,Pack a contact patch into a warp batch,reads,work-unit flags,../PhysX-577-Trace-Guide.html#map/tgs-pack
+tgs-pack,TGS,Pack a contact patch into a warp batch,writes,PxgBlockContactData,../PhysX-577-Trace-Guide.html#map/tgs-pack
+tgs-pack,TGS,Pack a contact patch into a warp batch,writes,PxgBlockContactPoint,../PhysX-577-Trace-Guide.html#map/tgs-pack
+tgs-pack,TGS,Pack a contact patch into a warp batch,writes,batch.startConstraintIndex,../PhysX-577-Trace-Guide.html#map/tgs-pack
+tgs-pack,TGS,Pack a contact patch into a warp batch,writes,batch.startFrictionIndex,../PhysX-577-Trace-Guide.html#map/tgs-pack
+tgs-pack,TGS,Pack a contact patch into a warp batch,writes,mWriteback,../PhysX-577-Trace-Guide.html#map/tgs-pack
+tgs-friction-cache,TGS,Decide whether old friction anchors survive,reads,prevFrictionIndices,../PhysX-577-Trace-Guide.html#map/tgs-friction-cache
+tgs-friction-cache,TGS,Decide whether old friction anchors survive,reads,prevFrictionPatches,../PhysX-577-Trace-Guide.html#map/tgs-friction-cache
+tgs-friction-cache,TGS,Decide whether old friction anchors survive,reads,prevFrictionAnchors,../PhysX-577-Trace-Guide.html#map/tgs-friction-cache
+tgs-friction-cache,TGS,Decide whether old friction anchors survive,reads,correlationDistance,../PhysX-577-Trace-Guide.html#map/tgs-friction-cache
+tgs-friction-cache,TGS,Decide whether old friction anchors survive,writes,currFrictionPatches,../PhysX-577-Trace-Guide.html#map/tgs-friction-cache
+tgs-friction-cache,TGS,Decide whether old friction anchors survive,writes,currFrictionAnchors,../PhysX-577-Trace-Guide.html#map/tgs-friction-cache
+tgs-friction-cache,TGS,Decide whether old friction anchors survive,writes,frictionIndices,../PhysX-577-Trace-Guide.html#map/tgs-friction-cache
+tgs-anchors,TGS,Choose one or two support anchors,reads,point_separationW,../PhysX-577-Trace-Guide.html#map/tgs-anchors
+tgs-anchors,TGS,Choose one or two support anchors,reads,anchorSqDistance,../PhysX-577-Trace-Guide.html#map/tgs-anchors
+tgs-anchors,TGS,Choose one or two support anchors,reads,frictionOffsetThreshold,../PhysX-577-Trace-Guide.html#map/tgs-anchors
+tgs-anchors,TGS,Choose one or two support anchors,reads,restDistance,../PhysX-577-Trace-Guide.html#map/tgs-anchors
+tgs-anchors,TGS,Choose one or two support anchors,writes,anchorCount,../PhysX-577-Trace-Guide.html#map/tgs-anchors
+tgs-anchors,TGS,Choose one or two support anchors,writes,contactID,../PhysX-577-Trace-Guide.html#map/tgs-anchors
+tgs-anchors,TGS,Choose one or two support anchors,writes,body0Anchors,../PhysX-577-Trace-Guide.html#map/tgs-anchors
+tgs-anchors,TGS,Choose one or two support anchors,writes,body1Anchors,../PhysX-577-Trace-Guide.html#map/tgs-anchors
+tgs-jacobian,TGS,Build each normal row from its world point,reads,bodyFrames,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-jacobian,TGS,Build each normal row from its world point,reads,normal_restitutionW,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-jacobian,TGS,Build each normal row from its world point,reads,point_separationW,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-jacobian,TGS,Build each normal row from its world point,reads,offsetSlop,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-jacobian,TGS,Build each normal row from its world point,reads,mInvMassScale,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-jacobian,TGS,Build each normal row from its world point,writes,raXn_extraCoeff.xyz,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-jacobian,TGS,Build each normal row from its world point,writes,rbXn_targetVelW.xyz,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-jacobian,TGS,Build each normal row from its world point,writes,resp0,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-jacobian,TGS,Build each normal row from its world point,writes,resp1,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-jacobian,TGS,Build each normal row from its world point,writes,numNormalConstr,../PhysX-577-Trace-Guide.html#map/tgs-jacobian
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",reads,separation,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",reads,restDistance,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",reads,restitution,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",reads,bounceThresholdF32,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",reads,targetVel_maxImpulseW,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",writes,solverContact.separation,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",writes,biasCoefficient,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",writes,rbXn_targetVelW.w,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",writes,maxImpulse,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-bias,TGS,"Set separation bias, bounce and impulse caps",writes,appliedForce,../PhysX-577-Trace-Guide.html#map/tgs-bias
+tgs-friction-rows,TGS,Build the tangent basis and friction limits,reads,anchorCount,../PhysX-577-Trace-Guide.html#map/tgs-friction-rows
+tgs-friction-rows,TGS,Build the tangent basis and friction limits,reads,initial velocity difference,../PhysX-577-Trace-Guide.html#map/tgs-friction-rows
+tgs-friction-rows,TGS,Build the tangent basis and friction limits,reads,static and dynamic friction,../PhysX-577-Trace-Guide.html#map/tgs-friction-rows
+tgs-friction-rows,TGS,Build the tangent basis and friction limits,reads,torsionalFrictionData,../PhysX-577-Trace-Guide.html#map/tgs-friction-rows
+tgs-friction-rows,TGS,Build the tangent basis and friction limits,writes,frictionNormals,../PhysX-577-Trace-Guide.html#map/tgs-friction-rows
+tgs-friction-rows,TGS,Build the tangent basis and friction limits,writes,frictionHeader.biasCoefficient,../PhysX-577-Trace-Guide.html#map/tgs-friction-rows
+tgs-friction-rows,TGS,Build the tangent basis and friction limits,writes,numFrictionConstr,../PhysX-577-Trace-Guide.html#map/tgs-friction-rows
+tgs-friction-rows,TGS,Build the tangent basis and friction limits,writes,raXn_error,../PhysX-577-Trace-Guide.html#map/tgs-friction-rows
+tgs-friction-rows,TGS,Build the tangent basis and friction limits,writes,torsionalFrictionScale,../PhysX-577-Trace-Guide.html#map/tgs-friction-rows
+tgs-launch,TGS,Select the whole-island or partition kernel,reads,context.mBodyCount,../PhysX-577-Trace-Guide.html#map/tgs-launch
+tgs-launch,TGS,Select the whole-island or partition kernel,reads,context.mBodyStartIndex,../PhysX-577-Trace-Guide.html#map/tgs-launch
+tgs-launch,TGS,Select the whole-island or partition kernel,reads,numSlabs,../PhysX-577-Trace-Guide.html#map/tgs-launch
+tgs-launch,TGS,Select the whole-island or partition kernel,reads,mArticulationCount,../PhysX-577-Trace-Guide.html#map/tgs-launch
+tgs-launch,TGS,Select the whole-island or partition kernel,reads,isVelocityIteration,../PhysX-577-Trace-Guide.html#map/tgs-launch
+tgs-launch,TGS,Select the whole-island or partition kernel,writes,solverBodyVelPool,../PhysX-577-Trace-Guide.html#map/tgs-launch
+tgs-launch,TGS,Select the whole-island or partition kernel,writes,shared body velocities,../PhysX-577-Trace-Guide.html#map/tgs-launch
+tgs-launch,TGS,Select the whole-island or partition kernel,writes,per-partition output slots,../PhysX-577-Trace-Guide.html#map/tgs-launch
+tgs-references,TGS,Count active slabs before applying mass scaling,reads,solverBodyVelPool,../PhysX-577-Trace-Guide.html#map/tgs-references
+tgs-references,TGS,Count active slabs before applying mass scaling,reads,contacts.appliedForce,../PhysX-577-Trace-Guide.html#map/tgs-references
+tgs-references,TGS,Count active slabs before applying mass scaling,reads,slabId,../PhysX-577-Trace-Guide.html#map/tgs-references
+tgs-references,TGS,Count active slabs before applying mass scaling,reads,constraintsPerPartition,../PhysX-577-Trace-Guide.html#map/tgs-references
+tgs-references,TGS,Count active slabs before applying mass scaling,writes,solverEncodedReferenceCount,../PhysX-577-Trace-Guide.html#map/tgs-references
+tgs-references,TGS,Count active slabs before applying mass scaling,writes,curRef0,../PhysX-577-Trace-Guide.html#map/tgs-references
+tgs-references,TGS,Count active slabs before applying mass scaling,writes,curRef1,../PhysX-577-Trace-Guide.html#map/tgs-references
+tgs-normal,TGS,Solve one unilateral normal row,reads,n,../PhysX-577-Trace-Guide.html#map/tgs-normal
+tgs-normal,TGS,Solve one unilateral normal row,reads,a and b scaled levers,../PhysX-577-Trace-Guide.html#map/tgs-normal
+tgs-normal,TGS,Solve one unilateral normal row,reads,uA and uB,../PhysX-577-Trace-Guide.html#map/tgs-normal
+tgs-normal,TGS,Solve one unilateral normal row,reads,linear and scaled angular deltas,../PhysX-577-Trace-Guide.html#map/tgs-normal
+tgs-normal,TGS,Solve one unilateral normal row,reads,appliedForce,../PhysX-577-Trace-Guide.html#map/tgs-normal
+tgs-normal,TGS,Solve one unilateral normal row,writes,newForce,../PhysX-577-Trace-Guide.html#map/tgs-normal
+tgs-normal,TGS,Solve one unilateral normal row,writes,deltaF,../PhysX-577-Trace-Guide.html#map/tgs-normal
+tgs-normal,TGS,Solve one unilateral normal row,writes,updated angular velocities,../PhysX-577-Trace-Guide.html#map/tgs-normal
+tgs-normal,TGS,Solve one unilateral normal row,writes,accumulatedNormalImpulse,../PhysX-577-Trace-Guide.html#map/tgs-normal
+tgs-trace-normal,TGS,Read TRACE577 N at the normal update,reads,TRACE577 N,../PhysX-577-Trace-Guide.html#map/tgs-trace-normal
+tgs-trace-normal,TGS,Read TRACE577 N at the normal update,reads,numNormalConstr,../PhysX-577-Trace-Guide.html#map/tgs-trace-normal
+tgs-trace-normal,TGS,Read TRACE577 N at the normal update,reads,numFrictionConstrTotal,../PhysX-577-Trace-Guide.html#map/tgs-trace-normal
+tgs-trace-normal,TGS,Read TRACE577 N at the normal update,reads,elapsedTime,../PhysX-577-Trace-Guide.html#map/tgs-trace-normal
+tgs-trace-normal,TGS,Read TRACE577 N at the normal update,writes,diagnostic row values,../PhysX-577-Trace-Guide.html#map/tgs-trace-normal
+tgs-trace-normal,TGS,Read TRACE577 N at the normal update,writes,post-normal uA and uB,../PhysX-577-Trace-Guide.html#map/tgs-trace-normal
+tgs-friction,TGS,Solve paired friction rows and clamp their combined impulse,reads,accumulatedNormalImpulse,../PhysX-577-Trace-Guide.html#map/tgs-friction
+tgs-friction,TGS,Solve paired friction rows and clamp their combined impulse,reads,frictionNormals,../PhysX-577-Trace-Guide.html#map/tgs-friction
+tgs-friction,TGS,Solve paired friction rows and clamp their combined impulse,reads,anchor errors,../PhysX-577-Trace-Guide.html#map/tgs-friction
+tgs-friction,TGS,Solve paired friction rows and clamp their combined impulse,reads,tangent targets,../PhysX-577-Trace-Guide.html#map/tgs-friction
+tgs-friction,TGS,Solve paired friction rows and clamp their combined impulse,reads,static and dynamic coefficients,../PhysX-577-Trace-Guide.html#map/tgs-friction
+tgs-friction,TGS,Solve paired friction rows and clamp their combined impulse,writes,newAppliedForce0 and 1,../PhysX-577-Trace-Guide.html#map/tgs-friction
+tgs-friction,TGS,Solve paired friction rows and clamp their combined impulse,writes,updated linear and angular velocities,../PhysX-577-Trace-Guide.html#map/tgs-friction
+tgs-friction,TGS,Solve paired friction rows and clamp their combined impulse,writes,broken,../PhysX-577-Trace-Guide.html#map/tgs-friction
+tgs-trace-friction,TGS,Read TRACE577 F after both tangent updates,reads,TRACE577 F,../PhysX-577-Trace-Guide.html#map/tgs-trace-friction
+tgs-trace-friction,TGS,Read TRACE577 F after both tangent updates,reads,deltaF0 and deltaF1,../PhysX-577-Trace-Guide.html#map/tgs-trace-friction
+tgs-trace-friction,TGS,Read TRACE577 F after both tangent updates,reads,newAppliedForce0 and 1,../PhysX-577-Trace-Guide.html#map/tgs-trace-friction
+tgs-trace-friction,TGS,Read TRACE577 F after both tangent updates,writes,diagnostic tangent pair,../PhysX-577-Trace-Guide.html#map/tgs-trace-friction
+tgs-trace-friction,TGS,Read TRACE577 F after both tangent updates,writes,post-friction uA and uB,../PhysX-577-Trace-Guide.html#map/tgs-trace-friction
+tgs-reconcile,TGS,Average parallel outputs and solve static contacts,reads,solverBodyReferences,../PhysX-577-Trace-Guide.html#map/tgs-reconcile
+tgs-reconcile,TGS,Average parallel outputs and solve static contacts,reads,solverEncodedReferenceCount,../PhysX-577-Trace-Guide.html#map/tgs-reconcile
+tgs-reconcile,TGS,Average parallel outputs and solve static contacts,reads,mRigidStaticContactCounts,../PhysX-577-Trace-Guide.html#map/tgs-reconcile
+tgs-reconcile,TGS,Average parallel outputs and solve static contacts,reads,mRigidStaticJointCounts,../PhysX-577-Trace-Guide.html#map/tgs-reconcile
+tgs-reconcile,TGS,Average parallel outputs and solve static contacts,writes,accumulatedBodyDeltaVOffset slots,../PhysX-577-Trace-Guide.html#map/tgs-reconcile
+tgs-reconcile,TGS,Average parallel outputs and solve static contacts,writes,static body outputs,../PhysX-577-Trace-Guide.html#map/tgs-reconcile
+tgs-reconcile,TGS,Average parallel outputs and solve static contacts,writes,reset reference bits,../PhysX-577-Trace-Guide.html#map/tgs-reconcile
+tgs-propagate,TGS,Accumulate pose changes across position passes,reads,current body velocities,../PhysX-577-Trace-Guide.html#map/tgs-propagate
+tgs-propagate,TGS,Accumulate pose changes across position passes,reads,sqrtInvInertia,../PhysX-577-Trace-Guide.html#map/tgs-propagate
+tgs-propagate,TGS,Accumulate pose changes across position passes,reads,stepDt,../PhysX-577-Trace-Guide.html#map/tgs-propagate
+tgs-propagate,TGS,Accumulate pose changes across position passes,reads,lockFlags,../PhysX-577-Trace-Guide.html#map/tgs-propagate
+tgs-propagate,TGS,Accumulate pose changes across position passes,writes,linear and angular motion deltas,../PhysX-577-Trace-Guide.html#map/tgs-propagate
+tgs-propagate,TGS,Accumulate pose changes across position passes,writes,deltaBody2World,../PhysX-577-Trace-Guide.html#map/tgs-propagate
+tgs-propagate,TGS,Accumulate pose changes across position passes,writes,slab velocity copies,../PhysX-577-Trace-Guide.html#map/tgs-propagate
+tgs-conclude,TGS,Snapshot motion and switch to velocity iterations,reads,delta velocities and displacements,../PhysX-577-Trace-Guide.html#map/tgs-conclude
+tgs-conclude,TGS,Snapshot motion and switch to velocity iterations,reads,contact and joint headers,../PhysX-577-Trace-Guide.html#map/tgs-conclude
+tgs-conclude,TGS,Snapshot motion and switch to velocity iterations,reads,context.mNumVelocityIterations,../PhysX-577-Trace-Guide.html#map/tgs-conclude
+tgs-conclude,TGS,Snapshot motion and switch to velocity iterations,writes,motionVelocityArray,../PhysX-577-Trace-Guide.html#map/tgs-conclude
+tgs-conclude,TGS,Snapshot motion and switch to velocity iterations,writes,minPen = 0,../PhysX-577-Trace-Guide.html#map/tgs-conclude
+tgs-conclude,TGS,Snapshot motion and switch to velocity iterations,writes,isVelocityIteration = true,../PhysX-577-Trace-Guide.html#map/tgs-conclude
+tgs-conclude,TGS,Snapshot motion and switch to velocity iterations,writes,final solver velocities,../PhysX-577-Trace-Guide.html#map/tgs-conclude
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",reads,row appliedForce,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",reads,forceWritebackOffset,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",reads,frictionPatchBlock,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",reads,motionVelocityArray,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",reads,deltaBody2World,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",writes,forcewritebackBuffer,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",writes,frictionPatches,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",writes,thresholdStream,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",writes,outBody2World,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",writes,outSolverVelocity,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+tgs-writeback,TGS,"Publish impulses, update wake state and commit the pose",writes,PxgBodySim,../PhysX-577-Trace-Guide.html#map/tgs-writeback
+art-links,Articulation,Build a fixed base and two sliding fingers,reads,USD root_joint and link6–8,../PhysX-577-Trace-Guide.html#map/art-links
+art-links,Articulation,Build a fixed base and two sliding fingers,reads,"Prismatic axes, joint frames and travel",../PhysX-577-Trace-Guide.html#map/art-links
+art-links,Articulation,Build a fixed base and two sliding fingers,reads,Drive and mimic attributes,../PhysX-577-Trace-Guide.html#map/art-links
+art-links,Articulation,Build a fixed base and two sliding fingers,writes,PxArticulationReducedCoordinate,../PhysX-577-Trace-Guide.html#map/art-links
+art-links,Articulation,Build a fixed base and two sliding fingers,writes,Two limited X coordinates,../PhysX-577-Trace-Guide.html#map/art-links
+art-links,Articulation,Build a fixed base and two sliding fingers,writes,Joint 7 force drive and joint 8 mimic relation,../PhysX-577-Trace-Guide.html#map/art-links
+art-command,Articulation,"Open, settle and command closure",reads,Loaded scene and joint handles,../PhysX-577-Trace-Guide.html#map/art-command
+art-command,Articulation,"Open, settle and command closure",reads,Prismatic joint coordinates,../PhysX-577-Trace-Guide.html#map/art-command
+art-command,Articulation,"Open, settle and command closure",reads,Initial plate transform and zero velocities,../PhysX-577-Trace-Guide.html#map/art-command
+art-command,Articulation,"Open, settle and command closure",writes,Initial q7 and q8,../PhysX-577-Trace-Guide.html#map/art-command
+art-command,Articulation,"Open, settle and command closure",writes,Maximum joint speeds,../PhysX-577-Trace-Guide.html#map/art-command
+art-command,Articulation,"Open, settle and command closure",writes,Joint 7 target of zero,../PhysX-577-Trace-Guide.html#map/art-command
+art-upload,Articulation,Carry the target into the GPU joint buffers,reads,Scene joint core and axis index,../PhysX-577-Trace-Guide.html#map/art-upload
+art-upload,Articulation,Carry the target into the GPU joint buffers,reads,"Dirty flags for positions, velocities and targets",../PhysX-577-Trace-Guide.html#map/art-upload
+art-upload,Articulation,Carry the target into the GPU joint buffers,reads,Per-joint drive and limit parameters,../PhysX-577-Trace-Guide.html#map/art-upload
+art-upload,Articulation,Carry the target into the GPU joint buffers,writes,Per-degree-of-freedom state,../PhysX-577-Trace-Guide.html#map/art-upload
+art-upload,Articulation,Carry the target into the GPU joint buffers,writes,mDriveTargetPos and mDriveTargetVel,../PhysX-577-Trace-Guide.html#map/art-upload
+art-upload,Articulation,Carry the target into the GPU joint buffers,writes,GPU joint motion data,../PhysX-577-Trace-Guide.html#map/art-upload
+art-unconstrained,Articulation,Compute link motion before contact impulses,reads,Link topology and fixed-base flag,../PhysX-577-Trace-Guide.html#map/art-unconstrained
+art-unconstrained,Articulation,Compute link motion before contact impulses,reads,Joint velocities and speed limits,../PhysX-577-Trace-Guide.html#map/art-unconstrained
+art-unconstrained,Articulation,Compute link motion before contact impulses,reads,"Mass, inertia, gravity and external forces",../PhysX-577-Trace-Guide.html#map/art-unconstrained
+art-unconstrained,Articulation,Compute link motion before contact impulses,writes,World motion axes,../PhysX-577-Trace-Guide.html#map/art-unconstrained
+art-unconstrained,Articulation,Compute link motion before contact impulses,writes,Unconstrained link velocities,../PhysX-577-Trace-Guide.html#map/art-unconstrained
+art-unconstrained,Articulation,Compute link motion before contact impulses,writes,Articulated inertia and impulse response data,../PhysX-577-Trace-Guide.html#map/art-unconstrained
+art-drive-row,Articulation,Turn drive gains into a joint impulse,reads,Target and current position,../PhysX-577-Trace-Guide.html#map/art-drive-row
+art-drive-row,Articulation,Turn drive gains into a joint impulse,reads,"Stiffness, damping and target speed",../PhysX-577-Trace-Guide.html#map/art-drive-row
+art-drive-row,Articulation,Turn drive gains into a joint impulse,reads,Joint response and TGS substep duration,../PhysX-577-Trace-Guide.html#map/art-drive-row
+art-drive-row,Articulation,Turn drive gains into a joint impulse,writes,Implicit drive coefficients,../PhysX-577-Trace-Guide.html#map/art-drive-row
+art-drive-row,Articulation,Turn drive gains into a joint impulse,writes,Drive impulse budget,../PhysX-577-Trace-Guide.html#map/art-drive-row
+art-drive-row,Articulation,Turn drive gains into a joint impulse,writes,Parent and child velocity responses,../PhysX-577-Trace-Guide.html#map/art-drive-row
+art-schedule,Articulation,Place contact and joint work in the same TGS iteration,reads,Island position and velocity iteration counts,../PhysX-577-Trace-Guide.html#map/art-schedule
+art-schedule,Articulation,Place contact and joint work in the same TGS iteration,reads,Rigid and articulation partitions,../PhysX-577-Trace-Guide.html#map/art-schedule
+art-schedule,Articulation,Place contact and joint work in the same TGS iteration,reads,eSOLVE_ARTICULATION_CONTACT_LAST,../PhysX-577-Trace-Guide.html#map/art-schedule
+art-schedule,Articulation,Place contact and joint work in the same TGS iteration,writes,Ordered GPU launches,../PhysX-577-Trace-Guide.html#map/art-schedule
+art-schedule,Articulation,Place contact and joint work in the same TGS iteration,writes,Pass-specific constraint flags,../PhysX-577-Trace-Guide.html#map/art-schedule
+art-schedule,Articulation,Place contact and joint work in the same TGS iteration,writes,Accumulated substep time,../PhysX-577-Trace-Guide.html#map/art-schedule
+art-external,Articulation,Route finger–plate contact through the extended solver,reads,Contact batch type and body indices,../PhysX-577-Trace-Guide.html#map/art-external
+art-external,Articulation,Route finger–plate contact through the extended solver,reads,Link indices and remapped rigid-body slots,../PhysX-577-Trace-Guide.html#map/art-external
+art-external,Articulation,Route finger–plate contact through the extended solver,reads,"Contact points, normal and response vectors",../PhysX-577-Trace-Guide.html#map/art-external
+art-external,Articulation,Route finger–plate contact through the extended solver,writes,Accumulated normal impulse,../PhysX-577-Trace-Guide.html#map/art-external
+art-external,Articulation,Route finger–plate contact through the extended solver,writes,Velocity changes at both endpoints,../PhysX-577-Trace-Guide.html#map/art-external
+art-external,Articulation,Route finger–plate contact through the extended solver,writes,Spatial impulse for each linked endpoint,../PhysX-577-Trace-Guide.html#map/art-external
+art-cap,Articulation,Follow the velocity cap into the contact header,reads,plate maxDepenetrationVelocity,../PhysX-577-Trace-Guide.html#map/art-cap
+art-cap,Articulation,Follow the velocity cap into the contact header,reads,link maxDepenetrationVelocity,../PhysX-577-Trace-Guide.html#map/art-cap
+art-cap,Articulation,Follow the velocity cap into the contact header,reads,angular velocity W lane,../PhysX-577-Trace-Guide.html#map/art-cap
+art-cap,Articulation,Follow the velocity cap into the contact header,reads,solver body or articulation link,../PhysX-577-Trace-Guide.html#map/art-cap
+art-cap,Articulation,Follow the velocity cap into the contact header,writes,BodyCore.maxPenBias,../PhysX-577-Trace-Guide.html#map/art-cap
+art-cap,Articulation,Follow the velocity cap into the contact header,writes,initialAngVelXYZ_penBiasClamp.w,../PhysX-577-Trace-Guide.html#map/art-cap
+art-cap,Articulation,Follow the velocity cap into the contact header,writes,blockContactHeader.maxPenBias,../PhysX-577-Trace-Guide.html#map/art-cap
+art-cap,Articulation,Follow the velocity cap into the contact header,writes,upper bound on the row bias speed,../PhysX-577-Trace-Guide.html#map/art-cap
+art-normal,Articulation,Compute the finger–plate normal increment,reads,point · normal · rest distance,../PhysX-577-Trace-Guide.html#map/art-normal
+art-normal,Articulation,Compute the finger–plate normal increment,reads,relative linear and angular response,../PhysX-577-Trace-Guide.html#map/art-normal
+art-normal,Articulation,Compute the finger–plate normal increment,reads,elapsed time · minPen · targetVel,../PhysX-577-Trace-Guide.html#map/art-normal
+art-normal,Articulation,Compute the finger–plate normal increment,reads,CFM · compliance · cap,../PhysX-577-Trace-Guide.html#map/art-normal
+art-normal,Articulation,Compute the finger–plate normal increment,reads,appliedForce from earlier passes,../PhysX-577-Trace-Guide.html#map/art-normal
+art-normal,Articulation,Compute the finger–plate normal increment,writes,prepared response vectors,../PhysX-577-Trace-Guide.html#map/art-normal
+art-normal,Articulation,Compute the finger–plate normal increment,writes,newForce and signed increment,../PhysX-577-Trace-Guide.html#map/art-normal
+art-normal,Articulation,Compute the finger–plate normal increment,writes,endpoint linear and angular velocity,../PhysX-577-Trace-Guide.html#map/art-normal
+art-normal,Articulation,Compute the finger–plate normal increment,writes,imp0 and imp1,../PhysX-577-Trace-Guide.html#map/art-normal
+art-normal,Articulation,Compute the finger–plate normal increment,writes,normal sum available to friction,../PhysX-577-Trace-Guide.html#map/art-normal
+art-friction,Articulation,Apply tangential impulses to the linked pair,reads,anchor count and tangent directions,../PhysX-577-Trace-Guide.html#map/art-friction
+art-friction,Articulation,Apply tangential impulses to the linked pair,reads,static and dynamic coefficients,../PhysX-577-Trace-Guide.html#map/art-friction
+art-friction,Articulation,Apply tangential impulses to the linked pair,reads,normal impulse sum and floor,../PhysX-577-Trace-Guide.html#map/art-friction
+art-friction,Articulation,Apply tangential impulses to the linked pair,reads,target velocities · accumulated motion,../PhysX-577-Trace-Guide.html#map/art-friction
+art-friction,Articulation,Apply tangential impulses to the linked pair,reads,optional torsional scale,../PhysX-577-Trace-Guide.html#map/art-friction
+art-friction,Articulation,Apply tangential impulses to the linked pair,writes,two accumulated tangent impulses,../PhysX-577-Trace-Guide.html#map/art-friction
+art-friction,Articulation,Apply tangential impulses to the linked pair,writes,linear and angular velocity changes,../PhysX-577-Trace-Guide.html#map/art-friction
+art-friction,Articulation,Apply tangential impulses to the linked pair,writes,link spatial impulse changes,../PhysX-577-Trace-Guide.html#map/art-friction
+art-friction,Articulation,Apply tangential impulses to the linked pair,writes,broken flag for the patch,../PhysX-577-Trace-Guide.html#map/art-friction
+art-propagate,Articulation,Return the link impulse to the whole mechanism,reads,Updated endpoint velocities,../PhysX-577-Trace-Guide.html#map/art-propagate
+art-propagate,Articulation,Return the link impulse to the whole mechanism,reads,Spatial impulses from the extended row,../PhysX-577-Trace-Guide.html#map/art-propagate
+art-propagate,Articulation,Return the link impulse to the whole mechanism,reads,"Articulation, link and slab indices",../PhysX-577-Trace-Guide.html#map/art-propagate
+art-propagate,Articulation,Return the link impulse to the whole mechanism,writes,Rigid solver velocity pool,../PhysX-577-Trace-Guide.html#map/art-propagate
+art-propagate,Articulation,Return the link impulse to the whole mechanism,writes,Deferred link impulses and dirty flags,../PhysX-577-Trace-Guide.html#map/art-propagate
+art-propagate,Articulation,Return the link impulse to the whole mechanism,writes,Updated link and joint motion,../PhysX-577-Trace-Guide.html#map/art-propagate
+art-mimic,Articulation,Couple the two sliders with a mimic constraint,reads,Follower and reference coordinates and rates,../PhysX-577-Trace-Guide.html#map/art-mimic
+art-mimic,Articulation,Couple the two sliders with a mimic constraint,reads,"Gearing, offset, natural frequency and damping ratio",../PhysX-577-Trace-Guide.html#map/art-mimic
+art-mimic,Articulation,Couple the two sliders with a mimic constraint,reads,Self and cross responses,../PhysX-577-Trace-Guide.html#map/art-mimic
+art-mimic,Articulation,Couple the two sliders with a mimic constraint,writes,Mimic residual and effective response,../PhysX-577-Trace-Guide.html#map/art-mimic
+art-mimic,Articulation,Couple the two sliders with a mimic constraint,writes,Two generalized impulses,../PhysX-577-Trace-Guide.html#map/art-mimic
+art-mimic,Articulation,Couple the two sliders with a mimic constraint,writes,Updated joint and link motion,../PhysX-577-Trace-Guide.html#map/art-mimic
+art-limits,Articulation,"Clamp drive effort, joint travel and joint speed",reads,Projected joint rate and accumulated displacement,../PhysX-577-Trace-Guide.html#map/art-limits
+art-limits,Articulation,"Clamp drive effort, joint travel and joint speed",reads,"Drive impulse, external effort and friction parameters",../PhysX-577-Trace-Guide.html#map/art-limits
+art-limits,Articulation,"Clamp drive effort, joint travel and joint speed",reads,Travel bounds and maximum joint speed,../PhysX-577-Trace-Guide.html#map/art-limits
+art-limits,Articulation,"Clamp drive effort, joint travel and joint speed",writes,Updated drive and stop accumulators,../PhysX-577-Trace-Guide.html#map/art-limits
+art-limits,Articulation,"Clamp drive effort, joint travel and joint speed",writes,Parent and child spatial impulse changes,../PhysX-577-Trace-Guide.html#map/art-limits
+art-limits,Articulation,"Clamp drive effort, joint travel and joint speed",writes,Limited relative motion,../PhysX-577-Trace-Guide.html#map/art-limits
+art-integrate,Articulation,Advance link poses through the joint tree,reads,Current joint speeds,../PhysX-577-Trace-Guide.html#map/art-integrate
+art-integrate,Articulation,Advance link poses through the joint tree,reads,Deferred articulation impulses and dirty state,../PhysX-577-Trace-Guide.html#map/art-integrate
+art-integrate,Articulation,Advance link poses through the joint tree,reads,"Substep duration, joint frames and parent pose",../PhysX-577-Trace-Guide.html#map/art-integrate
+art-integrate,Articulation,Advance link poses through the joint tree,writes,Joint positions,../PhysX-577-Trace-Guide.html#map/art-integrate
+art-integrate,Articulation,Advance link poses through the joint tree,writes,Accumulated link poses,../PhysX-577-Trace-Guide.html#map/art-integrate
+art-integrate,Articulation,Advance link poses through the joint tree,writes,Rotation and motion increments for the next row solve,../PhysX-577-Trace-Guide.html#map/art-integrate
+art-readback,Articulation,Separate the final joint state from the contact report,reads,Integrated link state and corrected joint velocities,../PhysX-577-Trace-Guide.html#map/art-readback
+art-readback,Articulation,Separate the final joint state from the contact report,reads,GPU output and sleep buffers,../PhysX-577-Trace-Guide.html#map/art-readback
+art-readback,Articulation,Separate the final joint state from the contact report,reads,Contact event and point arrays,../PhysX-577-Trace-Guide.html#map/art-readback
+art-readback,Articulation,Separate the final joint state from the contact report,writes,"Host joint positions, velocities and accelerations",../PhysX-577-Trace-Guide.html#map/art-readback
+art-readback,Articulation,Separate the final joint state from the contact report,writes,"Plate pose, speed and per-step contact counts",../PhysX-577-Trace-Guide.html#map/art-readback
+art-readback,Articulation,Separate the final joint state from the contact report,writes,"STATE, CONTACT and SUMMARY records",../PhysX-577-Trace-Guide.html#map/art-readback
+out-pose,Readback,Map GPU body state back to the actor,reads,GPU solver outputs,../PhysX-577-Trace-Guide.html#map/out-pose
+out-pose,Readback,Map GPU body state back to the actor,reads,Island node indices,../PhysX-577-Trace-Guide.html#map/out-pose
+out-pose,Readback,Map GPU body state back to the actor,reads,Body-to-actor transform,../PhysX-577-Trace-Guide.html#map/out-pose
+out-pose,Readback,Map GPU body state back to the actor,writes,Previous and current body poses,../PhysX-577-Trace-Guide.html#map/out-pose
+out-pose,Readback,Map GPU body state back to the actor,writes,Linear and angular velocity,../PhysX-577-Trace-Guide.html#map/out-pose
+out-pose,Readback,Map GPU body state back to the actor,writes,Wake counter and sleeping flags,../PhysX-577-Trace-Guide.html#map/out-pose
+out-fetch,Readback,Finish the step and dispatch contact callbacks,reads,Scene CCD flag,../PhysX-577-Trace-Guide.html#map/out-fetch
+out-fetch,Readback,Finish the step and dispatch contact callbacks,reads,Completion event,../PhysX-577-Trace-Guide.html#map/out-fetch
+out-fetch,Readback,Finish the step and dispatch contact callbacks,reads,Queued contact pair headers,../PhysX-577-Trace-Guide.html#map/out-fetch
+out-fetch,Readback,Finish the step and dispatch contact callbacks,writes,Contact callbacks,../PhysX-577-Trace-Guide.html#map/out-fetch
+out-fetch,Readback,Finish the step and dispatch contact callbacks,writes,Scene query synchronization,../PhysX-577-Trace-Guide.html#map/out-fetch
+out-fetch,Readback,Finish the step and dispatch contact callbacks,writes,Wake and sleep notifications,../PhysX-577-Trace-Guide.html#map/out-fetch
+out-reporting,Readback,Check whether the pair can produce a report,reads,Actor registration and targets,../PhysX-577-Trace-Guide.html#map/out-reporting
+out-reporting,Readback,Check whether the pair can produce a report,reads,Pair flags and event type,../PhysX-577-Trace-Guide.html#map/out-reporting
+out-reporting,Readback,Check whether the pair can produce a report,reads,Normal impulse scalars and step duration,../PhysX-577-Trace-Guide.html#map/out-reporting
+out-reporting,Readback,Check whether the pair can produce a report,writes,Touch notification flags,../PhysX-577-Trace-Guide.html#map/out-reporting
+out-reporting,Readback,Check whether the pair can produce a report,writes,Force estimate for the threshold check,../PhysX-577-Trace-Guide.html#map/out-reporting
+out-reporting,Readback,Check whether the pair can produce a report,writes,Accepted pairs or skipped events,../PhysX-577-Trace-Guide.html#map/out-reporting
+out-extract,Readback,Separate normal impulses from friction anchors,reads,Contact patches and points,../PhysX-577-Trace-Guide.html#map/out-extract
+out-extract,Readback,Separate normal impulses from friction anchors,reads,Pair flags and normal impulse buffer,../PhysX-577-Trace-Guide.html#map/out-extract
+out-extract,Readback,Separate normal impulses from friction anchors,reads,Friction patches,../PhysX-577-Trace-Guide.html#map/out-extract
+out-extract,Readback,Separate normal impulses from friction anchors,writes,PxContactPairPoint records,../PhysX-577-Trace-Guide.html#map/out-extract
+out-extract,Readback,Separate normal impulses from friction anchors,writes,PxContactPairFrictionAnchor records,../PhysX-577-Trace-Guide.html#map/out-extract
+out-batch,Readback,Assemble event headers and two independent ranges,reads,Touch flags and actor identities,../PhysX-577-Trace-Guide.html#map/out-batch
+out-batch,Readback,Assemble event headers and two independent ranges,reads,Extracted points and anchors,../PhysX-577-Trace-Guide.html#map/out-batch
+out-batch,Readback,Assemble event headers and two independent ranges,reads,Face indices and material lookup,../PhysX-577-Trace-Guide.html#map/out-batch
+out-batch,Readback,Assemble event headers and two independent ranges,writes,Event headers,../PhysX-577-Trace-Guide.html#map/out-batch
+out-batch,Readback,Assemble event headers and two independent ranges,writes,ContactData vector,../PhysX-577-Trace-Guide.html#map/out-batch
+out-batch,Readback,Assemble event headers and two independent ranges,writes,FrictionAnchor vector,../PhysX-577-Trace-Guide.html#map/out-batch
+out-api,Readback,Read the current report through the C API,reads,Attached instance handle,../PhysX-577-Trace-Guide.html#map/out-api
+out-api,Readback,Read the current report through the C API,reads,Header and point output pointers,../PhysX-577-Trace-Guide.html#map/out-api
+out-api,Readback,Read the current report through the C API,reads,Optional friction output pointers,../PhysX-577-Trace-Guide.html#map/out-api
+out-api,Readback,Read the current report through the C API,writes,Header pointer and count,../PhysX-577-Trace-Guide.html#map/out-api
+out-api,Readback,Read the current report through the C API,writes,Point pointer and count,../PhysX-577-Trace-Guide.html#map/out-api
+out-api,Readback,Read the current report through the C API,writes,Optional anchor pointer and count,../PhysX-577-Trace-Guide.html#map/out-api
+out-driver,Readback,"Interpret REACTION, CONTACT and STATE together",reads,Post-step body poses and velocities,../PhysX-577-Trace-Guide.html#map/out-driver
+out-driver,Readback,"Interpret REACTION, CONTACT and STATE together",reads,Per-point contact records,../PhysX-577-Trace-Guide.html#map/out-driver
+out-driver,Readback,"Interpret REACTION, CONTACT and STATE together",reads,"Commanded axis, lever and force",../PhysX-577-Trace-Guide.html#map/out-driver
+out-driver,Readback,"Interpret REACTION, CONTACT and STATE together",writes,REACTION rows per reported point,../PhysX-577-Trace-Guide.html#map/out-driver
+out-driver,Readback,"Interpret REACTION, CONTACT and STATE together",writes,Plate STATE and body BITS,../PhysX-577-Trace-Guide.html#map/out-driver
+out-driver,Readback,"Interpret REACTION, CONTACT and STATE together",writes,Early CONTACT samples and SUMMARY,../PhysX-577-Trace-Guide.html#map/out-driver
+exp-v1,Experiments,V1 · Change face ranking in both passes,reads,pd,../PhysX-577-Trace-Guide.html#map/exp-v1
+exp-v1,Experiments,V1 · Change face ranking in both passes,reads,eps = −tolerance,../PhysX-577-Trace-Guide.html#map/exp-v1
+exp-v1,Experiments,V1 · Change face ranking in both passes,reads,minDist,../PhysX-577-Trace-Guide.html#map/exp-v1
+exp-v1,Experiments,V1 · Change face ranking in both passes,reads,planeN·n,../PhysX-577-Trace-Guide.html#map/exp-v1
+exp-v1,Experiments,V1 · Change face ranking in both passes,writes,toleranceDist in both passes,../PhysX-577-Trace-Guide.html#map/exp-v1
+exp-v1,Experiments,V1 · Change face ranking in both passes,writes,chosen polygon index,../PhysX-577-Trace-Guide.html#map/exp-v1
+exp-root,Experiments,ROOT · Read the intervention without inventing frames,reads,threadIdx.x,../PhysX-577-Trace-Guide.html#map/exp-root
+exp-root,Experiments,ROOT · Read the intervention without inventing frames,reads,pd / minDist,../PhysX-577-Trace-Guide.html#map/exp-root
+exp-root,Experiments,ROOT · Read the intervention without inventing frames,reads,witnessA / witnessB,../PhysX-577-Trace-Guide.html#map/exp-root
+exp-root,Experiments,ROOT · Read the intervention without inventing frames,reads,temporary clip set,../PhysX-577-Trace-Guide.html#map/exp-root
+exp-root,Experiments,ROOT · Read the intervention without inventing frames,reads,old and refreshed counts,../PhysX-577-Trace-Guide.html#map/exp-root
+exp-root,Experiments,ROOT · Read the intervention without inventing frames,writes,ROOT SELECT,../PhysX-577-Trace-Guide.html#map/exp-root
+exp-root,Experiments,ROOT · Read the intervention without inventing frames,writes,ROOT PLANE,../PhysX-577-Trace-Guide.html#map/exp-root
+exp-root,Experiments,ROOT · Read the intervention without inventing frames,writes,ROOT CLIP,../PhysX-577-Trace-Guide.html#map/exp-root
+exp-root,Experiments,ROOT · Read the intervention without inventing frames,writes,ROOT CACHE,../PhysX-577-Trace-Guide.html#map/exp-root
+exp-guard,Experiments,Guard-only · Test the distance check without V1,reads,manifoldSize,../PhysX-577-Trace-Guide.html#map/exp-guard
+exp-guard,Experiments,Guard-only · Test the distance check without V1,reads,count,../PhysX-577-Trace-Guide.html#map/exp-guard
+exp-guard,Experiments,Guard-only · Test the distance check without V1,reads,delta = witnessB − witnessA,../PhysX-577-Trace-Guide.html#map/exp-guard
+exp-guard,Experiments,Guard-only · Test the distance check without V1,reads,normal,../PhysX-577-Trace-Guide.html#map/exp-guard
+exp-guard,Experiments,Guard-only · Test the distance check without V1,reads,contactDistance,../PhysX-577-Trace-Guide.html#map/exp-guard
+exp-guard,Experiments,Guard-only · Test the distance check without V1,writes,keepSeparatedWitness return,../PhysX-577-Trace-Guide.html#map/exp-guard
+exp-guard,Experiments,Guard-only · Test the distance check without V1,writes,incremental anchors or replacement set,../PhysX-577-Trace-Guide.html#map/exp-guard
+exp-v2,Experiments,V2 · Keep the closer separated witness at a corner,reads,V1 face ranks,../PhysX-577-Trace-Guide.html#map/exp-v2
+exp-v2,Experiments,V2 · Keep the closer separated witness at a corner,reads,fresh witness distance d,../PhysX-577-Trace-Guide.html#map/exp-v2
+exp-v2,Experiments,V2 · Keep the closer separated witness at a corner,reads,clip separations,../PhysX-577-Trace-Guide.html#map/exp-v2
+exp-v2,Experiments,V2 · Keep the closer separated witness at a corner,reads,warp-wide vote,../PhysX-577-Trace-Guide.html#map/exp-v2
+exp-v2,Experiments,V2 · Keep the closer separated witness at a corner,writes,accepted incremental point or clipped contacts,../PhysX-577-Trace-Guide.html#map/exp-v2
+exp-v2,Experiments,V2 · Keep the closer separated witness at a corner,writes,downstream time of first plate motion,../PhysX-577-Trace-Guide.html#map/exp-v2
+exp-v3,Experiments,V3 · Protect a supported penetrating edge witness,reads,gjkOutput.degenerate,../PhysX-577-Trace-Guide.html#map/exp-v3
+exp-v3,Experiments,V3 · Protect a supported penetrating edge witness,reads,d = delta·normal,../PhysX-577-Trace-Guide.html#map/exp-v3
+exp-v3,Experiments,V3 · Protect a supported penetrating edge witness,reads,clipped.sep,../PhysX-577-Trace-Guide.html#map/exp-v3
+exp-v3,Experiments,V3 · Protect a supported penetrating edge witness,reads,vA / vB,../PhysX-577-Trace-Guide.html#map/exp-v3
+exp-v3,Experiments,V3 · Protect a supported penetrating edge witness,reads,closestPointA / closestPointB,../PhysX-577-Trace-Guide.html#map/exp-v3
+exp-v3,Experiments,V3 · Protect a supported penetrating edge witness,writes,keepConvexWitness return,../PhysX-577-Trace-Guide.html#map/exp-v3
+exp-v3,Experiments,V3 · Protect a supported penetrating edge witness,writes,hitsA / hitsB,../PhysX-577-Trace-Guide.html#map/exp-v3
+exp-v3,Experiments,V3 · Protect a supported penetrating edge witness,writes,retained or replaced overlap anchor,../PhysX-577-Trace-Guide.html#map/exp-v3
+exp-v4,Experiments,V4 · Preserve two distinct support locations,reads,nbContacts,../PhysX-577-Trace-Guide.html#map/exp-v4
+exp-v4,Experiments,V4 · Preserve two distinct support locations,reads,wa / wb witnesses,../PhysX-577-Trace-Guide.html#map/exp-v4
+exp-v4,Experiments,V4 · Preserve two distinct support locations,reads,pa / pb reconstructed clip anchors,../PhysX-577-Trace-Guide.html#map/exp-v4
+exp-v4,Experiments,V4 · Preserve two distinct support locations,reads,d / s gaps,../PhysX-577-Trace-Guide.html#map/exp-v4
+exp-v4,Experiments,V4 · Preserve two distinct support locations,reads,replaceBreakingThreshold,../PhysX-577-Trace-Guide.html#map/exp-v4
+exp-v4,Experiments,V4 · Preserve two distinct support locations,writes,buildWitnessPair return,../PhysX-577-Trace-Guide.html#map/exp-v4
+exp-v4,Experiments,V4 · Preserve two distinct support locations,writes,two anchor pairs,../PhysX-577-Trace-Guide.html#map/exp-v4
+exp-v4,Experiments,V4 · Preserve two distinct support locations,writes,mask 3,../PhysX-577-Trace-Guide.html#map/exp-v4
+exp-flip,Experiments,Flip · Reverse the two point slots,reads,V4’s accepted witness and clip,../PhysX-577-Trace-Guide.html#map/exp-flip
+exp-flip,Experiments,Flip · Reverse the two point slots,reads,threadIdx.x,../PhysX-577-Trace-Guide.html#map/exp-flip
+exp-flip,Experiments,Flip · Reverse the two point slots,reads,mask 3,../PhysX-577-Trace-Guide.html#map/exp-flip
+exp-flip,Experiments,Flip · Reverse the two point slots,writes,slot 0 and slot 1 order,../PhysX-577-Trace-Guide.html#map/exp-flip
+exp-flip,Experiments,Flip · Reverse the two point slots,writes,local A / B coordinates,../PhysX-577-Trace-Guide.html#map/exp-flip
+exp-flip,Experiments,Flip · Reverse the two point slots,writes,per-slot separation,../PhysX-577-Trace-Guide.html#map/exp-flip
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,reads,V4 eligibility checks,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,reads,planesA / planesB,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,reads,wa / wb,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,reads,pa / pb,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,reads,scale and rotation,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,reads,span,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,writes,dir,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,writes,reach,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,writes,verified endpoint pair,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-v5,Experiments,V5 · Extend the support pair to a verified endpoint,writes,clip-first contact order,../PhysX-577-Trace-Guide.html#map/exp-v5
+exp-look,Experiments,LOOK · Change how often convex motion requests a search,reads,newNbContacts,../PhysX-577-Trace-Guide.html#map/exp-look
+exp-look,Experiments,LOOK · Change how often convex motion requests a search,reads,minMargin,../PhysX-577-Trace-Guide.html#map/exp-look
+exp-look,Experiments,LOOK · Change how often convex motion requests a search,reads,local_invalidateThresholdsConvex,../PhysX-577-Trace-Guide.html#map/exp-look
+exp-look,Experiments,LOOK · Change how often convex motion requests a search,reads,aToB.p / relativePos,../PhysX-577-Trace-Guide.html#map/exp-look
+exp-look,Experiments,LOOK · Change how often convex motion requests a search,reads,orientation and travel tests,../PhysX-577-Trace-Guide.html#map/exp-look
+exp-look,Experiments,LOOK · Change how often convex motion requests a search,writes,bRunNarrowphase,../PhysX-577-Trace-Guide.html#map/exp-look
+exp-look,Experiments,LOOK · Change how often convex motion requests a search,writes,search reference transform,../PhysX-577-Trace-Guide.html#map/exp-look
+exp-look,Experiments,LOOK · Change how often convex motion requests a search,writes,downstream contact timing,../PhysX-577-Trace-Guide.html#map/exp-look
+exp-look-same,Experiments,LOOK same · Isolate the two-point threshold,reads,newNbContacts,../PhysX-577-Trace-Guide.html#map/exp-look-same
+exp-look-same,Experiments,LOOK same · Isolate the two-point threshold,reads,convex ratio table,../PhysX-577-Trace-Guide.html#map/exp-look-same
+exp-look-same,Experiments,LOOK same · Isolate the two-point threshold,reads,relative translation delta,../PhysX-577-Trace-Guide.html#map/exp-look-same
+exp-look-same,Experiments,LOOK same · Isolate the two-point threshold,writes,two-point threshold,../PhysX-577-Trace-Guide.html#map/exp-look-same
+exp-look-same,Experiments,LOOK same · Isolate the two-point threshold,writes,bRunNarrowphase,../PhysX-577-Trace-Guide.html#map/exp-look-same
+lab-grasp,Measurements,Reconstruct the two pushes,reads,GRASP · original_10,../PhysX-577-Trace-Guide.html#map/lab-grasp
+lab-grasp,Measurements,Reconstruct the two pushes,reads,previous BITS · pose and velocities,../PhysX-577-Trace-Guide.html#map/lab-grasp
+lab-grasp,Measurements,Reconstruct the two pushes,reads,mass · local hulls · shape poses,../PhysX-577-Trace-Guide.html#map/lab-grasp
+lab-grasp,Measurements,Reconstruct the two pushes,reads,current CONTACT and STATE,../PhysX-577-Trace-Guide.html#map/lab-grasp
+lab-grasp,Measurements,Reconstruct the two pushes,writes,signed gap for each finger,../PhysX-577-Trace-Guide.html#map/lab-grasp
+lab-grasp,Measurements,Reconstruct the two pushes,writes,plate Δp in world X,../PhysX-577-Trace-Guide.html#map/lab-grasp
+lab-grasp,Measurements,Reconstruct the two pushes,writes,normal impulse sum,../PhysX-577-Trace-Guide.html#map/lab-grasp
+lab-grasp,Measurements,Reconstruct the two pushes,writes,frame of first mismatch,../PhysX-577-Trace-Guide.html#map/lab-grasp
+lab-restart,Measurements,Control correction speed or restore state,reads,PX577_CAP · m/s,../PhysX-577-Trace-Guide.html#map/lab-restart
+lab-restart,Measurements,Control correction speed or restore state,reads,PX577_START · source step,../PhysX-577-Trace-Guide.html#map/lab-restart
+lab-restart,Measurements,Control correction speed or restore state,reads,position · orientation · twist,../PhysX-577-Trace-Guide.html#map/lab-restart
+lab-restart,Measurements,Control correction speed or restore state,reads,two slider positions and rates,../PhysX-577-Trace-Guide.html#map/lab-restart
+lab-restart,Measurements,Control correction speed or restore state,writes,LIMIT before and after,../PhysX-577-Trace-Guide.html#map/lab-restart
+lab-restart,Measurements,Control correction speed or restore state,writes,CAP_REQUEST,../PhysX-577-Trace-Guide.html#map/lab-restart
+lab-restart,Measurements,Control correction speed or restore state,writes,RESTART · starting label,../PhysX-577-Trace-Guide.html#map/lab-restart
+lab-restart,Measurements,Control correction speed or restore state,writes,new frame origin · BITS −1,../PhysX-577-Trace-Guide.html#map/lab-restart
+lab-loads,Measurements,"Compare closure, load, release and swaps",reads,local centre of mass and actor pose,../PhysX-577-Trace-Guide.html#map/lab-loads
+lab-loads,Measurements,"Compare closure, load, release and swaps",reads,joint target,../PhysX-577-Trace-Guide.html#map/lab-loads
+lab-loads,Measurements,"Compare closure, load, release and swaps",reads,force · 0.10 N along +Z,../PhysX-577-Trace-Guide.html#map/lab-loads
+lab-loads,Measurements,"Compare closure, load, release and swaps",reads,contact normals and impulse vectors,../PhysX-577-Trace-Guide.html#map/lab-loads
+lab-loads,Measurements,"Compare closure, load, release and swaps",writes,BITS joints qv,../PhysX-577-Trace-Guide.html#map/lab-loads
+lab-loads,Measurements,"Compare closure, load, release and swaps",writes,"LOAD · sum, peak, counts, quaternion",../PhysX-577-Trace-Guide.html#map/lab-loads
+lab-loads,Measurements,"Compare closure, load, release and swaps",writes,STATE · slider positions,../PhysX-577-Trace-Guide.html#map/lab-loads
+lab-loads,Measurements,"Compare closure, load, release and swaps",writes,plate response during release,../PhysX-577-Trace-Guide.html#map/lab-loads
+lab-impact,Measurements,Separate first contact from first response,reads,IMPACT · step size and tip offset,../PhysX-577-Trace-Guide.html#map/lab-impact
+lab-impact,Measurements,Separate first contact from first response,reads,"MATERIAL · friction, restitution, damping",../PhysX-577-Trace-Guide.html#map/lab-impact
+lab-impact,Measurements,Separate first contact from first response,reads,BITS · body states,../PhysX-577-Trace-Guide.html#map/lab-impact
+lab-impact,Measurements,Separate first contact from first response,reads,PACED · optional wall time,../PhysX-577-Trace-Guide.html#map/lab-impact
+lab-impact,Measurements,Separate first contact from first response,writes,first reported point,../PhysX-577-Trace-Guide.html#map/lab-impact
+lab-impact,Measurements,Separate first contact from first response,writes,first moving plate frame,../PhysX-577-Trace-Guide.html#map/lab-impact
+lab-impact,Measurements,Separate first contact from first response,writes,physical time of that step end,../PhysX-577-Trace-Guide.html#map/lab-impact
+lab-impact,Measurements,Separate first contact from first response,writes,record digest per channel,../PhysX-577-Trace-Guide.html#map/lab-impact
+lab-rigid,Measurements,"Resolve torque, support and ordering",reads,world position and normal,../PhysX-577-Trace-Guide.html#map/lab-rigid
+lab-rigid,Measurements,"Resolve torque, support and ordering",reads,COM and lever arm,../PhysX-577-Trace-Guide.html#map/lab-rigid
+lab-rigid,Measurements,"Resolve torque, support and ordering",reads,solver iteration settings,../PhysX-577-Trace-Guide.html#map/lab-rigid
+lab-rigid,Measurements,"Resolve torque, support and ordering",reads,contact vector per point,../PhysX-577-Trace-Guide.html#map/lab-rigid
+lab-rigid,Measurements,"Resolve torque, support and ordering",writes,"REACTION · world point, normal, impulse, separation",../PhysX-577-Trace-Guide.html#map/lab-rigid
+lab-rigid,Measurements,"Resolve torque, support and ordering",writes,ITER · old and new counts,../PhysX-577-Trace-Guide.html#map/lab-rigid
+lab-rigid,Measurements,"Resolve torque, support and ordering",writes,resultant impulse and moment,../PhysX-577-Trace-Guide.html#map/lab-rigid
+lab-rigid,Measurements,"Resolve torque, support and ordering",writes,rotation and drift,../PhysX-577-Trace-Guide.html#map/lab-rigid
+lab-stack,Measurements,Check the three-body stack,reads,"SETUP · GPU, broadphase, solver, gravity",../PhysX-577-Trace-Guide.html#map/lab-stack
+lab-stack,Measurements,Check the three-body stack,reads,HULL · geometry and mass data,../PhysX-577-Trace-Guide.html#map/lab-stack
+lab-stack,Measurements,Check the three-body stack,reads,750 synchronous steps,../PhysX-577-Trace-Guide.html#map/lab-stack
+lab-stack,Measurements,Check the three-body stack,writes,STEP · event and point counts,../PhysX-577-Trace-Guide.html#map/lab-stack
+lab-stack,Measurements,Check the three-body stack,writes,minimum separation and peak impulse,../PhysX-577-Trace-Guide.html#map/lab-stack
+lab-stack,Measurements,Check the three-body stack,writes,"BODY · transforms, velocities, sleep",../PhysX-577-Trace-Guide.html#map/lab-stack
+lab-stack,Measurements,Check the three-body stack,writes,elapsed time excluding step 0,../PhysX-577-Trace-Guide.html#map/lab-stack
+lab-slice,Measurements,Isolate the first right-jaw response,reads,PX577_START · 137 or 138,../PhysX-577-Trace-Guide.html#map/lab-slice
+lab-slice,Measurements,Isolate the first right-jaw response,reads,PX577_SLICE · µs,../PhysX-577-Trace-Guide.html#map/lab-slice
+lab-slice,Measurements,Isolate the first right-jaw response,reads,BITS −1 and 0–100,../PhysX-577-Trace-Guide.html#map/lab-slice
+lab-slice,Measurements,Isolate the first right-jaw response,reads,per-point normals and impulses,../PhysX-577-Trace-Guide.html#map/lab-slice
+lab-slice,Measurements,Isolate the first right-jaw response,writes,"INTERVAL · frame, start µs, dt µs",../PhysX-577-Trace-Guide.html#map/lab-slice
+lab-slice,Measurements,Isolate the first right-jaw response,writes,step-end pose and velocity,../PhysX-577-Trace-Guide.html#map/lab-slice
+lab-slice,Measurements,Isolate the first right-jaw response,writes,first right-side report and impulse,../PhysX-577-Trace-Guide.html#map/lab-slice
+lab-slice,Measurements,Isolate the first right-jaw response,writes,total simulated duration,../PhysX-577-Trace-Guide.html#map/lab-slice

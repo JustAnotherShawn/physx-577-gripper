@@ -1,0 +1,149 @@
+
+====================================================================================================
+CASE A:  constants
+====================================================================================================
+m = 2.649999782443e-02 kg   I_n = 1.589999670e-07  I_t = 3.003333120e-07  I_k = 3.003333404e-07 kg m^2  (principal axes = n, t, k)
+F = 5.300000011921e-02 N along -n,  M = +1.457500082324e-04 N m about +t   ->  F/m = 2.000000169 m/s^2,  M/I_t = 485.294180 rad/s^2
+equivalent load height  h = -M/F = -2.750000149 mm   (constant in world axes)
+tip: COM to front face a = 4.999999978 mm, COM to bottom face b = 3.000000013 mm
+plate edge P0-P5 at n = 1.229346e-08 m; its top end P0 at z = -1.862645e-08 m, i.e. -1.768240e-08 m relative to the tip COM
+possible contact segment on the tip face: from z = -3.0000000 mm (tip bottom edge) to z = -0.0000177 mm (P0), about the tip COM
+load height -2.7500 mm lies inside the segment -> a resting line contact CAN carry it without rotation,
+   with end reactions R_B = F h/b = 4.858334e-02 N at the bottom edge and R_T = 4.416664e-03 N at P0
+initial gap g0 = cn0 - a - ne = 5.990000171005e-03 - 4.999999978463e-03 - 1.229346e-08 = 9.899878990836e-04 m;  approach speed v0 = 2.000000067055e-02 m/s
+gap when the load starts (t = 0.048) : g_on = g0 - v0 t = 2.998786689714e-05 m  (no-load touch time would be 0.049499393 s)
+
+====================================================================================================
+CASE A:  continuous reference - approach under load and first touch
+====================================================================================================
+for tau = t - 0.048 before any touch (free flight, constant acceleration):
+   COM:   cn = cn_on - v0 tau - (F/2m) tau^2        pitch: th = (M/2I_t) tau^2,  rate w = (M/I_t) tau
+   bottom-front edge gap  gB = cn - a cos th - b sin th - ne ;   P0-to-face gap  gT = (cn-ne) cos th - (ck-z0) sin th - a
+small-angle quadratic  g_on = v0 tau + (F/2m + b M/2I_t) tau^2  ->  tau = 1.343457198172e-03 s
+exact root of gB(tau) = 0                                      ->  tau1 = 1.343476658830e-03 s,  t1 = 0.049343476659 s
+at first touch: pitch th1 = 4.379608984e-04 rad = 0.0250933 deg, pitch rate w1 = 0.651981403 rad/s, COM vn = -2.268695421e-02 m/s
+gap still open at P0 (top of the would-be line): gT = 1.312916e-06 m  > 0
+=> the first impact is a POINT contact: tip bottom-front edge (T2-T3) crossing the plate edge (P0-P5), edge-edge,
+   normal = t x k = n, at height zB = a sin th - b cos th = -2.997809921e-03 m about the tip COM. Not a line.
+contact-point velocity before impact (tip minus plate): normal un = vn + rk w = -2.464147053e-02 m/s, tangential (k) uk = -rn w = +3.260763315e-03 m/s
+
+====================================================================================================
+CASE A: continuous reference - impacts by hand (frictionless, e = 0, fixed plate)
+====================================================================================================
+impact 1 (bottom edge): effective inverse mass 1/m + rk^2/I_t = 37.735852 + 29.922969 = 67.658821 1/kg  (effective mass 14.780039 g)
+   impulse P1 = -un/W = 3.642018910e-04 N s along +n at z = -2.997809921e-03 m ; moment about t = rk P1 = -1.091808042e-06 N m s
+   after: vn = -8.943485502e-03 m/s, w = -2.983339750 rad/s (dw = -3.635321153); contact-point normal velocity +0.00e+00
+   energy lost: 4.487235082e-06 J
+   the tip now pivots on the bottom edge and P0 closes at about gT/|vn| = 0.1468 ms later
+impact 2 (P0 on the tip face, lever about the COM = -1.77e-08 m, i.e. practically through the COM):
+   effective inverse mass 1/m + zT^2/I_t = 37.735852 1/kg;  P2 ~= m |vn| = 2.370023e-04 N s (exact value from planar_A.py: 2.3738e-04, load acted in between)
+   candidate set {B, T}: with P_T alone the bottom point leaves at +8.950019e-03 m/s  -> admissible; requiring both to stay closed
+   would need P_B = I_t (0 - w)/zB = -2.988836e-04 N s < 0 (tension) -> not admissible. Unique e = 0 solution: only P0 takes impulse,
+   vn -> 0, w unchanged = -2.983340 rad/s : the tip keeps rotating (pitch going negative) about P0.
+pivot on P0 (lever of the reaction ~ 0): pitch acceleration = M/I_t = 485.2942 rad/s^2; excursion |w|^2/(2 alpha) = 9.170021e-03 rad = 0.5254 deg
+   back at pitch 0 after 2|w|/alpha = 12.2950 ms with w = +2.983340 rad/s (energy-conserving phase)
+impact 3 (bottom edge again, zB = -3.000000e-03): P3 = -zB w /(1/m + zB^2/I_t) = 1.321962e-04 N s; after: w = +1.662845 rad/s, vn = +4.988535e-03 m/s
+   ratio w_after/w_before = 1 - zB^2/I_t /(1/m + zB^2/I_t) = 0.557377
+rocking on the bottom edge: cn = a cos th + b sin th (+ne);  potential of the constant load  V(th) = F cn - M th
+   dV/dth = F(-a sin th + b cos th - h_load) ;  restoring while b cos th - a sin th > h_load
+   tip-over (critical) pitch: b cos th - a sin th = 2.7500 mm  ->  th_c = 0.049291192 rad = 2.82418 deg
+   barrier V(th_c) - V(0) = 3.280750e-07 J ;  kinetic energy after impact 3 = (I_t + m zB^2) w^2/2 = 7.449515e-07 J
+   KE/barrier = 2.2707 > 1  => the tip passes the critical pitch and tips over the bottom edge while the load is still on.
+   (it would need w_after-impact-3 < 1.10351 rad/s, i.e. |w| after the double impact < 1.97982 rad/s, to stay)
+
+====================================================================================================
+CASE A:  4 ms discrete scheme - frames 12, 13, 14..36, 37 by hand
+====================================================================================================
+frames 0..11: gap after frame i is g0 - (i+1) dt v0; the speculative limit g/dt always exceeds v0 so nothing happens. g after frame 11 = 2.998786690e-05 m
+frame 12 (first loaded step): load impulse first: vn = -v0 - (F/m)dt = -2.800000135e-02 m/s, w = (M/I_t)dt = 1.941176718 rad/s
+   two candidate points, both with gap g = 2.998787e-05: P0 at z_T = -1.768e-08 m and bottom edge at z_B = -3.000000013e-03 m (normal n)
+   conditions: vn + z_i w + g/dt >= 0, impulses P_i >= 0, complementary. g/dt = 7.496966724e-03 m/s
+   both closing -> 2x2 system [[37.73585, 37.73603], [37.73603, 67.70256]] (P_T, P_B) = (2.050306895e-02, 2.632656480e-02)
+   P_T = 3.489990865e-04 N s, P_B = 1.943312864e-04 N s (both > 0, consistent); total 5.433303729e-04; reaction height = (z_T P_T + z_B P_B)/sum = -1.073012042e-03 m
+   after: vn = -7.496966724e-03 m/s (= -g/dt), w = -1.776e-15 rad/s; gap at end of frame = g + vn dt = 3.39e-21 m; KE = 7.447096972e-07 J
+frame 13 (first full step in contact, g = 0): vn = -1.549696740e-02, w = 1.941176718 -> P_T = 2.163375340e-04, P_B = 1.943320683e-04, total 4.106696024e-04 N s, height -1.419632789e-03 m; after: vn = 0, w = 0
+frames 14..36 (steady, incl. the final loaded step 36): P_T = 1.766676116e-05, P_B = 1.943332393e-04, total 2.120000005e-04 = F dt, height -2.750000149e-03 m = load height
+frame 37 (first free step): no load, vn = w = 0, both gaps 0 with zero closing speed -> impulse 0, reaction height undefined, tip stays at rest on the edge.
+=> in the 4 ms scheme the load and the contact meet inside one step, the pre-touch rotation is never seen, and the tip never rotates.
+
+====================================================================================================
+CASE B:  constants
+====================================================================================================
+m = 2.649999782443e-02 kg   I_n = 1.589999670e-07  I_t = 3.003333120e-07  I_k = 3.003333404e-07 kg m^2  (principal axes = n, t, k)
+F = 5.300000011921e-02 N along -n,  M = +7.950000508572e-05 N m about +t   ->  F/m = 2.000000169 m/s^2,  M/I_t = 264.705918 rad/s^2
+equivalent load height  h = -M/F = -1.500000093 mm   (constant in world axes)
+tip: COM to front face a = 4.999999978 mm, COM to bottom face b = 3.000000013 mm
+plate edge P0-P5 at n = 1.229346e-08 m; its top end P0 at z = -1.862645e-08 m, i.e. -1.768240e-08 m relative to the tip COM
+possible contact segment on the tip face: from z = -3.0000000 mm (tip bottom edge) to z = -0.0000177 mm (P0), about the tip COM
+load height -1.5000 mm lies inside the segment -> a resting line contact CAN carry it without rotation,
+   with end reactions R_B = F h/b = 2.650000e-02 N at the bottom edge and R_T = 2.650000e-02 N at P0
+initial gap g0 = cn0 - a - ne = 5.990000171005e-03 - 4.999999978463e-03 - 1.229346e-08 = 9.899878990836e-04 m;  approach speed v0 = 2.000000067055e-02 m/s
+gap when the load starts (t = 0.048) : g_on = g0 - v0 t = 2.998786689714e-05 m  (no-load touch time would be 0.049499393 s)
+
+====================================================================================================
+CASE B:  continuous reference - approach under load and first touch
+====================================================================================================
+for tau = t - 0.048 before any touch (free flight, constant acceleration):
+   COM:   cn = cn_on - v0 tau - (F/2m) tau^2        pitch: th = (M/2I_t) tau^2,  rate w = (M/I_t) tau
+   bottom-front edge gap  gB = cn - a cos th - b sin th - ne ;   P0-to-face gap  gT = (cn-ne) cos th - (ck-z0) sin th - a
+small-angle quadratic  g_on = v0 tau + (F/2m + b M/2I_t) tau^2  ->  tau = 1.368561483812e-03 s
+exact root of gB(tau) = 0                                      ->  tau1 = 1.368567932641e-03 s,  t1 = 0.049368567933 s
+at first touch: pitch th1 = 2.478942052e-04 rad = 0.0142033 deg, pitch rate w1 = 0.362268031 rad/s, COM vn = -2.273713677e-02 m/s
+gap still open at P0 (top of the would-be line): gT = 7.433709e-07 m  > 0
+=> the first impact is a POINT contact: tip bottom-front edge (T2-T3) crossing the plate edge (P0-P5), edge-edge,
+   normal = t x k = n, at height zB = a sin th - b cos th = -2.998760450e-03 m about the tip COM. Not a line.
+contact-point velocity before impact (tip minus plate): normal un = vn + rk w = -2.382349181e-02 m/s, tangential (k) uk = -rn w = +1.811609504e-03 m/s
+
+====================================================================================================
+CASE B: continuous reference - first impact by hand (3D, both bodies free, Coulomb mu = 0.50)
+====================================================================================================
+edge pair: tip T2-T3 x plate P0-P5; residual gap 1.39e-16 m; normal (+0.800000012, +0.599999984, +0.000000000); point (+5.587935448e-09, +1.303851604e-08, -2.998761394e-03)
+lever from tip COM   rT (n,t,k) = (-5.000743507e-03, +7.031485438e-09, -2.998760450e-03) m
+lever from plate COM rP (n,t,k) = (+2.799999677e-02, +3.999999538e-03, -3.890537427e-02) m ;  rP x n (n,t,k) = (+0.000000000e+00, -3.890537427e-02, -3.999999538e-03) m
+contact inverse-mass matrix in (n,t,k) [1/kg]:  W = W_tip + W_plate,  W_body = 1/m + (r x e_i).I^-1.(r x e_j)
+   W_tip    (  +67.677800,    +0.000117,   -49.931297)
+            (   +0.000117,  +177.580479,    +0.000133)
+            (  -49.931297,    +0.000133,  +121.001459)
+   W_plate  (   +3.231897,    -0.089819,    +1.736346)
+            (   -0.089819,    +3.847801,    +0.248049)
+            (   +1.736346,    +0.248049,    +2.081593)
+   W        (  +70.909696,    -0.089702,   -48.194951)
+            (   -0.089702,  +181.428280,    +0.248182)
+            (  -48.194951,    +0.248182,  +123.083053)
+relative velocity before (n,t,k): u = (-2.382349181e-02, +0.000000000e+00, +1.811609504e-03) m/s
+sticking impulse P = -W^-1 u = (+4.441756415e-04, +1.828588128e-09, +1.592048057e-04) N s  (n,t,k);  |P_tan|/P_n = 0.358428  vs mu = 0.5  -> STICK
+incremental (Routh/Stronge) check: initial slip 1.8116e-03 m/s is removed after P_n ~ 1.651e-05 N s;
+   holding stick then needs |dP_tan/dP_n| = |W_tt^-1 W_tn| = 0.391565 < mu  -> stick is kept to the end of compression.
+   An impact that ends in stick has a unique impulse (u_after = 0), so Newton, Poisson and Stronge e = 0 laws all give the same result here.
+   (it would slip for mu < 0.3916)
+after impact 1:  tip  v (n,t,k) = (-5.975790428e-03, +6.900333124e-08, +6.007729009e-03) m/s,  w (n,t,k) = (+0.000042, -1.421863, -0.000041) rad/s
+                 plate v (n,t,k) = (-3.582061597e-04, -1.474667834e-09, -1.283909713e-04) m/s,  w (n,t,k) = (-0.002439, +0.034446, +0.003403) rad/s
+kinetic energy 6.869657e-06 -> 1.722959e-06 J (lost 5.146699e-06 J)
+the tip now pivots about the stuck corner; P0 closes ~ gT/|vn| = 0.1244 ms later (second impact, see events table)
+simple rocking estimates with a stuck pivot (plate motion neglected):
+   on the bottom edge: inertia about pivot I_t + m(a^2+b^2) = 1.201333e-06; restoring torque F(b - |h|) = 7.950000e-05 -> 66.176 rad/s^2
+   on P0:              inertia about pivot I_t + m a^2 = 9.628333e-07; closing torque M = 7.950001e-05 -> 82.569 rad/s^2
+   pitch-rate ratio across a stuck bottom impact (P0 pivot -> bottom pivot): (I_t + m a^2)/(I_t + m(a^2+b^2)) = 0.801471; across a P0 impact: 1
+
+====================================================================================================
+CASE B:  4 ms discrete scheme - frames 12, 13, 14..36, 37 by hand
+====================================================================================================
+frames 0..11: gap after frame i is g0 - (i+1) dt v0; the speculative limit g/dt always exceeds v0 so nothing happens. g after frame 11 = 2.998786690e-05 m
+frame 12 (first loaded step): after load impulse and damping factor exp(-c dt) = 0.999800020: vT (n,t,k) = (-2.800000135e-02, +3.514422087e-11, -0.000000000e+00), wT (n,t,k) = (+0.000000, +1.058612, +0.000000)
+   both points, gap 2.998787e-05, speculative closing speed g/dt: velocities to be removed c (n,t,k | n,t,k) = (-2.050305e-02, +3.514422e-11, +5.308932e-03, -2.367887e-02, +3.514422e-11, +5.308932e-03)
+   Delassus matrix W (1/kg), rows/cols = P0:(n,t,k), bottom edge:(n,t,k):
+      (  +40.61306,    -0.11008,    +1.60307,   +40.78341,    -0.09944,    +1.60307)
+      (   -0.11008,  +125.11043,    +0.22898,    -0.09942,  +125.20787,    +0.22898)
+      (   +1.60307,    +0.22898,  +123.55962,   -48.35696,    +0.24824,  +123.55962)
+      (  +40.78341,    -0.09942,   -48.35696,   +70.93461,    -0.08981,   -48.35696)
+      (   -0.09944,  +125.20787,    +0.24824,    -0.08981,  +181.92998,    +0.24824)
+      (   +1.60307,    +0.22898,  +123.55962,   -48.35696,    +0.24824,  +123.55962)
+   stick solution (zero squeeze along the line): P0 (n,t,k) = (+4.426065272e-04, +5.700989718e-07, -1.204246386e-05) N s ; bottom (n,t,k) = (+6.292051649e-05, -8.651932429e-08, -1.204246386e-05) N s
+      P0: |P_tan|/P_n = 0.02724 (< mu = 0.5: sticks)
+      bottom: |P_tan|/P_n = 0.19140 (< mu = 0.5: sticks)
+   total normal impulse 5.055270436e-04 N s, normal-impulse height -3.734110351e-04 m about the tip COM
+   contact impulse on the tip (n,t,k) = (+5.055270436e-04, +4.835796475e-07, -2.408492771e-05) N s; its moment about the tip COM (n,t,k) = (-2.597168155e-10, -3.095551425e-07, -2.428694555e-09) N m s
+   equivalent height of the whole reaction (moment about t / normal impulse) = -6.123414096e-04 m  (friction on the face carries part of the moment)
+   after frame 12: tip v (n,t,k) = (-8.923507566e-03, +1.824832523e-05, -9.088652713e-04), w (n,t,k) = (-1.633e-03, +2.791e-02, -8.087e-03); plate v = (-4.076830966e-04, -3.899835837e-07, +1.942332865e-05), w = (-0.001633, +0.027907, +0.004206) rad/s
+   (frame 13 onward repeats the same 6x6 solve with g = 0 on the moved bodies; values are in the frame tables from sim3d.py)
+=> as in A, the 4 ms scheme meets load and contact in one step and seats the face on the edge without rocking.

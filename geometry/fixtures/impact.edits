@@ -1,0 +1,116 @@
+@@ 35 35 @@
+
+#include <cstring>
+static unsigned fp(float x) {
+  unsigned n;
+  static_assert(sizeof(n)==sizeof(x));
+  std::memcpy(&n,&x,sizeof(n));
+  return n;
+}
+static void vec(const PxVec3& v) {
+  std::printf(" %08x %08x %08x",fp(v.x),fp(v.y),fp(v.z));
+}
+static void quat(const PxQuat& q) {
+  std::printf(" %08x %08x %08x %08x",fp(q.x),fp(q.y),fp(q.z),fp(q.w));
+}
+static void poseBits(const PxTransform& t) { vec(t.p); quat(t.q); }
+static void inspectBody(const char* name, PxRigidBody& rb, int frame) {
+  std::printf("BITS %d %s pose",frame,name);
+  poseBits(rb.getGlobalPose()); vec(rb.getLinearVelocity()); vec(rb.getAngularVelocity());
+  std::printf("\n");
+  if(frame!=-1) return;
+  std::printf("BITS -1 %s mass %08x",name,fp(rb.getMass()));
+  vec(rb.getMassSpaceInertiaTensor()); poseBits(rb.getCMassLocalPose());
+  std::printf("\n");
+  PxShape *sh[16];
+  auto n=rb.getShapes(sh,16);
+  for(PxU32 k=0;k<n;++k) {
+    auto& g=sh[k]->getGeometry();
+    std::printf("BITS -1 %s shape %u %d %08x %08x",name,k,int(g.getType()),fp(sh[k]->getContactOffset()),fp(sh[k]->getRestOffset()));
+    poseBits(sh[k]->getLocalPose());
+    if(g.getType()!=PxGeometryType::eCONVEXMESH){std::printf("\n"); continue;}
+    const auto &cg=static_cast<const PxConvexMeshGeometry&>(g);
+    vec(cg.scale.scale); quat(cg.scale.rotation);
+    const auto *h=cg.convexMesh;
+    std::printf(" gpu=%d verts=%u polys=%u\n",int(h->isGpuCompatible()),h->getNbVertices(),h->getNbPolygons());
+    for(PxU32 i=0;i<h->getNbVertices();++i) {
+      std::printf("BITS -1 %s vertex %u %u",name,k,i); vec(h->getVertices()[i]); std::printf("\n");
+    }
+    for(PxU32 i=0;i<h->getNbPolygons();++i) {
+      PxHullPolygon poly;
+      if(!h->getPolygonData(i,poly))continue;
+      std::printf("BITS -1 %s face %u %u",name,k,i);
+      for(float val:poly.mPlane) std::printf(" %08x",fp(val));
+      for(PxU32 c=0;c<poly.mNbVerts;++c)std::printf(" %u",unsigned(h->getIndexBuffer()[poly.mIndexBase+c]));
+      std::printf("\n");
+    }
+  }
+}
+
+@@ 47 47 @@
+  int us=0; float dx=0,dy=0; bool dry=false;
+  if(std::strstr(argv[1],"nominal_4000_moving.usda")) {us=4000; dx=float(0.0); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"nominal_2000_moving.usda")) {us=2000; dx=float(0.0); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"nominal_1000_moving.usda")) {us=1000; dx=float(0.0); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"nominal_500_moving.usda")) {us=500; dx=float(0.0); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"nominal_250_moving.usda")) {us=250; dx=float(0.0); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"nominal_125_moving.usda")) {us=125; dx=float(0.0); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"plusX_4000_moving.usda")) {us=4000; dx=float(0.0001); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"minusX_4000_moving.usda")) {us=4000; dx=float(-0.0001); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"plateFace_4000_moving.usda")) {us=4000; dx=float(-0.001); dy=float(-0.001); dry=false;}
+  if(std::strstr(argv[1],"plusX_250_moving.usda")) {us=250; dx=float(0.0001); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"minusX_250_moving.usda")) {us=250; dx=float(-0.0001); dy=float(0.0); dry=false;}
+  if(std::strstr(argv[1],"plateFace_250_moving.usda")) {us=250; dx=float(-0.001); dy=float(-0.001); dry=false;}
+  if(std::strstr(argv[1],"dryCorner_4000_moving.usda")) {us=4000; dx=float(0.0); dy=float(0.0); dry=true;}
+  if(std::strstr(argv[1],"dryFlat_4000_moving.usda")) {us=4000; dx=float(-0.001); dy=float(-0.001); dry=true;}
+  if(std::strstr(argv[1],"dryCorner_500_moving.usda")) {us=500; dx=float(0.0); dy=float(0.0); dry=true;}
+  if(std::strstr(argv[1],"dryFlat_500_moving.usda")) {us=500; dx=float(-0.001); dy=float(-0.001); dry=true;}
+  if(std::strstr(argv[1],"dryCorner_125_moving.usda")) {us=125; dx=float(0.0); dy=float(0.0); dry=true;}
+  if(std::strstr(argv[1],"dryFlat_125_moving.usda")) {us=125; dx=float(-0.001); dy=float(-0.001); dry=true;}
+  if(!us) return 4;
+  const float stepTime=float(double(us)*.000001);
+@@ 62 72 @@
+    auto tipactor = static_cast<PxRigidActor *>(get(h,"/World/Tip",OVPHYSX_PHYSX_TYPE_ACTOR));
+    auto tip = tipactor ? tipactor->is<PxRigidDynamic>() : nullptr;
+    if (!scene || !body || !tip) {rc=1;goto cleanup;}
+    std::printf("GPU enabled=%d broadphase=%d dt=%.6f solver=%d\n",
+                bool(scene->getFlags() & PxSceneFlag::eENABLE_GPU_DYNAMICS),
+                (int)scene->getBroadPhaseType(), double(us)*1e-6, (int)scene->getSolverType());
+    std::printf("MASS %.8f toleranceLength=%.8f\n",body->getMass(),scene->getPhysics().getTolerancesScale().length);
+    body->setGlobalPose(PxTransform(PxVec3(.013f,-.047f,.25f),PxQuat(PxIdentity)));
+    tip->setGlobalPose(PxTransform(PxVec3(.1656382977962494f,.07263630628585815f,.3026013076305389f),
+      PxQuat(.4493970274925232f,.2191855758428574f,-.4163577854633331f,.7593722343444824f)));
+    if(dx!=0 || dy!=0) {
+      PxTransform initial=tip->getGlobalPose();
+      initial.p+=PxVec3(dx,dy,0); tip->setGlobalPose(initial);
+@@ 73 107 @@
+    std::printf("IMPACT %d %.9g %.9g %d bounce=%.9g frictionOffset=%.9g corr=%.9g\n",us,dx,dy,int(dry),
+      scene->getBounceThresholdVelocity(),scene->getFrictionOffsetThreshold(),scene->getFrictionCorrelationDistance());
+    for (PxRigidDynamic* rb : {body,tip}) {
+      rb->setLinearVelocity(PxVec3(0)); rb->setAngularVelocity(PxVec3(0)); rb->wakeUp();
+      PxShape* sh=nullptr;
+      if (rb->getShapes(&sh,1)!=1) {rc=1;goto cleanup;}
+      PxMaterial* mat=nullptr;
+      if(sh->getMaterials(&mat,1)!=1) {rc=1;goto cleanup;}
+      if(dry) {mat->setStaticFriction(0); mat->setDynamicFriction(0); mat->setRestitution(0);
+               rb->setLinearDamping(0); rb->setAngularDamping(0);}
+      std::printf("MATERIAL %s stat=%.9g dyn=%.9g rest=%.9g linear=%.9g angular=%.9g\n",
+        rb==body?"plate":"tip",mat->getStaticFriction(),mat->getDynamicFriction(),mat->getRestitution(),
+        rb->getLinearDamping(),rb->getAngularDamping());
+      sh->setContactOffset(.00055556f); sh->setRestOffset(0.f);
+@@ 108 137 @@
+    if(std::strstr(argv[1],"_moving.usda"))
+       tip->setLinearVelocity(-.020f*PxVec3(.55f,.23f,1.f).getNormalized());
+    shapes(body,"Object"); shapes(tip,"Tip");
+    inspectBody("plate",*body,-1);
+    inspectBody("tip",*tip,-1);
+@@ 141 142 @@
+      if (!check(ovphysx_step_sync(h, stepTime), "step")) {
+@@ 145 145 @@
+      inspectBody("plate",*body,frame); inspectBody("tip",*tip,frame);
+@@ 167 168 @@
+                  "{\"frame\":%d,\"t\":%.6f,\"position\":[%.8f,%.8f,%.8f],"
+@@ 170 174 @@
+                  frame, (frame + 1) * double(us)*1e-6, pose.p.x, pose.p.y, pose.p.z, v.x,
+                  v.y, v.z, w.magnitude(), pose.q.x, pose.q.y, np, frameMin);
+      if (first >= 0 && frame <= first + 260) {

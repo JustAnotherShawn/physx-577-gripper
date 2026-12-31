@@ -1,0 +1,20 @@
+{
+  "name": "refresh045",
+  "source_commit": "6dc53585d7db07346f53d0598a5fd3bfdce47d8d",
+  "orig_sha256": "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+  "v5_source_sha256": "8162eb0a39504f8cea49d4e8d3bfe8787e6bcbea04166401f91bfe82ebd3da15",
+  "modified_sha256": "bb4024b28972ba1bd91791e6d82184deea95fa41f7024154e355d54fbceb0dfc",
+  "patches": {
+    "v5.patch": "6945670bd570b7fa1b4e60e0fbcb6012af0c71dd28458c84214d80f783b69949",
+    "refresh045.patch": "12bdd5246b15a47efdf2c784746e117cd254db4426ac6cc1cfe722494a4dc741"
+  },
+  "library_sha256": "aa20fa4297018b55bdc659d8fc20033b7a45b07bf1d4a7f29e83dfcb7394c2ff",
+  "library_bytes": 36055552,
+  "gpu_build_exit": 0,
+  "architecture": "sm_86",
+  "checked": true,
+  "verified": true,
+  "linked_unit": {
+    "dll_sha256": "aa20fa4297018b55bdc659d8fc20033b7a45b07bf1d4a7f29e83dfcb7394c2ff"
+  }
+}

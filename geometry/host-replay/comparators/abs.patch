@@ -1,0 +1,20 @@
+--- a/physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu
++++ b/physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu
+@@ -622,7 +622,7 @@
+ 		float4 fplane = pPolygonPlanes[i];
+ 		PxPlane plane = PxPlane(fplane.x, fplane.y, fplane.z, fplane.w);
+ 		PxReal pd = plane.distance(localWitness);// abs(plane.d + plane.n.dot(localWitness));
+-		PxReal toleranceDist = pd >= eps ? pd : PX_MAX_F32;
++		PxReal toleranceDist = pd >= eps ? PxAbs(pd) : PX_MAX_F32;
+ 
+ 	
+ 		minDist = PxMin(toleranceDist, minDist);
+@@ -649,7 +649,7 @@
+ 		float4 fplane = pPolygonPlanes[i];
+ 		PxPlane plane = PxPlane(fplane.x, fplane.y, fplane.z, fplane.w);
+ 		PxReal pd = plane.distance(localWitness);
+-		PxReal toleranceDist = pd >= eps ? pd : PX_MAX_F32;
++		PxReal toleranceDist = pd >= eps ? PxAbs(pd) : PX_MAX_F32;
+ 
+ 		//if the difference between the minimum distance and the distance of p to plane i is within tolerance, we use the normal to chose the best plane 
+ 		if (tolerance >(toleranceDist - minDist))

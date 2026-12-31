@@ -1,0 +1,1 @@
+cmake --build bc --target PhysXGpu --config checked --parallel 13

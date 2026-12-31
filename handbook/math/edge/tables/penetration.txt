@@ -1,0 +1,6 @@
+PEAK PENETRATION AND SOLVER HEALTH
+  A 4 ms discrete          peak penetration of an active contact 5.29e-17 m; most negative hull gap at a frame end -5.19e-17 m; steps 500 (landings 0); friction solves direct 0 / fallback 0 / unconverged 0; false pairs dropped 0
+  B 4 ms discrete          peak penetration of an active contact 0.00e+00 m; most negative hull gap at a frame end 0.00e+00 m; steps 500 (landings 0); friction solves direct 25 / fallback 0 / unconverged 0; false pairs dropped 0
+  A 3D stepper h=61 ns     peak penetration of an active contact 8.59e-17 m; most negative hull gap at a frame end -4.52e-17 m; steps 2447363 (landings 3); friction solves direct 0 / fallback 0 / unconverged 0; false pairs dropped 0
+  B reference h=61 ns      peak penetration of an active contact 1.13e-17 m; most negative hull gap at a frame end -4.40e-18 m; steps 3415043 (landings 5); friction solves direct 1615980 / fallback 2 / unconverged 0; false pairs dropped 0
+  A event-resolved reference: penetration is zero by construction (events located to a gap of 1e-13 m)

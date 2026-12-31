@@ -1,0 +1,194 @@
+--- a/physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu
++++ b/physx/source/gpunarrowphase/src/CUDA/cudaGJKEPA.cu
+@@ -622,7 +622,7 @@
+ 		float4 fplane = pPolygonPlanes[i];
+ 		PxPlane plane = PxPlane(fplane.x, fplane.y, fplane.z, fplane.w);
+ 		PxReal pd = plane.distance(localWitness);// abs(plane.d + plane.n.dot(localWitness));
+-		PxReal toleranceDist = pd >= eps ? pd : PX_MAX_F32;
++		PxReal toleranceDist = pd >= eps ? PxAbs(pd) : PX_MAX_F32;
+ 
+ 	
+ 		minDist = PxMin(toleranceDist, minDist);
+@@ -649,7 +649,7 @@
+ 		float4 fplane = pPolygonPlanes[i];
+ 		PxPlane plane = PxPlane(fplane.x, fplane.y, fplane.z, fplane.w);
+ 		PxReal pd = plane.distance(localWitness);
+-		PxReal toleranceDist = pd >= eps ? pd : PX_MAX_F32;
++		PxReal toleranceDist = pd >= eps ? PxAbs(pd) : PX_MAX_F32;
+ 
+ 		//if the difference between the minimum distance and the distance of p to plane i is within tolerance, we use the normal to chose the best plane 
+ 		if (tolerance >(toleranceDist - minDist))
+@@ -794,6 +794,143 @@
+ 	}
+ 
+ 	return gjkResult;
++}
++
++// A separated pair bounds the closest distance from above. For an
++// intersection, prefer the EPA direction only for a supported edge pair.
++// Clipping against a face may move the contact farther along an oblique
++// normal. Keep existing multi-point manifolds on the standard path.
++__device__ static
++bool keepConvexWitness(const TemporaryContacts& clipped, PxU32 count, PxU8 manifoldSize,
++	const CollideScratch& pair, const PxVec3& delta, const PxVec3& normal)
++{
++	if (manifoldSize != 1 || count > NUM_TMP_CONTACTS_PER_PAIR)
++		return false;
++
++	const PxReal d = delta.dot(normal);
++	const PxReal eps = 8.0f * PX_EPS_F32 * pair.toleranceLength;
++	if (!(PxAbs(d) > eps && d < pair.contactDistance && PxAbs(delta.magnitude() - PxAbs(d)) <= eps))
++		return false;
++
++	const PxU32 lane = threadIdx.x;
++	if (d > 0.0f)
++		return __all_sync(FULL_MASK, lane >= count || clipped.sep[lane] > d + eps);
++
++	if (pair.gjkOutput.degenerate || !__any_sync(FULL_MASK, lane < count && clipped.sep[lane] < d - eps))
++		return false;
++
++	// Require exactly two supporting vertices on each hull. A face
++	// needs its patch of contacts. Reject an unsupported witness.
++	PxU32 hitsA = 0, hitsB = 0;
++	bool valid = true;
++	for (PxU32 i = lane; i < pair.nbVertices0; i += WARP_SIZE)
++	{
++		const PxReal s = (pair.vA[i] - pair.gjkOutput.closestPointA).dot(normal);
++		valid &= s <= 0.5f * eps;
++		hitsA += PxAbs(s) <= 0.5f * eps;
++	}
++	for (PxU32 i = lane; i < pair.nbVertices1; i += WARP_SIZE)
++	{
++		const PxReal s = (pair.gjkOutput.closestPointB - pair.vB[i]).dot(normal);
++		valid &= s <= 0.5f * eps;
++		hitsB += PxAbs(s) <= 0.5f * eps;
++	}
++	for (int step = WARP_SIZE / 2; step; step >>= 1)
++	{
++		hitsA += __shfl_xor_sync(FULL_MASK, hitsA, step);
++		hitsB += __shfl_xor_sync(FULL_MASK, hitsB, step);
++	}
++	return __all_sync(FULL_MASK, valid && hitsA == 2 && hitsB == 2);
++}
++
++// A lone clipped contact can be correct and still discard an equally
++// close witness elsewhere on the supporting feature. Retain both pairs
++// only when they share the same supporting planes and contact normal.
++__device__ static
++bool buildWitnessPair(CollideScratch& pair, const PxVec3& pa, const PxVec3& pb, PxU8& size,
++	const float4* planesA, const float4* planesB)
++{
++	const PxVec3 wa = pair.gjkOutput.closestPointA;
++	const PxVec3 wb = pair.gjkOutput.closestPointB;
++	const PxVec3 n = pair.gjkOutput.direction;
++	const PxReal eps = 8.0f * PX_EPS_F32 * pair.toleranceLength;
++	const PxReal span = PxMax(eps, pair.replaceBreakingThreshold);
++	const PxReal d = (wb - wa).dot(n);
++	const PxReal s = (pb - pa).dot(n);
++	if (pair.gjkOutput.degenerate || !(d > eps && s > eps && d < pair.contactDistance && s < pair.contactDistance
++		&& PxAbs(d - s) <= eps && (wb - wa - d*n).magnitudeSquared() <= eps*eps
++		&& (pb - pa - s*n).magnitudeSquared() <= eps*eps
++		&& PxAbs((pa - wa).dot(n)) <= eps && PxAbs((pb - wb).dot(n)) <= eps
++		&& (pa - wa).magnitudeSquared() > span*span && (pb - wb).magnitudeSquared() > span*span))
++		return false;
++
++	// Both hulls are in B space. Reject an interior or oblique pair.
++	bool valid = true;
++	for (PxU32 i = threadIdx.x; i < pair.nbVertices0; i += WARP_SIZE)
++	{
++		valid &= (pair.vA[i] - wa).dot(n) <= 0.5f * eps;
++		valid &= (pair.vA[i] - pa).dot(n) <= 0.5f * eps;
++	}
++	for (PxU32 i = threadIdx.x; i < pair.nbVertices1; i += WARP_SIZE)
++	{
++		valid &= (wb - pair.vB[i]).dot(n) <= 0.5f * eps;
++		valid &= (pb - pair.vB[i]).dot(n) <= 0.5f * eps;
++	}
++	if (!__all_sync(FULL_MASK, valid))
++		return false;
++
++	// Trace the tangent from the clip through the witness until it exits
++	// either hull. Keep the original two points if extension is uncertain.
++	PxVec3 a = wa, b = wb;
++	const PxVec3 dir = ((wa - pa) - n * (wa - pa).dot(n)).getNormalized();
++	PxReal reach = PX_MAX_F32;
++	for (PxU32 part = 0; part < 2; ++part)
++	{
++		const PxVec3 origin = part ? wb : pair.aToB.transformInv(wa);
++		const PxVec3 ray = part ? dir : pair.aToB.rotateInv(dir);
++		const PxU32 count = part ? pair.nbPolygons1 : pair.nbPolygons0;
++		for (PxU32 i = threadIdx.x; i < count; i += WARP_SIZE)
++		{
++			const float4 c = part ? planesB[i] : planesA[i];
++			const PxVec3 axis = shape2Vertex(PxVec3(c.x, c.y, c.z),
++				part ? pair.scale1 : pair.scale0, part ? pair.rot1 : pair.rot0);
++			const PxReal denom = axis.dot(ray);
++			const PxReal dist = axis.dot(origin) + c.w;
++			valid &= dist <= 0.5f * eps * axis.magnitude();
++			if (denom > 0.0001f * axis.magnitude())
++				reach = PxMin(reach, -dist / denom);
++		}
++	}
++	for (int step = WARP_SIZE / 2; step; step >>= 1)
++		reach = PxMin(reach, __shfl_xor_sync(FULL_MASK, reach, step));
++	if (__all_sync(FULL_MASK, valid) && reach > span && reach < PX_MAX_F32)
++	{
++		const PxVec3 offset = dir * reach;
++		// Verify the unexpanded boundary, including nearly parallel planes.
++		for (PxU32 part = 0; part < 2; ++part)
++		{
++			const PxVec3 end = part ? wb + offset : pair.aToB.transformInv(wa + offset);
++			const PxU32 count = part ? pair.nbPolygons1 : pair.nbPolygons0;
++			for (PxU32 i = threadIdx.x; i < count; i += WARP_SIZE)
++			{
++				const float4 c = part ? planesB[i] : planesA[i];
++				const PxVec3 axis = shape2Vertex(PxVec3(c.x, c.y, c.z),
++					part ? pair.scale1 : pair.scale0, part ? pair.rot1 : pair.rot0);
++				valid &= axis.dot(end) + c.w <= 0.5f * eps * axis.magnitude();
++			}
++		}
++		if (__all_sync(FULL_MASK, valid))
++		{
++			a += offset;
++			b += offset;
++		}
++	}
++
++	// Keep the clipped point first, as in the reversed-order control.
++	const bool first = threadIdx.x == 0;
++	size = writeContacts(pair.manifoldContactPointsLocalNormalPen, pair.manifoldContactPointsA,
++		pair.manifoldContactPointsB, 3, pair.aToB.transformInv(first ? pa : a), first ? pb : b, -n, first ? s : d);
++	return true;
+ }
+ 
+ __device__ static
+@@ -937,6 +1074,14 @@
+ 
+ 				if (nbContacts)
+ 				{
++					if (nbContacts == 1 && buildWitnessPair(ss_scratch,
++						contactsS->pos[0] + referencePolygon_plane.n * contactsS->sep[0], contactsS->pos[0], numManifoldContacts, pPolygonPlanes0, pPolygonPlanes1))
++						return true;
++
++					if (keepConvexWitness(*contactsS, nbContacts, numManifoldContacts,
++						ss_scratch, witnessB - witnessA, normal))
++						return true;
++
+ 					PxVec3 pb;
+ 					PxReal sep;
+ 
+@@ -971,6 +1116,14 @@
+ 
+ 				if (nbContacts)
+ 				{
++					if (nbContacts == 1 && buildWitnessPair(ss_scratch,
++						contactsS->pos[0], contactsS->pos[0] + referencePlane.n * contactsS->sep[0], numManifoldContacts, pPolygonPlanes0, pPolygonPlanes1))
++						return true;
++
++					if (keepConvexWitness(*contactsS, nbContacts, numManifoldContacts,
++						ss_scratch, witnessB - witnessA, normal))
++						return true;
++
+ 					PxVec3 pa;
+ 					PxReal sep;
+ 

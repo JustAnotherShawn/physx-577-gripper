@@ -1,0 +1,214 @@
+step,direction,field,link
+which,reads,Step clock and incoming pose,../PhysX-577-Recovery-and-Reactions.html#map/which
+which,reads,Centre of mass · orientation,../PhysX-577-Recovery-and-Reactions.html#map/which
+which,reads,Mass · inertia · reference frame,../PhysX-577-Recovery-and-Reactions.html#map/which
+which,reads,Reported and device contact records,../PhysX-577-Recovery-and-Reactions.html#map/which
+which,writes,Signed impulse on the selected body,../PhysX-577-Recovery-and-Reactions.html#map/which
+which,writes,Translation of its centre of mass,../PhysX-577-Recovery-and-Reactions.html#map/which
+which,writes,Angular response around that centre,../PhysX-577-Recovery-and-Reactions.html#map/which
+which,writes,Change of its kinetic energy,../PhysX-577-Recovery-and-Reactions.html#map/which
+recovery,reads,Separation and rest distance (m),../PhysX-577-Recovery-and-Reactions.html#map/recovery
+recovery,reads,Relative normal speed (m/s),../PhysX-577-Recovery-and-Reactions.html#map/recovery
+recovery,reads,Position substep h (s),../PhysX-577-Recovery-and-Reactions.html#map/recovery
+recovery,reads,Bias fraction β and pair limit,../PhysX-577-Recovery-and-Reactions.html#map/recovery
+recovery,reads,Reference-weighted response,../PhysX-577-Recovery-and-Reactions.html#map/recovery
+recovery,writes,Stored row separation and coefficient,../PhysX-577-Recovery-and-Reactions.html#map/recovery
+recovery,writes,Target velocity and restitution correction,../PhysX-577-Recovery-and-Reactions.html#map/recovery
+recovery,writes,Accumulated normal impulse in N·s,../PhysX-577-Recovery-and-Reactions.html#map/recovery
+row-math,reads,Old accumulated impulse λ,../PhysX-577-Recovery-and-Reactions.html#map/row-math
+row-math,reads,Current relative speed vₙ and target v*,../PhysX-577-Recovery-and-Reactions.html#map/row-math
+row-math,reads,"Bias b, reciprocal response W and velocity multiplier U",../PhysX-577-Recovery-and-Reactions.html#map/row-math
+row-math,reads,Accumulated impulse limit Λ,../PhysX-577-Recovery-and-Reactions.html#map/row-math
+row-math,writes,Trial Δλ,../PhysX-577-Recovery-and-Reactions.html#map/row-math
+row-math,writes,Bounded new total,../PhysX-577-Recovery-and-Reactions.html#map/row-math
+row-math,writes,Accepted change applied to both endpoints,../PhysX-577-Recovery-and-Reactions.html#map/row-math
+row-math,writes,One-visit sensitivity with bias suppressed,../PhysX-577-Recovery-and-Reactions.html#map/row-math
+rec-clocks,reads,Outer step H,../PhysX-577-Recovery-and-Reactions.html#map/rec-clocks
+rec-clocks,reads,Island counts P and V,../PhysX-577-Recovery-and-Reactions.html#map/rec-clocks
+rec-clocks,reads,Solver mode,../PhysX-577-Recovery-and-Reactions.html#map/rec-clocks
+rec-clocks,writes,Substep h,../PhysX-577-Recovery-and-Reactions.html#map/rec-clocks
+rec-clocks,writes,Elapsed time,../PhysX-577-Recovery-and-Reactions.html#map/rec-clocks
+rec-clocks,writes,Position or velocity phase,../PhysX-577-Recovery-and-Reactions.html#map/rec-clocks
+rec-paths,reads,Batch type,../PhysX-577-Recovery-and-Reactions.html#map/rec-paths
+rec-paths,reads,Endpoint node kinds,../PhysX-577-Recovery-and-Reactions.html#map/rec-paths
+rec-paths,reads,Current row impulse λ,../PhysX-577-Recovery-and-Reactions.html#map/rec-paths
+rec-paths,reads,Velocity and displacement on both sides,../PhysX-577-Recovery-and-Reactions.html#map/rec-paths
+rec-paths,writes,Revised λ,../PhysX-577-Recovery-and-Reactions.html#map/rec-paths
+rec-paths,writes,Local velocity increments,../PhysX-577-Recovery-and-Reactions.html#map/rec-paths
+rec-paths,writes,Deferred link impulses,../PhysX-577-Recovery-and-Reactions.html#map/rec-paths
+rec-velocity,reads,Shared velocity v,../PhysX-577-Recovery-and-Reactions.html#map/rec-velocity
+rec-velocity,reads,Per-slab velocity records,../PhysX-577-Recovery-and-Reactions.html#map/rec-velocity
+rec-velocity,reads,Active reference count,../PhysX-577-Recovery-and-Reactions.html#map/rec-velocity
+rec-velocity,writes,Combined linear and scaled angular velocity,../PhysX-577-Recovery-and-Reactions.html#map/rec-velocity
+rec-velocity,writes,Refreshed slab copies,../PhysX-577-Recovery-and-Reactions.html#map/rec-velocity
+rec-translation,reads,Combined linear velocity,../PhysX-577-Recovery-and-Reactions.html#map/rec-translation
+rec-translation,reads,Linear locks,../PhysX-577-Recovery-and-Reactions.html#map/rec-translation
+rec-translation,reads,h,../PhysX-577-Recovery-and-Reactions.html#map/rec-translation
+rec-translation,reads,Previous displacement,../PhysX-577-Recovery-and-Reactions.html#map/rec-translation
+rec-translation,writes,Packed linear delta,../PhysX-577-Recovery-and-Reactions.html#map/rec-translation
+rec-translation,writes,`deltaBody2World.p`,../PhysX-577-Recovery-and-Reactions.html#map/rec-translation
+rec-rotation,reads,Solver angular vector a,../PhysX-577-Recovery-and-Reactions.html#map/rec-rotation
+rec-rotation,reads,World square root of inverse inertia S,../PhysX-577-Recovery-and-Reactions.html#map/rec-rotation
+rec-rotation,reads,Angular locks,../PhysX-577-Recovery-and-Reactions.html#map/rec-rotation
+rec-rotation,reads,Current delta quaternion,../PhysX-577-Recovery-and-Reactions.html#map/rec-rotation
+rec-rotation,writes,Accumulated rotation ΔQ,../PhysX-577-Recovery-and-Reactions.html#map/rec-rotation
+rec-rotation,writes,Packed angular delta,../PhysX-577-Recovery-and-Reactions.html#map/rec-rotation
+rec-links,reads,Dirty state,../PhysX-577-Recovery-and-Reactions.html#map/rec-links
+rec-links,reads,Deferred impulses,../PhysX-577-Recovery-and-Reactions.html#map/rec-links
+rec-links,reads,Base flags,../PhysX-577-Recovery-and-Reactions.html#map/rec-links
+rec-links,reads,Prismatic coordinate and rate,../PhysX-577-Recovery-and-Reactions.html#map/rec-links
+rec-links,reads,Parent pose,../PhysX-577-Recovery-and-Reactions.html#map/rec-links
+rec-links,writes,Joint coordinate,../PhysX-577-Recovery-and-Reactions.html#map/rec-links
+rec-links,writes,Accumulated link pose,../PhysX-577-Recovery-and-Reactions.html#map/rec-links
+rec-links,writes,Link motion sums and relative rotation,../PhysX-577-Recovery-and-Reactions.html#map/rec-links
+rec-snapshot,reads,Packed linear and angular deltas,../PhysX-577-Recovery-and-Reactions.html#map/rec-snapshot
+rec-snapshot,reads,`invDtF32`,../PhysX-577-Recovery-and-Reactions.html#map/rec-snapshot
+rec-snapshot,reads,Dynamic start offset,../PhysX-577-Recovery-and-Reactions.html#map/rec-snapshot
+rec-snapshot,writes,Two entries in `motionVelocityArray` per dynamic,../PhysX-577-Recovery-and-Reactions.html#map/rec-snapshot
+rec-final,reads,Existing λ,../PhysX-577-Recovery-and-Reactions.html#map/rec-final
+rec-final,reads,Working velocity,../PhysX-577-Recovery-and-Reactions.html#map/rec-final
+rec-final,reads,Stored displacement,../PhysX-577-Recovery-and-Reactions.html#map/rec-final
+rec-final,reads,`minPen = 0`,../PhysX-577-Recovery-and-Reactions.html#map/rec-final
+rec-final,writes,Endpoint solver velocity,../PhysX-577-Recovery-and-Reactions.html#map/rec-final
+rec-final,writes,Terminal contact impulse,../PhysX-577-Recovery-and-Reactions.html#map/rec-final
+rec-final,writes,Separate friction writeback,../PhysX-577-Recovery-and-Reactions.html#map/rec-final
+rec-writeback,reads,Motion snapshot,../PhysX-577-Recovery-and-Reactions.html#map/rec-writeback
+rec-writeback,reads,Current solver velocities,../PhysX-577-Recovery-and-Reactions.html#map/rec-writeback
+rec-writeback,reads,Transform delta,../PhysX-577-Recovery-and-Reactions.html#map/rec-writeback
+rec-writeback,reads,Locks and sleep state,../PhysX-577-Recovery-and-Reactions.html#map/rec-writeback
+rec-writeback,writes,World mass pose,../PhysX-577-Recovery-and-Reactions.html#map/rec-writeback
+rec-writeback,writes,Linear and angular velocity,../PhysX-577-Recovery-and-Reactions.html#map/rec-writeback
+rec-writeback,writes,Sleep data,../PhysX-577-Recovery-and-Reactions.html#map/rec-writeback
+rec-link-output,reads,`!mIsTGS`,../PhysX-577-Recovery-and-Reactions.html#map/rec-link-output
+rec-link-output,reads,Joint positions and rates,../PhysX-577-Recovery-and-Reactions.html#map/rec-link-output
+rec-link-output,reads,Dirty state,../PhysX-577-Recovery-and-Reactions.html#map/rec-link-output
+rec-link-output,reads,Fixed-base flag,../PhysX-577-Recovery-and-Reactions.html#map/rec-link-output
+rec-link-output,writes,"Joint position, velocity and acceleration arrays",../PhysX-577-Recovery-and-Reactions.html#map/rec-link-output
+rec-link-output,writes,Resolved link velocities,../PhysX-577-Recovery-and-Reactions.html#map/rec-link-output
+rec-observe,reads,"V5 PASSES modes 1, 8 and 64",../PhysX-577-Recovery-and-Reactions.html#map/rec-observe
+rec-observe,reads,`BITS` frames 19 and 20,../PhysX-577-Recovery-and-Reactions.html#map/rec-observe
+rec-observe,reads,Mass and local COM transform,../PhysX-577-Recovery-and-Reactions.html#map/rec-observe
+rec-observe,writes,Pose-word comparison,../PhysX-577-Recovery-and-Reactions.html#map/rec-observe
+rec-observe,writes,Endpoint velocity,../PhysX-577-Recovery-and-Reactions.html#map/rec-observe
+rec-observe,writes,Change of x momentum,../PhysX-577-Recovery-and-Reactions.html#map/rec-observe
+weighted,reads,Incoming centre velocity v₀,../PhysX-577-Recovery-and-Reactions.html#map/weighted
+weighted,reads,Body mass m and full interval H,../PhysX-577-Recovery-and-Reactions.html#map/weighted
+weighted,reads,Per-pass signed X increments,../PhysX-577-Recovery-and-Reactions.html#map/weighted
+weighted,reads,P position passes and final velocity pass,../PhysX-577-Recovery-and-Reactions.html#map/weighted
+weighted,writes,Estimated centre travel,../PhysX-577-Recovery-and-Reactions.html#map/weighted
+weighted,writes,Estimated outgoing momentum,../PhysX-577-Recovery-and-Reactions.html#map/weighted
+weighted,writes,Residual against independent pose and velocity samples,../PhysX-577-Recovery-and-Reactions.html#map/weighted
+react-support,reads,P.normalForce · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-support
+react-support,reads,P.contactCount,../PhysX-577-Recovery-and-Reactions.html#map/react-support
+react-support,reads,N.newForce · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-support
+react-support,reads,A.staticFrictionCof,../PhysX-577-Recovery-and-Reactions.html#map/react-support
+react-support,writes,minNormalForce · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-support
+react-support,writes,F.accumulatedNormalImpulse · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-support
+react-support,writes,F.maxFrictionImpulse,../PhysX-577-Recovery-and-Reactions.html#map/react-support
+react-support,writes,F.maxDynFrictionImpulse,../PhysX-577-Recovery-and-Reactions.html#map/react-support
+react-anchors,reads,Contact points and rest distance,../PhysX-577-Recovery-and-Reactions.html#map/react-anchors
+react-anchors,reads,Previous anchors and broken flag,../PhysX-577-Recovery-and-Reactions.html#map/react-anchors
+react-anchors,reads,Body frames,../PhysX-577-Recovery-and-Reactions.html#map/react-anchors
+react-anchors,reads,Friction flags,../PhysX-577-Recovery-and-Reactions.html#map/react-anchors
+react-anchors,writes,Local anchors for both bodies,../PhysX-577-Recovery-and-Reactions.html#map/react-anchors
+react-anchors,writes,P.anchorCount · rows,../PhysX-577-Recovery-and-Reactions.html#map/react-anchors
+react-anchors,writes,A.totalFrictionConstr,../PhysX-577-Recovery-and-Reactions.html#map/react-anchors
+react-anchors,writes,F.biasCoefficient · s⁻¹,../PhysX-577-Recovery-and-Reactions.html#map/react-anchors
+react-pair,reads,A.contactHeaderBiasCoefficient,../PhysX-577-Recovery-and-Reactions.html#map/react-pair
+react-pair,reads,A.ref0 and A.ref1,../PhysX-577-Recovery-and-Reactions.html#map/react-pair
+react-pair,reads,F.normalVel0/1 · m/s,../PhysX-577-Recovery-and-Reactions.html#map/react-pair
+react-pair,reads,F.error0/1 · m,../PhysX-577-Recovery-and-Reactions.html#map/react-pair
+react-pair,reads,F.targetVel0/1 · m/s,../PhysX-577-Recovery-and-Reactions.html#map/react-pair
+react-pair,writes,F.velMultiplier0/1 · kg,../PhysX-577-Recovery-and-Reactions.html#map/react-pair
+react-pair,writes,F.totalImpulse0/1 · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-pair
+react-breakaway,reads,F.appliedForce0/1 · old N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-breakaway
+react-breakaway,reads,F.totalImpulse0/1 · trial N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-breakaway
+react-breakaway,reads,F.maxFrictionImpulse · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-breakaway
+react-breakaway,reads,F.maxDynFrictionImpulse · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-breakaway
+react-breakaway,writes,F.ratio,../PhysX-577-Recovery-and-Reactions.html#map/react-breakaway
+react-breakaway,writes,F.newAppliedForce0/1 · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-breakaway
+react-breakaway,writes,F.deltaF0/1 · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-breakaway
+react-breakaway,writes,frictionHeader.broken,../PhysX-577-Recovery-and-Reactions.html#map/react-breakaway
+react-torque,reads,F.deltaF0/1 · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-torque
+react-torque,reads,A.normal · unit vector,../PhysX-577-Recovery-and-Reactions.html#map/react-torque
+react-torque,reads,N.deltaF · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-torque
+react-torque,reads,V.imp0.top and imp1.top · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-torque
+react-torque,writes,Net tangent impulse · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-torque
+react-torque,writes,Anchor moment impulse · N·m·s,../PhysX-577-Recovery-and-Reactions.html#map/react-torque
+react-torque,writes,Optional torsional row · N·m·s,../PhysX-577-Recovery-and-Reactions.html#map/react-torque
+react-work,reads,Physical COM velocities and masses,../PhysX-577-Recovery-and-Reactions.html#map/react-work
+react-work,reads,World angular velocities and inertias,../PhysX-577-Recovery-and-Reactions.html#map/react-work
+react-work,reads,Signed impulse increments,../PhysX-577-Recovery-and-Reactions.html#map/react-work
+react-work,reads,Physical step duration H,../PhysX-577-Recovery-and-Reactions.html#map/react-work
+react-work,writes,Linear momentum · kg·m/s,../PhysX-577-Recovery-and-Reactions.html#map/react-work
+react-work,writes,Angular momentum · kg·m²/s,../PhysX-577-Recovery-and-Reactions.html#map/react-work
+react-work,writes,Kinetic energy change · J,../PhysX-577-Recovery-and-Reactions.html#map/react-work
+react-transfer,reads,"A.ref0, A.ref1",../PhysX-577-Recovery-and-Reactions.html#map/react-transfer
+react-transfer,reads,R.deltaRALin/Ang and deltaRBLin/Ang,../PhysX-577-Recovery-and-Reactions.html#map/react-transfer
+react-transfer,reads,"N.deltaF, F.deltaF0/1",../PhysX-577-Recovery-and-Reactions.html#map/react-transfer
+react-transfer,reads,Link spatial response,../PhysX-577-Recovery-and-Reactions.html#map/react-transfer
+react-transfer,writes,V.linVel and angVel,../PhysX-577-Recovery-and-Reactions.html#map/react-transfer
+react-transfer,writes,solverBodyVelPool,../PhysX-577-Recovery-and-Reactions.html#map/react-transfer
+react-transfer,writes,deferredZ,../PhysX-577-Recovery-and-Reactions.html#map/react-transfer
+react-transfer,writes,eHAS_IMPULSES and eVEL_DIRTY,../PhysX-577-Recovery-and-Reactions.html#map/react-transfer
+react-coupling,reads,J.linkID and dof,../PhysX-577-Recovery-and-Reactions.html#map/react-coupling
+react-coupling,reads,"J.isTGS, isVelIter, elapsedTime",../PhysX-577-Recovery-and-Reactions.html#map/react-coupling
+react-coupling,reads,J.j577pre · m/s,../PhysX-577-Recovery-and-Reactions.html#map/react-coupling
+react-coupling,reads,J.jointDeltaP · m,../PhysX-577-Recovery-and-Reactions.html#map/react-coupling
+react-coupling,reads,J.response · kg⁻¹,../PhysX-577-Recovery-and-Reactions.html#map/react-coupling
+react-coupling,reads,J.recipResponse · kg,../PhysX-577-Recovery-and-Reactions.html#map/react-coupling
+react-coupling,writes,J.jointV · m/s,../PhysX-577-Recovery-and-Reactions.html#map/react-coupling
+react-coupling,writes,J.deltaF · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-coupling
+react-coupling,writes,Parent and child spatial updates,../PhysX-577-Recovery-and-Reactions.html#map/react-coupling
+react-drive,reads,"Drive target, stiffness k and damping d",../PhysX-577-Recovery-and-Reactions.html#map/react-drive
+react-drive,reads,J.dt · s and J.elapsedTime · s,../PhysX-577-Recovery-and-Reactions.html#map/react-drive
+react-drive,reads,J.appliedDriveImpulse · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-drive
+react-drive,reads,J.maxDriveForce · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-drive
+react-drive,writes,J.driveDeltaF · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-drive
+react-drive,writes,mDriveImpulse,../PhysX-577-Recovery-and-Reactions.html#map/react-drive
+react-drive,writes,Updated joint speed · m/s,../PhysX-577-Recovery-and-Reactions.html#map/react-drive
+react-joint-friction,reads,J.j577pre and J.recipResponse,../PhysX-577-Recovery-and-Reactions.html#map/react-joint-friction
+react-joint-friction,reads,J.effectiveDt · s,../PhysX-577-Recovery-and-Reactions.html#map/react-joint-friction
+react-joint-friction,reads,Joint friction settings,../PhysX-577-Recovery-and-Reactions.html#map/react-joint-friction
+react-joint-friction,reads,Link bias force,../PhysX-577-Recovery-and-Reactions.html#map/react-joint-friction
+react-joint-friction,writes,J.frictionDeltaF · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-joint-friction
+react-joint-friction,writes,mAccumulatedFrictionImpulse,../PhysX-577-Recovery-and-Reactions.html#map/react-joint-friction
+react-joint-friction,writes,Joint speed passed to travel limits,../PhysX-577-Recovery-and-Reactions.html#map/react-joint-friction
+react-limits,reads,J.jointDeltaP · m,../PhysX-577-Recovery-and-Reactions.html#map/react-limits
+react-limits,reads,J.maxJointVel · m/s,../PhysX-577-Recovery-and-Reactions.html#map/react-limits
+react-limits,reads,J.doVelLimit,../PhysX-577-Recovery-and-Reactions.html#map/react-limits
+react-limits,reads,J.isVelIter,../PhysX-577-Recovery-and-Reactions.html#map/react-limits
+react-limits,reads,J.recipResponse · kg,../PhysX-577-Recovery-and-Reactions.html#map/react-limits
+react-limits,writes,J.posLimitDeltaF · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-limits
+react-limits,writes,J.velLimitDeltaF · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-limits
+react-limits,writes,J.jointV · m/s,../PhysX-577-Recovery-and-Reactions.html#map/react-limits
+react-limits,writes,Optional L record,../PhysX-577-Recovery-and-Reactions.html#map/react-limits
+react-mimic,reads,"M.linkA, linkB, gearRatio G",../PhysX-577-Recovery-and-Reactions.html#map/react-mimic
+react-mimic,reads,"M.qA, qB, offset · m",../PhysX-577-Recovery-and-Reactions.html#map/react-mimic
+react-mimic,reads,"M.qADot, qBDot · m/s",../PhysX-577-Recovery-and-Reactions.html#map/react-mimic
+react-mimic,reads,M.mimicJointRecipEffectiveInertia · kg⁻¹,../PhysX-577-Recovery-and-Reactions.html#map/react-mimic
+react-mimic,reads,M.dt and recipDt,../PhysX-577-Recovery-and-Reactions.html#map/react-mimic
+react-mimic,writes,M.jointImpDofA · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-mimic
+react-mimic,writes,M.jointImpDofB · N·s,../PhysX-577-Recovery-and-Reactions.html#map/react-mimic
+react-mimic,writes,Paired pending joint impulses,../PhysX-577-Recovery-and-Reactions.html#map/react-mimic
+react-readback,reads,mSpatialArticulatedInertia,../PhysX-577-Recovery-and-Reactions.html#map/react-readback
+react-readback,reads,mSolverSpatialDeltaVel and mSolverSpatialImpulse,../PhysX-577-Recovery-and-Reactions.html#map/react-readback
+react-readback,reads,External and internal acceleration and bias terms,../PhysX-577-Recovery-and-Reactions.html#map/react-readback
+react-readback,reads,Child joint pose,../PhysX-577-Recovery-and-Reactions.html#map/react-readback
+react-readback,reads,Whole step H · s,../PhysX-577-Recovery-and-Reactions.html#map/react-readback
+react-readback,writes,linkIncomingJointForce · N and N·m,../PhysX-577-Recovery-and-Reactions.html#map/react-readback
+react-readback,writes,eLINK_INCOMING_JOINT_FORCE,../PhysX-577-Recovery-and-Reactions.html#map/react-readback
+axial,reads,Pre-step link velocity and mass,../PhysX-577-Recovery-and-Reactions.html#map/axial
+axial,reads,A and V contact velocities and impulse accumulators,../PhysX-577-Recovery-and-Reactions.html#map/axial
+axial,reads,M coupling impulses,../PhysX-577-Recovery-and-Reactions.html#map/axial
+axial,reads,"J drive, friction, position and speed increments",../PhysX-577-Recovery-and-Reactions.html#map/axial
+axial,writes,World X impulse by mechanism,../PhysX-577-Recovery-and-Reactions.html#map/axial
+axial,writes,Signed total and independent mΔv,../PhysX-577-Recovery-and-Reactions.html#map/axial
+axial,writes,Residual of the link momentum equation,../PhysX-577-Recovery-and-Reactions.html#map/axial
+tests,reads,Uninstrumented matched 10 mm runs,../PhysX-577-Recovery-and-Reactions.html#map/tests
+tests,reads,Before and after settings,../PhysX-577-Recovery-and-Reactions.html#map/tests
+tests,reads,Initial BITS and schedule,../PhysX-577-Recovery-and-Reactions.html#map/tests
+tests,reads,Device headers on the paired short captures,../PhysX-577-Recovery-and-Reactions.html#map/tests
+tests,writes,New trajectory under each intervention,../PhysX-577-Recovery-and-Reactions.html#map/tests
+tests,writes,Instant of first difference,../PhysX-577-Recovery-and-Reactions.html#map/tests
+tests,writes,Which conclusions are local to the interval,../PhysX-577-Recovery-and-Reactions.html#map/tests

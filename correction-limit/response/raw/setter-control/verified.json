@@ -1,0 +1,33 @@
+{
+  "variant": "control",
+  "source_commit": "6dc53585d7db07346f53d0598a5fd3bfdce47d8d",
+  "source_archive_sha256": "ac2e3609b7ffb0c5c91014083dafd31e92d2d490e8991880c0e45eda18922a6e",
+  "sources": {
+    "physx/source/simulationcontroller/include/ScBodyCore.h": {
+      "original_sha256": "395c2ac9f9ba76a0387d2956b624a07e40f50ad502f812b6367de387608a1241",
+      "built_sha256": "395c2ac9f9ba76a0387d2956b624a07e40f50ad502f812b6367de387608a1241"
+    },
+    "physx/source/simulationcontroller/src/ScBodyCore.cpp": {
+      "original_sha256": "a3b009ac92ccef171bd067a7b8bc9a516e2fc0ce77c97237ecbf7068bcac9dbe",
+      "built_sha256": "a3b009ac92ccef171bd067a7b8bc9a516e2fc0ce77c97237ecbf7068bcac9dbe"
+    }
+  },
+  "patch_sha256": "221e5889fe2174af8f515b65e12380d3bfd63a7da281d3e6e18968e35e1252d9",
+  "patch_applied": false,
+  "driver_sha256": "cfa0c187b8bdc1d927a530e05f8f448111b1b17bc92abf2cca0f5987837b6997",
+  "original_cmake_sha256": "c948500c36a6d4ff244de104e5f19bfba787ea97525c999d5bbff92a20efd9f8",
+  "cmake_append": "include(\"../../setter.cmake\")",
+  "target_sha256": "35e0ae4f62c2597c351f758df2e1a54bf8a99960d09096bb04725942e6deb9a2",
+  "executable_sha256": "934a64ceb6ec10ca3142a90821fc4321a17c5a6132a792c973751ffcf09ec8cd",
+  "gpu_sha256": "f37d026a34006c33c2f8e4849fb69de01be1d1362cefb90295372f30b8ed56da",
+  "gpu_kernel_builds": 0,
+  "static_libs": {
+    "PhysX_static_64.lib": "7406f2270f9577797870284a800ecfb1196c34a57cb637eafe8883ca8b172734",
+    "PhysXCommon_static_64.lib": "73cfe7001a1f412ffd3d4c5a4499c3898ec41562416609142e40b8d9b4a36a8c",
+    "PhysXCooking_static_64.lib": "de9ea74994aa411db7ffc5fdc3aaf80e2451129fc983242d8d9b0812b11e3dec",
+    "PhysXExtensions_static_64.lib": "caa09c6c2d32be009f1b79cbbe3ba058a336f13433f0b2f52e7dea9dfa94afb2",
+    "PhysXFoundation_static_64.lib": "376a3d83226a598cdc8022b82a7f04d09354c2584f395bc49440dddb6c4c8faa",
+    "PhysXPvdSDK_static_64.lib": "dd2b82774fca34875758dd2d677f492c28dbb7b3314b57ed6f8a6cb76dc2c1eb",
+    "PVDRuntime_static_64.lib": "8b334ff5302c012e65e2e8bf2a935b55b68c5f450c66050d58cb0581a0dc5513"
+  }
+}

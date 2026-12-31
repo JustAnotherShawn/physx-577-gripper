@@ -1,0 +1,94 @@
+--- a/physx/source/gpusolver/src/CUDA/solver.cuh
++++ b/physx/source/gpusolver/src/CUDA/solver.cuh
+@@ -440,6 +440,7 @@
+ 		const PxVec3 relMotion = delta0.bottom - delta1.bottom;
+ 
+ 		const float deltaV = normal.dot(relMotion);
++		printf("J577 A %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x ZJ\n", __float_as_uint(float(normal.x)),__float_as_uint(float(elapsedTime)),__float_as_uint(float(minPen)),__float_as_uint(float(threadIndex)),__float_as_uint(float(batch.mConstraintBatchIndex)),__float_as_uint(float(numNormalConstr)),__float_as_uint(float(totalFrictionConstr)),__float_as_uint(float(normal.y)),__float_as_uint(float(normal.z)),__float_as_uint(float(staticFrictionCof)),__float_as_uint(float(maxPenBias)),__float_as_uint(float(ref0)),__float_as_uint(float(ref1)),__float_as_uint(float(cfm)),__float_as_uint(float(contactHeaderBiasCoefficient)),__float_as_uint(float(restitutionXdt)),__float_as_uint(float(linVel0.x)),__float_as_uint(float(linVel0.y)),__float_as_uint(float(linVel0.z)),__float_as_uint(float(angVel0.x)),__float_as_uint(float(angVel0.y)),__float_as_uint(float(angVel0.z)),__float_as_uint(float(linVel1.x)),__float_as_uint(float(linVel1.y)),__float_as_uint(float(linVel1.z)),__float_as_uint(float(angVel1.x)),__float_as_uint(float(angVel1.y)),__float_as_uint(float(angVel1.z)));
+ 
+ 		{
+ 			for (uint i = 0; i < numNormalConstr; i++)
+@@ -496,6 +497,7 @@
+ 				const float _newForce = appliedForce + _deltaF;
+ 				const float newForce = fminf(_newForce, maxImpulse);//FMin(_newForce, maxImpulse);
+ 				const float deltaF = newForce - appliedForce;
++				printf("J577 N %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x ZJ\n", __float_as_uint(float(normal.x)),__float_as_uint(float(elapsedTime)),__float_as_uint(float(minPen)),__float_as_uint(float(threadIndex)),__float_as_uint(float(batch.mConstraintBatchIndex)),__float_as_uint(float(i)),__float_as_uint(float(separation)),__float_as_uint(float(deltaBias)),__float_as_uint(float(sep)),__float_as_uint(float(biasCoefficient)),__float_as_uint(float(maxPenBias)),__float_as_uint(float(biased)),__float_as_uint(float(targetVel)),__float_as_uint(float(v0)),__float_as_uint(float(v1)),__float_as_uint(float(normalVel)),__float_as_uint(float(resp0)),__float_as_uint(float(resp1)),__float_as_uint(float(recipResponse)),__float_as_uint(float(velMultiplier)),__float_as_uint(float(appliedForce)),__float_as_uint(float(tempDeltaF)),__float_as_uint(float(maxImpulse)),__float_as_uint(float(newForce)),__float_as_uint(float(deltaF)),__float_as_uint(float(deltaV)),__float_as_uint(float(delta0.top.dot(raXn))),__float_as_uint(float(delta1.top.dot(rbXn))));
+ 
+ 
+ 				PxVec3 deltaRALin = ref0 * PxVec3(r.deltaRALin_x[threadIndex], r.deltaRALin_y[threadIndex], r.deltaRALin_z[threadIndex]);
+@@ -506,6 +508,7 @@
+ 				linVel1 += deltaRBLin * deltaF;
+ 				angVel0 += deltaRAAng * deltaF;
+ 				angVel1 += deltaRBAng * deltaF;
++				printf("J577 R %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x ZJ\n", __float_as_uint(float(normal.x)),__float_as_uint(float(elapsedTime)),__float_as_uint(float(minPen)),__float_as_uint(float(threadIndex)),__float_as_uint(float(batch.mConstraintBatchIndex)),__float_as_uint(float(i)),__float_as_uint(float(raXn.x)),__float_as_uint(float(raXn.y)),__float_as_uint(float(raXn.z)),__float_as_uint(float(rbXn.x)),__float_as_uint(float(rbXn.y)),__float_as_uint(float(rbXn.z)),__float_as_uint(float(deltaRALin.x)),__float_as_uint(float(deltaRALin.y)),__float_as_uint(float(deltaRALin.z)),__float_as_uint(float(deltaRAAng.x)),__float_as_uint(float(deltaRAAng.y)),__float_as_uint(float(deltaRAAng.z)),__float_as_uint(float(deltaRBLin.x)),__float_as_uint(float(deltaRBLin.y)),__float_as_uint(float(deltaRBLin.z)),__float_as_uint(float(deltaRBAng.x)),__float_as_uint(float(deltaRBAng.y)),__float_as_uint(float(deltaRBAng.z)));
+ 
+ 				imp0.top -= normal * deltaF;
+ 				imp0.bottom -= raXn * deltaF;
+@@ -618,6 +621,7 @@
+ 
+ 				f0.appliedForce[threadIndex] = newAppliedForce0;
+ 				f1.appliedForce[threadIndex] = newAppliedForce1;
++				printf("J577 F %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x ZJ\n", __float_as_uint(float(normal.x)),__float_as_uint(float(elapsedTime)),__float_as_uint(float(minPen)),__float_as_uint(float(threadIndex)),__float_as_uint(float(batch.mConstraintBatchIndex)),__float_as_uint(float(i)),__float_as_uint(float(normalVel0)),__float_as_uint(float(normalVel1)),__float_as_uint(float(error0)),__float_as_uint(float(error1)),__float_as_uint(float(biasCoefficient)),__float_as_uint(float(velMultiplier0)),__float_as_uint(float(velMultiplier1)),__float_as_uint(float(targetVel0)),__float_as_uint(float(targetVel1)),__float_as_uint(float(appliedForce0)),__float_as_uint(float(appliedForce1)),__float_as_uint(float(totalImpulse0)),__float_as_uint(float(totalImpulse1)),__float_as_uint(float(maxFrictionImpulse)),__float_as_uint(float(maxDynFrictionImpulse)),__float_as_uint(float(ratio)),__float_as_uint(float(deltaF0)),__float_as_uint(float(deltaF1)),__float_as_uint(float(accumulatedNormalImpulse)),__float_as_uint(float(newAppliedForce0)),__float_as_uint(float(newAppliedForce1)),__float_as_uint(float(dynamicFrictionCof)));
+ 				broken = broken | clamp;
+ 
+ 				imp0.top -= normal0 * deltaF0;
+@@ -688,6 +692,7 @@
+ 		vel0.top = angVel0;
+ 		vel1.bottom = linVel1;
+ 		vel1.top = angVel1;
++		printf("J577 V %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x ZJ\n", __float_as_uint(float(normal.x)),__float_as_uint(float(elapsedTime)),__float_as_uint(float(minPen)),__float_as_uint(float(threadIndex)),__float_as_uint(float(batch.mConstraintBatchIndex)),__float_as_uint(float(linVel0.x)),__float_as_uint(float(linVel0.y)),__float_as_uint(float(linVel0.z)),__float_as_uint(float(angVel0.x)),__float_as_uint(float(angVel0.y)),__float_as_uint(float(angVel0.z)),__float_as_uint(float(linVel1.x)),__float_as_uint(float(linVel1.y)),__float_as_uint(float(linVel1.z)),__float_as_uint(float(angVel1.x)),__float_as_uint(float(angVel1.y)),__float_as_uint(float(angVel1.z)),__float_as_uint(float(imp0.top.x)),__float_as_uint(float(imp0.top.y)),__float_as_uint(float(imp0.top.z)),__float_as_uint(float(imp0.bottom.x)),__float_as_uint(float(imp0.bottom.y)),__float_as_uint(float(imp0.bottom.z)),__float_as_uint(float(imp1.top.x)),__float_as_uint(float(imp1.top.y)),__float_as_uint(float(imp1.top.z)),__float_as_uint(float(imp1.bottom.x)),__float_as_uint(float(imp1.bottom.y)),__float_as_uint(float(imp1.bottom.z)));
+ 
+ 		impulse0 = imp0.scale(invMass0_1_angDom0_1.x * ref0, invMass0_1_angDom0_1.z * ref0);
+ 		impulse1 = imp1.scale(invMass0_1_angDom0_1.y * ref1, invMass0_1_angDom0_1.w * ref1);
+--- a/physx/source/gpusolver/src/CUDA/artiConstraintPrep2.cu
++++ b/physx/source/gpusolver/src/CUDA/artiConstraintPrep2.cu
+@@ -827,6 +827,7 @@
+ 			solverContact->maxImpulse[threadIndex] = PxMin(maxImpulse, targetVel4_maxImpulseW.w);
+ 			solverContact->separation[threadIndex] = totalError;
+ 			solverContact->biasCoefficient[threadIndex] = scaledBias;
++			printf("J577 P %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x ZJ\n", __float_as_uint(float(normal.x)),__float_as_uint(float(normal.y)),__float_as_uint(float(normal.z)),__float_as_uint(float(j)),__float_as_uint(float(point.x)),__float_as_uint(float(point.y)),__float_as_uint(float(point.z)),__float_as_uint(float(separation)),__float_as_uint(float(restDistance)),__float_as_uint(float(totalError)),__float_as_uint(float(b0.penBiasClamp)),__float_as_uint(float(b1.penBiasClamp)),__float_as_uint(float(maxPenBias)),__float_as_uint(float(totalDt)),__float_as_uint(float(stepDt)),__float_as_uint(float(invDt)),__float_as_uint(float(biasCoefficient)),__float_as_uint(float(scaledBias)),__float_as_uint(float(slop)),__float_as_uint(float(vrel1)),__float_as_uint(float(vrel2)),__float_as_uint(float(vrel)),__float_as_uint(float(resp0)),__float_as_uint(float(resp1)),__float_as_uint(float(cfm)),__float_as_uint(float(targetVelocity)),__float_as_uint(float(restitution)),__float_as_uint(float(normalForce)),__float_as_uint(float(contactCount)),__float_as_uint(float(anchorCount)));
+ 
+ 			artiResponse->deltaRALin_x[threadIndex] = deltaV0.bottom.x;
+ 			artiResponse->deltaRALin_y[threadIndex] = deltaV0.bottom.y;
+--- a/physx/source/gpuarticulation/src/CUDA/internalConstraints2.cu
++++ b/physx/source/gpuarticulation/src/CUDA/internalConstraints2.cu
+@@ -1681,6 +1681,7 @@
+ 							implicitDriveDesc = thisDof.mConstraintData.getImplicitDriveDesc(threadIdx.x);
+ 
+ 						PxReal jointV = row1.innerProduct(childV) - row0.innerProduct(parentV);
++						const PxReal j577pre = jointV;
+ 
+ 						const PxReal jointDeltaP = row1.innerProduct(childDelta) - row0.innerProduct(parentDelta);
+ 
+@@ -1775,6 +1776,7 @@
+ 						}
+ 
+ 						const PxReal deltaF = frictionDeltaF + driveDeltaF + posLimitDeltaF + velLimitDeltaF;
++						printf("J577 J %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x ZJ\n", __float_as_uint(float(linkID)),__float_as_uint(float(dof)),__float_as_uint(float(isTGS)),__float_as_uint(float(isVelIter)),__float_as_uint(float(elapsedTime)),__float_as_uint(float(dt)),__float_as_uint(float(effectiveDt)),__float_as_uint(float(response)),__float_as_uint(float(recipResponse)),__float_as_uint(float(maxDriveForce)),__float_as_uint(float(maxJointVel)),__float_as_uint(float(j577pre)),__float_as_uint(float(jointV)),__float_as_uint(float(jointDeltaP)),__float_as_uint(float(appliedDriveImpulse)),__float_as_uint(float(driveDeltaF)),__float_as_uint(float(frictionDeltaF)),__float_as_uint(float(posLimitDeltaF)),__float_as_uint(float(velLimitDeltaF)),__float_as_uint(float(deltaF)),__float_as_uint(float(doFrictionDrivePosLimit)),__float_as_uint(float(doVelLimit)));
+ 
+ 						//if (deltaF != 0.f)
+ 						accumulateLinkImpulsesAndLinkVelocities
+@@ -1843,6 +1845,7 @@
+ 							const Cm::UnAlignedSpatialVector deltaVA = loadSpatialVector(thisDof.mConstraintData.mDeltaVA, threadIdx.x);
+ 							const Cm::UnAlignedSpatialVector deltaVB = loadSpatialVector(thisDof.mConstraintData.mDeltaVB, threadIdx.x);
+ 							PxReal jointV = row1.innerProduct(childV) - row0.innerProduct(parentV + deltaVParent);
++							const PxReal j577lim = jointV;
+ 
+ 							PxReal velLimitDeltaF = 0.0f;
+ 							if (PxAbs(jointV) > maxJointVel)
+@@ -1852,6 +1855,7 @@
+ 								jointV = newJointV;
+ 							}
+ 
++							printf("J577 L %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x ZJ\n", __float_as_uint(float(linkID)),__float_as_uint(float(dof)),__float_as_uint(float(isTGS)),__float_as_uint(float(isVelIter)),__float_as_uint(float(elapsedTime)),__float_as_uint(float(dt)),__float_as_uint(float(j577lim)),__float_as_uint(float(maxJointVel)),__float_as_uint(float(jointV)),__float_as_uint(float(recipResponse)),__float_as_uint(float(velLimitDeltaF)));
+ 							accumulateLinkImpulsesAndLinkVelocities
+ 								(velLimitDeltaF,
+ 								 deltaVA, deltaVB,
+@@ -2603,6 +2607,7 @@
+ 				jointImpDofA, jointImpDofB);
+ 			jointImpulseA[dofA] = jointImpDofA;
+ 			jointImpulseB[dofB] = jointImpDofB;
++			printf("J577 M %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x %08x ZJ\n", __float_as_uint(float(linkA)),__float_as_uint(float(linkB)),__float_as_uint(float(isTGS)),__float_as_uint(float(isVelocityIteration)),__float_as_uint(float(dt)),__float_as_uint(float(recipDt)),__float_as_uint(float(qA)),__float_as_uint(float(qB)),__float_as_uint(float(qADot)),__float_as_uint(float(qBDot)),__float_as_uint(float(gearRatio)),__float_as_uint(float(offset)),__float_as_uint(float(naturalFrequency)),__float_as_uint(float(dampingRatio)),__float_as_uint(float(mimicJointRecipEffectiveInertia)),__float_as_uint(float(biasCoefficient)),__float_as_uint(float(jointImpDofA)),__float_as_uint(float(jointImpDofB)));
+ 		}
+ 
+ 		PxVec3 zero(0,0,0);

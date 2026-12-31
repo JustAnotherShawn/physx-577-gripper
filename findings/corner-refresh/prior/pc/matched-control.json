@@ -1,0 +1,11 @@
+{
+  "variant": "control",
+  "files_compared": 2171,
+  "changed_from_archive": [
+    "physx/source/compiler/cmakegpu/CMakeLists.txt"
+  ],
+  "cudaGJKEPA.cu": "efe48e450a0a98f1bcd034c7815d800dbfcab7ab5b63f9c9b96213a133dcfded",
+  "PhysXGpu.dll": "f37d026a34006c33c2f8e4849fb69de01be1d1362cefb90295372f30b8ed56da",
+  "staged_Plugins_PhysXGpu_64.dll": "f37d026a34006c33c2f8e4849fb69de01be1d1362cefb90295372f30b8ed56da",
+  "library_bytes": 35885568
+}

@@ -1,0 +1,13 @@
+core,gpu,tilt,same_as_ref,first_diff,new_record,reference_record,signs,training,holdout,anchors
+stock,0,0,1,,,,00=-1,30,10,556
+stock,0,1,1,,,,00=-1,30,10,570
+stock,0,2,1,,,,00=-1,30,10,570
+stock,1,0,1,,,,00=-1,30,10,560
+stock,1,1,1,,,,00=-1,30,10,562
+stock,1,2,1,,,,00=-1,30,10,562
+syncpose,0,0,1,,,,00=-1,30,10,556
+syncpose,0,1,1,,,,00=-1,30,10,570
+syncpose,0,2,1,,,,00=-1,30,10,570
+syncpose,1,0,1,,,,00=-1,30,10,560
+syncpose,1,1,1,,,,00=-1,30,10,562
+syncpose,1,2,1,,,,00=-1,30,10,562

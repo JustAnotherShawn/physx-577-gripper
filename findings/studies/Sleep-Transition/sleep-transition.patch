@@ -1,0 +1,46 @@
+--- a/physx/source/simulationcontroller/src/ScPipeline.cpp
++++ b/physx/source/simulationcontroller/src/ScPipeline.cpp
+@@ -2646,13 +2646,12 @@
+ 			{
+ 				PxsRigidBody* rigid = getRigidBodyFromIG(islandSim, deactivatingIndices[i]);
+ 				BodySim* bodySim = reinterpret_cast<BodySim*>(reinterpret_cast<PxU8*>(rigid) - rigidBodyOffset);
+-				//we need to set the rigid body back to the previous pose for the deactivated objects. This emulates the previous behavior where island gen ran before the solver, ensuring
+-				//that bodies that should be deactivated this frame never reach the solver. We now run the solver in parallel with island gen, so objects that should be deactivated this frame
+-				//still reach the solver and are integrated. However, on the frame when they should be deactivated, we roll back to their state at the beginning of the frame to ensure that the
+-				//user perceives the same behavior as before.
+-
+-				//if(!islandSim.getNode(bodySim->getNodeIndex()).isActive())
+-				rigid->setPose(rigid->getLastCCDTransform());
++				// Articulations keep their solved link and joint positions when they sleep.
++				// Keep rigid bodies in the same island at that time, including those
++				// connected through another body. Preserve legacy rollback elsewhere.
++				const IG::Island& island = islandSim.getIsland(deactivatingIndices[i]);
++				if (island.mNodeCount[IG::Node::eARTICULATION_TYPE] == 0)
++					rigid->setPose(rigid->getLastCCDTransform());
+ 
+ 				// PT: we are not inside a task here so we can run the non-thread-safe version, but we still need atomics for the bitmap update, as there are other parts running in parallel
+ 				// that also update the same bitmap.
+@@ -2703,6 +2702,11 @@
+ 		ArticulationSim* artic = getArticulationSim(islandSim, deactivatingArticIndices[i]);
+ 
+ 		artic->putToSleep();
++
++		// The CPU cache update for active articulations skips this sleeping group.
++		// Publish its integrated link transforms for the next contact query.
++		if (!isUsingGpuDynamics())
++			artic->updateCached(params, &mAABBManager->getChangedAABBMgActorHandleMap(), true, true);
+ 	}
+ 
+ 	//PxU32 previousNumClothToDeactivate = mNumDeactivatingNodes[IG::Node::eDEFORMABLE_SURFACE_TYPE];
+--- a/physx/source/simulationcontroller/src/ScArticulationSim.cpp
++++ b/physx/source/simulationcontroller/src/ScArticulationSim.cpp
+@@ -379,7 +379,8 @@
+ 		}
+ 	}
+ 	
+-	mScene.getSimulationController()->updateArticulation(this, mIslandNodeIndex);
++	// Send the cleared joint velocities to the GPU before this articulation wakes.
++	setArticulationDirty(Dy::ArticulationDirtyFlag::eDIRTY_VELOCITIES);
+ }
+ 
+ void Sc::ArticulationSim::sleepCheck(PxReal dt, PxMutex& articulationSleepLock)

@@ -1,0 +1,597 @@
+﻿id,area,step,direction,field,guide_link
+live,Diagnostics,Check the active prediction mechanisms,reads,Scene flags · solver type,../PhysX-577-Prediction-Guide.html#map/live
+live,Diagnostics,Check the active prediction mechanisms,reads,Body flags · both links and plate,../PhysX-577-Prediction-Guide.html#map/live
+live,Diagnostics,Check the active prediction mechanisms,reads,Body and articulation iteration counts,../PhysX-577-Prediction-Guide.html#map/live
+live,Diagnostics,Check the active prediction mechanisms,reads,Shape contact and rest offsets,../PhysX-577-Prediction-Guide.html#map/live
+live,Diagnostics,Check the active prediction mechanisms,writes,Effective contact envelope,../PhysX-577-Prediction-Guide.html#map/live
+live,Diagnostics,Check the active prediction mechanisms,writes,Applicable engine paths,../PhysX-577-Prediction-Guide.html#map/live
+live,Diagnostics,Check the active prediction mechanisms,writes,Quantities to trace at the row,../PhysX-577-Prediction-Guide.html#map/live
+bounds-evidence,Bounds,Identify what the engine can predict in this scene,reads,Scene and body descriptors,../PhysX-577-Prediction-Guide.html#map/bounds-evidence
+bounds-evidence,Bounds,Identify what the engine can predict in this scene,reads,Runtime scene and body flags,../PhysX-577-Prediction-Guide.html#map/bounds-evidence
+bounds-evidence,Bounds,Identify what the engine can predict in this scene,reads,Shape contact and rest offsets,../PhysX-577-Prediction-Guide.html#map/bounds-evidence
+bounds-evidence,Bounds,Identify what the engine can predict in this scene,writes,Active broad-phase and dynamics paths,../PhysX-577-Prediction-Guide.html#map/bounds-evidence
+bounds-evidence,Bounds,Identify what the engine can predict in this scene,writes,Evidence for or against a swept pass,../PhysX-577-Prediction-Guide.html#map/bounds-evidence
+bounds-evidence,Bounds,Identify what the engine can predict in this scene,writes,Eligibility for motion-dependent margins,../PhysX-577-Prediction-Guide.html#map/bounds-evidence
+bounds-offset,Bounds,Set the base detection distance for each shape,reads,Authored offsets or defaults,../PhysX-577-Prediction-Guide.html#map/bounds-offset
+bounds-offset,Bounds,Set the base detection distance for each shape,reads,Scene step rate and gravity magnitude,../PhysX-577-Prediction-Guide.html#map/bounds-offset
+bounds-offset,Bounds,Set the base detection distance for each shape,reads,Smallest full dimension of the local bounds,../PhysX-577-Prediction-Guide.html#map/bounds-offset
+bounds-offset,Bounds,Set the base detection distance for each shape,writes,Shape contact offset,../PhysX-577-Prediction-Guide.html#map/bounds-offset
+bounds-offset,Bounds,Set the base detection distance for each shape,writes,Shape rest offset,../PhysX-577-Prediction-Guide.html#map/bounds-offset
+bounds-offset,Bounds,Set the base detection distance for each shape,writes,Initial per-element contact distance,../PhysX-577-Prediction-Guide.html#map/bounds-offset
+bounds-dispatch,Bounds,Select the broad phase independently of the solver,reads,Requested broad-phase type,../PhysX-577-Prediction-Guide.html#map/bounds-dispatch
+bounds-dispatch,Bounds,Select the broad phase independently of the solver,reads,GPU dynamics flag,../PhysX-577-Prediction-Guide.html#map/bounds-dispatch
+bounds-dispatch,Bounds,Select the broad phase independently of the solver,reads,CUDA context availability and build support,../PhysX-577-Prediction-Guide.html#map/bounds-dispatch
+bounds-dispatch,Bounds,Select the broad phase independently of the solver,writes,GPU or host broad-phase object,../PhysX-577-Prediction-Guide.html#map/bounds-dispatch
+bounds-dispatch,Bounds,Select the broad phase independently of the solver,writes,First-pass and update task dependencies,../PhysX-577-Prediction-Guide.html#map/bounds-dispatch
+bounds-host,Bounds,Refresh the host shape pose and its uninflated bounds,reads,Actor and shape transforms,../PhysX-577-Prediction-Guide.html#map/bounds-host
+bounds-host,Bounds,Refresh the host shape pose and its uninflated bounds,reads,Dirty shapes and geometry,../PhysX-577-Prediction-Guide.html#map/bounds-host
+bounds-host,Bounds,Refresh the host shape pose and its uninflated bounds,reads,Element IDs and shape flags,../PhysX-577-Prediction-Guide.html#map/bounds-host
+bounds-host,Bounds,Refresh the host shape pose and its uninflated bounds,writes,Transform cache,../PhysX-577-Prediction-Guide.html#map/bounds-host
+bounds-host,Bounds,Refresh the host shape pose and its uninflated bounds,writes,Uninflated world bounds,../PhysX-577-Prediction-Guide.html#map/bounds-host
+bounds-host,Bounds,Refresh the host shape pose and its uninflated bounds,writes,Changed-handle and transfer state,../PhysX-577-Prediction-Guide.html#map/bounds-host
+bounds-gpu,Bounds,Compute GPU world bounds from the current shape pose,reads,Body-to-world and body-to-actor transforms,../PhysX-577-Prediction-Guide.html#map/bounds-gpu
+bounds-gpu,Bounds,Compute GPU world bounds from the current shape pose,reads,Local shape pose and mesh scale,../PhysX-577-Prediction-Guide.html#map/bounds-gpu
+bounds-gpu,Bounds,Compute GPU world bounds from the current shape pose,reads,Cooked vertices or local bounds,../PhysX-577-Prediction-Guide.html#map/bounds-gpu
+bounds-gpu,Bounds,Compute GPU world bounds from the current shape pose,writes,Device transform cache,../PhysX-577-Prediction-Guide.html#map/bounds-gpu
+bounds-gpu,Bounds,Compute GPU world bounds from the current shape pose,writes,Per-shape lower and upper coordinates,../PhysX-577-Prediction-Guide.html#map/bounds-gpu
+bounds-gpu,Bounds,Compute GPU world bounds from the current shape pose,writes,Updated element flags,../PhysX-577-Prediction-Guide.html#map/bounds-gpu
+bounds-sap,Bounds,Expand the intervals used to find overlapping pairs,reads,World minimum and maximum on each axis,../PhysX-577-Prediction-Guide.html#map/bounds-sap
+bounds-sap,Bounds,Expand the intervals used to find overlapping pairs,reads,Per-element distance and group,../PhysX-577-Prediction-Guide.html#map/bounds-sap
+bounds-sap,Bounds,Expand the intervals used to find overlapping pairs,reads,"Created, updated and removed handles",../PhysX-577-Prediction-Guide.html#map/bounds-sap
+bounds-sap,Bounds,Expand the intervals used to find overlapping pairs,writes,Encoded endpoints,../PhysX-577-Prediction-Guide.html#map/bounds-sap
+bounds-sap,Bounds,Expand the intervals used to find overlapping pairs,writes,Current and previous overlap state,../PhysX-577-Prediction-Guide.html#map/bounds-sap
+bounds-sap,Bounds,Expand the intervals used to find overlapping pairs,writes,Found and lost pairs,../PhysX-577-Prediction-Guide.html#map/bounds-sap
+bounds-pair,Bounds,Pass the distance budget to contact generation,reads,Contact manager and transform-cache indices,../PhysX-577-Prediction-Guide.html#map/bounds-pair
+bounds-pair,Bounds,Pass the distance budget to contact generation,reads,Shape distance array,../PhysX-577-Prediction-Guide.html#map/bounds-pair
+bounds-pair,Bounds,Pass the distance budget to contact generation,reads,Cached manifold and geometry type,../PhysX-577-Prediction-Guide.html#map/bounds-pair
+bounds-pair,Bounds,Pass the distance budget to contact generation,writes,Pair contact distance,../PhysX-577-Prediction-Guide.html#map/bounds-pair
+bounds-pair,Bounds,Pass the distance budget to contact generation,writes,Candidate retention decisions,../PhysX-577-Prediction-Guide.html#map/bounds-pair
+bounds-pair,Bounds,Pass the distance budget to contact generation,writes,Inputs to a fresh convex search,../PhysX-577-Prediction-Guide.html#map/bounds-pair
+ccd-flags,CCD,Distinguish speculative margins from swept CCD,reads,Scene and body flags,../PhysX-577-Prediction-Guide.html#map/ccd-flags
+ccd-flags,CCD,Distinguish speculative margins from swept CCD,reads,Pair filter result,../PhysX-577-Prediction-Guide.html#map/ccd-flags
+ccd-flags,CCD,Distinguish speculative margins from swept CCD,reads,Activation and articulation membership,../PhysX-577-Prediction-Guide.html#map/ccd-flags
+ccd-flags,CCD,Distinguish speculative margins from swept CCD,writes,Speculative CCD maps,../PhysX-577-Prediction-Guide.html#map/ccd-flags
+ccd-flags,CCD,Distinguish speculative margins from swept CCD,writes,Internal GPU flag,../PhysX-577-Prediction-Guide.html#map/ccd-flags
+ccd-flags,CCD,Distinguish speculative margins from swept CCD,writes,Sweep eligibility on the contact manager,../PhysX-577-Prediction-Guide.html#map/ccd-flags
+ccd-rigid,CCD,Estimate a conservative motion allowance per shape,reads,Frame duration H,../PhysX-577-Prediction-Guide.html#map/ccd-rigid
+ccd-rigid,CCD,Estimate a conservative motion allowance per shape,reads,Linear velocity v and angular velocity ω,../PhysX-577-Prediction-Guide.html#map/ccd-rigid
+ccd-rigid,CCD,Estimate a conservative motion allowance per shape,reads,Current world bounds and base contact offset,../PhysX-577-Prediction-Guide.html#map/ccd-rigid
+ccd-rigid,CCD,Estimate a conservative motion allowance per shape,writes,Per-element contact distance,../PhysX-577-Prediction-Guide.html#map/ccd-rigid
+ccd-rigid,CCD,Estimate a conservative motion allowance per shape,writes,Changed simulation-shape handles,../PhysX-577-Prediction-Guide.html#map/ccd-rigid
+ccd-articulation,CCD,Evaluate moving links separately from their root,reads,Articulation island node,../PhysX-577-Prediction-Guide.html#map/ccd-articulation
+ccd-articulation,CCD,Evaluate moving links separately from their root,reads,"Link flags, velocities and individual shape bounds",../PhysX-577-Prediction-Guide.html#map/ccd-articulation
+ccd-articulation,CCD,Evaluate moving links separately from their root,reads,Task continuation,../PhysX-577-Prediction-Guide.html#map/ccd-articulation
+ccd-articulation,CCD,Evaluate moving links separately from their root,writes,Per-link distance entries,../PhysX-577-Prediction-Guide.html#map/ccd-articulation
+ccd-articulation,CCD,Evaluate moving links separately from their root,writes,Scene contact-distance dirty state,../PhysX-577-Prediction-Guide.html#map/ccd-articulation
+ccd-transfer,CCD,Follow an updated distance into both GPU consumers,reads,mHasContactDistanceChanged,../PhysX-577-Prediction-Guide.html#map/ccd-transfer
+ccd-transfer,CCD,Follow an updated distance into both GPU consumers,reads,World bounds and shape count,../PhysX-577-Prediction-Guide.html#map/ccd-transfer
+ccd-transfer,CCD,Follow an updated distance into both GPU consumers,reads,Transform-cache size,../PhysX-577-Prediction-Guide.html#map/ccd-transfer
+ccd-transfer,CCD,Follow an updated distance into both GPU consumers,writes,Broad-phase device distances,../PhysX-577-Prediction-Guide.html#map/ccd-transfer
+ccd-transfer,CCD,Follow an updated distance into both GPU consumers,writes,Narrow-phase device distances,../PhysX-577-Prediction-Guide.html#map/ccd-transfer
+ccd-transfer,CCD,Follow an updated distance into both GPU consumers,writes,Contact-manager update state,../PhysX-577-Prediction-Guide.html#map/ccd-transfer
+ccd-sweep,CCD,Gate a second broad phase on actual displacement,reads,Scene CCD bit and eligible body list,../PhysX-577-Prediction-Guide.html#map/ccd-sweep
+ccd-sweep,CCD,Gate a second broad phase on actual displacement,reads,Previous and current shape origins,../PhysX-577-Prediction-Guide.html#map/ccd-sweep
+ccd-sweep,CCD,Gate a second broad phase on actual displacement,reads,Shape-specific fast-motion threshold,../PhysX-577-Prediction-Guide.html#map/ccd-sweep
+ccd-sweep,CCD,Gate a second broad phase on actual displacement,writes,Fast-moving body marker,../PhysX-577-Prediction-Guide.html#map/ccd-sweep
+ccd-sweep,CCD,Gate a second broad phase on actual displacement,writes,Start/end union bounds for fast shapes,../PhysX-577-Prediction-Guide.html#map/ccd-sweep
+ccd-sweep,CCD,Gate a second broad phase on actual displacement,writes,Candidate CCD passes,../PhysX-577-Prediction-Guide.html#map/ccd-sweep
+ccd-toi,CCD,Estimate which candidate could hit first,reads,Active CCD contact managers,../PhysX-577-Prediction-Guide.html#map/ccd-toi
+ccd-toi,CCD,Estimate which candidate could hit first,reads,Relative translation over the pass,../PhysX-577-Prediction-Guide.html#map/ccd-toi
+ccd-toi,CCD,Estimate which candidate could hit first,reads,"Shape thresholds, scene threshold and rest distance",../PhysX-577-Prediction-Guide.html#map/ccd-toi
+ccd-toi,CCD,Estimate which candidate could hit first,writes,CCD pair records,../PhysX-577-Prediction-Guide.html#map/ccd-toi
+ccd-toi,CCD,Estimate which candidate could hit first,writes,Estimated time fraction or no-hit sentinel,../PhysX-577-Prediction-Guide.html#map/ccd-toi
+ccd-toi,CCD,Estimate which candidate could hit first,writes,Ordering for precise tests,../PhysX-577-Prediction-Guide.html#map/ccd-toi
+ccd-refine,CCD,Refine the candidate with a convex shape sweep,reads,Previous and current shape transforms,../PhysX-577-Prediction-Guide.html#map/ccd-refine
+ccd-refine,CCD,Refine the candidate with a convex shape sweep,reads,Ordered geometry types,../PhysX-577-Prediction-Guide.html#map/ccd-refine
+ccd-refine,CCD,Refine the candidate with a convex shape sweep,reads,Nonnegative rest distance,../PhysX-577-Prediction-Guide.html#map/ccd-refine
+ccd-refine,CCD,Refine the candidate with a convex shape sweep,writes,"Hit fraction, normal and point",../PhysX-577-Prediction-Guide.html#map/ccd-refine
+ccd-refine,CCD,Refine the candidate with a convex shape sweep,writes,Penetration and possible post-step advance,../PhysX-577-Prediction-Guide.html#map/ccd-refine
+ccd-passes,CCD,Apply a sweep response and decide whether to search again,reads,Earliest refined pair,../PhysX-577-Prediction-Guide.html#map/ccd-passes
+ccd-passes,CCD,Apply a sweep response and decide whether to search again,reads,"Response flags, material properties and impulse cap",../PhysX-577-Prediction-Guide.html#map/ccd-passes
+ccd-passes,CCD,Apply a sweep response and decide whether to search again,reads,Pass budget and time remaining,../PhysX-577-Prediction-Guide.html#map/ccd-passes
+ccd-passes,CCD,Apply a sweep response and decide whether to search again,writes,Advanced poses and velocity changes,../PhysX-577-Prediction-Guide.html#map/ccd-passes
+ccd-passes,CCD,Apply a sweep response and decide whether to search again,writes,Updated CCD pairs and event state,../PhysX-577-Prediction-Guide.html#map/ccd-passes
+ccd-passes,CCD,Apply a sweep response and decide whether to search again,writes,Body changes returned to the GPU controller,../PhysX-577-Prediction-Guide.html#map/ccd-passes
+np-dispatch,Contact input,Route the actual geometry pair,reads,PxcNpWorkUnit::mFlags,../PhysX-577-Prediction-Guide.html#map/np-dispatch
+np-dispatch,Contact input,Route the actual geometry pair,reads,PxsShapeCore::mGeometry,../PhysX-577-Prediction-Guide.html#map/np-dispatch
+np-dispatch,Contact input,Route the actual geometry pair,reads,PxConvexMeshGeometryLL::gpuCompatible,../PhysX-577-Prediction-Guide.html#map/np-dispatch
+np-dispatch,Contact input,Route the actual geometry pair,reads,mContext.getPCM(),../PhysX-577-Prediction-Guide.html#map/np-dispatch
+np-dispatch,Contact input,Route the actual geometry pair,writes,GPU_BUCKET_ID,../PhysX-577-Prediction-Guide.html#map/np-dispatch
+np-dispatch,Contact input,Route the actual geometry pair,writes,mGpuContactManagerBitMap,../PhysX-577-Prediction-Guide.html#map/np-dispatch
+np-dispatch,Contact input,Route the actual geometry pair,writes,mNbPairCount,../PhysX-577-Prediction-Guide.html#map/np-dispatch
+np-manager,Contact input,Bind a pair to its contact manager and output slot,reads,PxsContactManager,../PhysX-577-Prediction-Guide.html#map/np-manager
+np-manager,Contact input,Bind a pair to its contact manager and output slot,reads,workUnit.mTransformCache0 / mTransformCache1,../PhysX-577-Prediction-Guide.html#map/np-manager
+np-manager,Contact input,Bind a pair to its contact manager and output slot,reads,touching,../PhysX-577-Prediction-Guide.html#map/np-manager
+np-manager,Contact input,Bind a pair to its contact manager and output slot,reads,patchCount,../PhysX-577-Prediction-Guide.html#map/np-manager
+np-manager,Contact input,Bind a pair to its contact manager and output slot,writes,PxgContactManagerInput,../PhysX-577-Prediction-Guide.html#map/np-manager
+np-manager,Contact input,Bind a pair to its contact manager and output slot,writes,PxsContactManagerOutput,../PhysX-577-Prediction-Guide.html#map/np-manager
+np-manager,Contact input,Bind a pair to its contact manager and output slot,writes,workUnit.mNpIndex,../PhysX-577-Prediction-Guide.html#map/np-manager
+np-manager,Contact input,Bind a pair to its contact manager and output slot,writes,mRestDistances,../PhysX-577-Prediction-Guide.html#map/np-manager
+np-manager,Contact input,Bind a pair to its contact manager and output slot,writes,mTorsionalProperties,../PhysX-577-Prediction-Guide.html#map/np-manager
+np-layout,Contact input,Read the cooked hull and simulation distances,reads,ConvexHullData,../PhysX-577-Prediction-Guide.html#map/np-layout
+np-layout,Contact input,Read the cooked hull and simulation distances,reads,PxgShape::hullOrMeshPtr,../PhysX-577-Prediction-Guide.html#map/np-layout
+np-layout,Contact input,Read the cooked hull and simulation distances,reads,shape.scale,../PhysX-577-Prediction-Guide.html#map/np-layout
+np-layout,Contact input,Read the cooked hull and simulation distances,reads,contactDistances,../PhysX-577-Prediction-Guide.html#map/np-layout
+np-layout,Contact input,Read the cooked hull and simulation distances,writes,Packed hull buffer,../PhysX-577-Prediction-Guide.html#map/np-layout
+np-layout,Contact input,Read the cooked hull and simulation distances,writes,mGpuContactDistance,../PhysX-577-Prediction-Guide.html#map/np-layout
+np-layout,Contact input,Read the cooked hull and simulation distances,writes,polygon descriptors,../PhysX-577-Prediction-Guide.html#map/np-layout
+np-layout,Contact input,Read the cooked hull and simulation distances,writes,polygon vertex indices,../PhysX-577-Prediction-Guide.html#map/np-layout
+np-box,Contact input,Separate native boxes and build their contact set,reads,Two eBOX shapes,../PhysX-577-Prediction-Guide.html#map/np-box
+np-box,Contact input,Separate native boxes and build their contact set,reads,shape.scale.scale,../PhysX-577-Prediction-Guide.html#map/np-box
+np-box,Contact input,Separate native boxes and build their contact set,reads,transformCache,../PhysX-577-Prediction-Guide.html#map/np-box
+np-box,Contact input,Separate native boxes and build their contact set,reads,contactDistance,../PhysX-577-Prediction-Guide.html#map/np-box
+np-box,Contact input,Separate native boxes and build their contact set,writes,World contact points,../PhysX-577-Prediction-Guide.html#map/np-box
+np-box,Contact input,Separate native boxes and build their contact set,writes,normal,../PhysX-577-Prediction-Guide.html#map/np-box
+np-box,Contact input,Separate native boxes and build their contact set,writes,contact and force pointers,../PhysX-577-Prediction-Guide.html#map/np-box
+np-box,Contact input,Separate native boxes and build their contact set,writes,patch and change flags,../PhysX-577-Prediction-Guide.html#map/np-box
+np-plane,Contact input,Recognise the plane–convex branch,reads,planeCacheRef,../PhysX-577-Prediction-Guide.html#map/np-plane
+np-plane,Contact input,Recognise the plane–convex branch,reads,convexCacheRef,../PhysX-577-Prediction-Guide.html#map/np-plane
+np-plane,Contact input,Recognise the plane–convex branch,reads,planeTransform,../PhysX-577-Prediction-Guide.html#map/np-plane
+np-plane,Contact input,Recognise the plane–convex branch,reads,convexTransform,../PhysX-577-Prediction-Guide.html#map/np-plane
+np-plane,Contact input,Recognise the plane–convex branch,reads,contactManifolds,../PhysX-577-Prediction-Guide.html#map/np-plane
+np-plane,Contact input,Recognise the plane–convex branch,writes,plane-space signed distances,../PhysX-577-Prediction-Guide.html#map/np-plane
+np-plane,Contact input,Recognise the plane–convex branch,writes,refreshed or rebuilt manifold,../PhysX-577-Prediction-Guide.html#map/np-plane
+np-plane,Contact input,Recognise the plane–convex branch,writes,plane patch,../PhysX-577-Prediction-Guide.html#map/np-plane
+np-launch,Contact input,"Schedule refresh, conditional search and output",reads,mCpuContactManagerMapping.size(),../PhysX-577-Prediction-Guide.html#map/np-launch
+np-launch,Contact input,"Schedule refresh, conditional search and output",reads,mGpuShapesBuffer,../PhysX-577-Prediction-Guide.html#map/np-launch
+np-launch,Contact input,"Schedule refresh, conditional search and output",reads,mGpuTransformCache,../PhysX-577-Prediction-Guide.html#map/np-launch
+np-launch,Contact input,"Schedule refresh, conditional search and output",reads,mPersistentContactManifolds,../PhysX-577-Prediction-Guide.html#map/np-launch
+np-launch,Contact input,"Schedule refresh, conditional search and output",reads,mTempRunsumArray,../PhysX-577-Prediction-Guide.html#map/np-launch
+np-launch,Contact input,"Schedule refresh, conditional search and output",writes,tempKeepPairArray,../PhysX-577-Prediction-Guide.html#map/np-launch
+np-launch,Contact input,"Schedule refresh, conditional search and output",writes,mContactManagerOutputData,../PhysX-577-Prediction-Guide.html#map/np-launch
+np-launch,Contact input,"Schedule refresh, conditional search and output",writes,touch and patch change arrays,../PhysX-577-Prediction-Guide.html#map/np-launch
+np-pcm,Contact input,Initialise the persistent contact manifold,reads,emptyManifold,../PhysX-577-Prediction-Guide.html#map/np-pcm
+np-pcm,Contact input,Initialise the persistent contact manifold,reads,nbNewManagers,../PhysX-577-Prediction-Guide.html#map/np-pcm
+np-pcm,Contact input,Initialise the persistent contact manifold,reads,sizeof(PxgPersistentContactManifold),../PhysX-577-Prediction-Guide.html#map/np-pcm
+np-pcm,Contact input,Initialise the persistent contact manifold,writes,mLocalNormal_PenW[4],../PhysX-577-Prediction-Guide.html#map/np-pcm
+np-pcm,Contact input,Initialise the persistent contact manifold,writes,mLocalContactA[4],../PhysX-577-Prediction-Guide.html#map/np-pcm
+np-pcm,Contact input,Initialise the persistent contact manifold,writes,mLocalContactB[4],../PhysX-577-Prediction-Guide.html#map/np-pcm
+np-pcm,Contact input,Initialise the persistent contact manifold,writes,mRelativePos,../PhysX-577-Prediction-Guide.html#map/np-pcm
+np-pcm,Contact input,Initialise the persistent contact manifold,writes,mQuatA / mQuatB,../PhysX-577-Prediction-Guide.html#map/np-pcm
+np-pcm,Contact input,Initialise the persistent contact manifold,writes,mNbContacts / mNbWarmStartPoints,../PhysX-577-Prediction-Guide.html#map/np-pcm
+np-refresh,Contact input,Refresh each anchor in the second shape’s frame,reads,transformCacheRef0 / transformCacheRef1,../PhysX-577-Prediction-Guide.html#map/np-refresh
+np-refresh,Contact input,Refresh each anchor in the second shape’s frame,reads,mLocalContactA / mLocalContactB,../PhysX-577-Prediction-Guide.html#map/np-refresh
+np-refresh,Contact input,Refresh each anchor in the second shape’s frame,reads,mLocalNormal_PenW,../PhysX-577-Prediction-Guide.html#map/np-refresh
+np-refresh,Contact input,Refresh each anchor in the second shape’s frame,reads,mNbContacts,../PhysX-577-Prediction-Guide.html#map/np-refresh
+np-refresh,Contact input,Refresh each anchor in the second shape’s frame,reads,scaled internal extents,../PhysX-577-Prediction-Guide.html#map/np-refresh
+np-refresh,Contact input,Refresh each anchor in the second shape’s frame,writes,compacted anchors,../PhysX-577-Prediction-Guide.html#map/np-refresh
+np-refresh,Contact input,Refresh each anchor in the second shape’s frame,writes,updated normal.w,../PhysX-577-Prediction-Guide.html#map/np-refresh
+np-refresh,Contact input,Refresh each anchor in the second shape’s frame,writes,newNbContacts,../PhysX-577-Prediction-Guide.html#map/np-refresh
+np-refresh,Contact input,Refresh each anchor in the second shape’s frame,writes,bRunNarrowphase,../PhysX-577-Prediction-Guide.html#map/np-refresh
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,reads,newNbContacts,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,reads,initialNbContacts,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,reads,minMargin,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,reads,mRelativePos,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,reads,mQuatA / mQuatB,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,reads,radiusA / radiusB,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,writes,thresholdP,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,writes,thresholdQ,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,writes,tempKeepPairArray,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,writes,packed mNbContacts,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-invalidate,Contact input,Decide whether relative motion warrants a new search,writes,updated search reference pose,../PhysX-577-Prediction-Guide.html#map/np-invalidate
+np-scratch,Contact input,Assemble the convex search in B space,reads,shapeRef0 / shapeRef1,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,reads,PxgShape::scale,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,reads,hullOrMeshPtr,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,reads,transformCache,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,reads,contactDistance[],../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,reads,packed mNbContacts,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,writes,CollideScratch::vA / vB,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,writes,inSphereRadius0 / inSphereRadius1,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,writes,contactDistance,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,writes,replaceBreakingThreshold,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-scratch,Contact input,Assemble the convex search in B space,writes,initialNbContacts,../PhysX-577-Prediction-Guide.html#map/np-scratch
+np-simplex,Contact input,Choose the GJK seed and search direction,reads,mNbWarmStartPoints,../PhysX-577-Prediction-Guide.html#map/np-simplex
+np-simplex,Contact input,Choose the GJK seed and search direction,reads,mWarmStartA / mWarmStartB,../PhysX-577-Prediction-Guide.html#map/np-simplex
+np-simplex,Contact input,Choose the GJK seed and search direction,reads,vA / vB,../PhysX-577-Prediction-Guide.html#map/np-simplex
+np-simplex,Contact input,Choose the GJK seed and search direction,reads,aToB.p,../PhysX-577-Prediction-Guide.html#map/np-simplex
+np-simplex,Contact input,Choose the GJK seed and search direction,writes,GjkCachedData::vertices,../PhysX-577-Prediction-Guide.html#map/np-simplex
+np-simplex,Contact input,Choose the GJK seed and search direction,writes,GjkCachedData::size,../PhysX-577-Prediction-Guide.html#map/np-simplex
+np-simplex,Contact input,Choose the GJK seed and search direction,writes,initialDir,../PhysX-577-Prediction-Guide.html#map/np-simplex
+np-simplex,Contact input,Choose the GJK seed and search direction,writes,cacheMask,../PhysX-577-Prediction-Guide.html#map/np-simplex
+np-gjk,Contact input,Bound separation and construct a witness pair,reads,vA / vB,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-gjk,Contact input,Bound separation and construct a witness pair,reads,initialDir,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-gjk,Contact input,Bound separation and construct a witness pair,reads,minSep,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-gjk,Contact input,Bound separation and construct a witness pair,reads,convergenceRatio,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-gjk,Contact input,Bound separation and construct a witness pair,reads,cached simplex,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-gjk,Contact input,Bound separation and construct a witness pair,writes,GjkResult,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-gjk,Contact input,Bound separation and construct a witness pair,writes,lowerBound / upperBound,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-gjk,Contact input,Bound separation and construct a witness pair,writes,direction,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-gjk,Contact input,Bound separation and construct a witness pair,writes,closestPointDir,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-gjk,Contact input,Bound separation and construct a witness pair,writes,closestPointA / closestPointB,../PhysX-577-Prediction-Guide.html#map/np-gjk
+np-epa,Contact input,Resolve overlap and inconsistent directions with EPA,reads,GjkResult,../PhysX-577-Prediction-Guide.html#map/np-epa
+np-epa,Contact input,Resolve overlap and inconsistent directions with EPA,reads,gjkOutput.direction / closestPointDir,../PhysX-577-Prediction-Guide.html#map/np-epa
+np-epa,Contact input,Resolve overlap and inconsistent directions with EPA,reads,GjkCachedData,../PhysX-577-Prediction-Guide.html#map/np-epa
+np-epa,Contact input,Resolve overlap and inconsistent directions with EPA,reads,inSphereRadius0 / inSphereRadius1,../PhysX-577-Prediction-Guide.html#map/np-epa
+np-epa,Contact input,Resolve overlap and inconsistent directions with EPA,writes,bestDir,../PhysX-577-Prediction-Guide.html#map/np-epa
+np-epa,Contact input,Resolve overlap and inconsistent directions with EPA,writes,bestVerts,../PhysX-577-Prediction-Guide.html#map/np-epa
+np-epa,Contact input,Resolve overlap and inconsistent directions with EPA,writes,gjkOutput.degenerate,../PhysX-577-Prediction-Guide.html#map/np-epa
+np-epa,Contact input,Resolve overlap and inconsistent directions with EPA,writes,updated witnesses and bounds,../PhysX-577-Prediction-Guide.html#map/np-epa
+np-seed,Contact input,Insert the direct witness before clipping,reads,closestPointA / closestPointB,../PhysX-577-Prediction-Guide.html#map/np-seed
+np-seed,Contact input,Insert the direct witness before clipping,reads,gjkOutput.direction,../PhysX-577-Prediction-Guide.html#map/np-seed
+np-seed,Contact input,Insert the direct witness before clipping,reads,replaceBreakingThreshold,../PhysX-577-Prediction-Guide.html#map/np-seed
+np-seed,Contact input,Insert the direct witness before clipping,reads,surviving anchors,../PhysX-577-Prediction-Guide.html#map/np-seed
+np-seed,Contact input,Insert the direct witness before clipping,writes,localNor,../PhysX-577-Prediction-Guide.html#map/np-seed
+np-seed,Contact input,Insert the direct witness before clipping,writes,incremental manifold,../PhysX-577-Prediction-Guide.html#map/np-seed
+np-seed,Contact input,Insert the direct witness before clipping,writes,numManifoldContacts,../PhysX-577-Prediction-Guide.html#map/np-seed
+np-seed,Contact input,Insert the direct witness before clipping,writes,fullContactGen,../PhysX-577-Prediction-Guide.html#map/np-seed
+np-selector,Contact input,Rank the hull planes around each witness,reads,shape-space witnessPt,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-selector,Contact input,Rank the hull planes around each witness,reads,pPolygonPlanes,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-selector,Contact input,Rank the hull planes around each witness,reads,scale / rot,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-selector,Contact input,Rank the hull planes around each witness,reads,radius,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-selector,Contact input,Rank the hull planes around each witness,reads,toleranceLength,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-selector,Contact input,Rank the hull planes around each witness,reads,direction n,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-selector,Contact input,Rank the hull planes around each witness,writes,localWitness,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-selector,Contact input,Rank the hull planes around each witness,writes,minDist,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-selector,Contact input,Rank the hull planes around each witness,writes,bestProjection,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-selector,Contact input,Rank the hull planes around each witness,writes,bestPlaneAIdx / bestPlaneBIdx,../PhysX-577-Prediction-Guide.html#map/np-selector
+np-reference,Contact input,Select the reference face and orient the contact normal,reads,bestPlaneAIdx / bestPlaneBIdx,../PhysX-577-Prediction-Guide.html#map/np-reference
+np-reference,Contact input,Select the reference face and orient the contact normal,reads,polygon planes and descriptors,../PhysX-577-Prediction-Guide.html#map/np-reference
+np-reference,Contact input,Select the reference face and orient the contact normal,reads,normalIn0,../PhysX-577-Prediction-Guide.html#map/np-reference
+np-reference,Contact input,Select the reference face and orient the contact normal,reads,aToB,../PhysX-577-Prediction-Guide.html#map/np-reference
+np-reference,Contact input,Select the reference face and orient the contact normal,writes,referenceProject / incidentProject,../PhysX-577-Prediction-Guide.html#map/np-reference
+np-reference,Contact input,Select the reference face and orient the contact normal,writes,reference polygon,../PhysX-577-Prediction-Guide.html#map/np-reference
+np-reference,Contact input,Select the reference face and orient the contact normal,writes,incident polygon,../PhysX-577-Prediction-Guide.html#map/np-reference
+np-reference,Contact input,Select the reference face and orient the contact normal,writes,oriented clipping axis,../PhysX-577-Prediction-Guide.html#map/np-reference
+np-clip,Contact input,Construct clipped points from vertices and crossing edges,reads,plane0 / plane1,../PhysX-577-Prediction-Guide.html#map/np-clip
+np-clip,Contact input,Construct clipped points from vertices and crossing edges,reads,v0 / v1,../PhysX-577-Prediction-Guide.html#map/np-clip
+np-clip,Contact input,Construct clipped points from vertices and crossing edges,reads,nbVerts0 / nbVerts1,../PhysX-577-Prediction-Guide.html#map/np-clip
+np-clip,Contact input,Construct clipped points from vertices and crossing edges,reads,axis,../PhysX-577-Prediction-Guide.html#map/np-clip
+np-clip,Contact input,Construct clipped points from vertices and crossing edges,reads,contactDist,../PhysX-577-Prediction-Guide.html#map/np-clip
+np-clip,Contact input,Construct clipped points from vertices and crossing edges,writes,in0 / out0 / in1 / out1 masks,../PhysX-577-Prediction-Guide.html#map/np-clip
+np-clip,Contact input,Construct clipped points from vertices and crossing edges,writes,TemporaryContacts::pos / sep,../PhysX-577-Prediction-Guide.html#map/np-clip
+np-clip,Contact input,Construct clipped points from vertices and crossing edges,writes,nbContacts,../PhysX-577-Prediction-Guide.html#map/np-clip
+np-reduce,Contact input,Reduce the contact set and commit local anchors,reads,TemporaryContacts,../PhysX-577-Prediction-Guide.html#map/np-reduce
+np-reduce,Contact input,Reduce the contact set and commit local anchors,reads,point and separation,../PhysX-577-Prediction-Guide.html#map/np-reduce
+np-reduce,Contact input,Reduce the contact set and commit local anchors,reads,normal,../PhysX-577-Prediction-Guide.html#map/np-reduce
+np-reduce,Contact input,Reduce the contact set and commit local anchors,reads,allMask,../PhysX-577-Prediction-Guide.html#map/np-reduce
+np-reduce,Contact input,Reduce the contact set and commit local anchors,writes,selection mask,../PhysX-577-Prediction-Guide.html#map/np-reduce
+np-reduce,Contact input,Reduce the contact set and commit local anchors,writes,mLocalContactA / mLocalContactB,../PhysX-577-Prediction-Guide.html#map/np-reduce
+np-reduce,Contact input,Reduce the contact set and commit local anchors,writes,mLocalNormal_PenW,../PhysX-577-Prediction-Guide.html#map/np-reduce
+np-reduce,Contact input,Reduce the contact set and commit local anchors,writes,numManifoldContacts,../PhysX-577-Prediction-Guide.html#map/np-reduce
+np-persist,Contact input,Separate cached anchors from the current output count,reads,bIntersection,../PhysX-577-Prediction-Guide.html#map/np-persist
+np-persist,Contact input,Separate cached anchors from the current output count,reads,numManifoldContacts,../PhysX-577-Prediction-Guide.html#map/np-persist
+np-persist,Contact input,Separate cached anchors from the current output count,reads,GjkCachedData,../PhysX-577-Prediction-Guide.html#map/np-persist
+np-persist,Contact input,Separate cached anchors from the current output count,reads,mNbContacts,../PhysX-577-Prediction-Guide.html#map/np-persist
+np-persist,Contact input,Separate cached anchors from the current output count,writes,persistentContactManifoldMoreData[12],../PhysX-577-Prediction-Guide.html#map/np-persist
+np-persist,Contact input,Separate cached anchors from the current output count,writes,mNbContacts high bit,../PhysX-577-Prediction-Guide.html#map/np-persist
+np-persist,Contact input,Separate cached anchors from the current output count,writes,warm-start index candidates,../PhysX-577-Prediction-Guide.html#map/np-persist
+np-emit,Contact input,Filter world points and reserve contact storage,reads,mLocalContactB,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,reads,mLocalNormal_PenW,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,reads,t1,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,reads,contactDistance[],../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,reads,insertAveragePoint,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,reads,patchAndContactCounters,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,writes,world normal,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,writes,PxContact point and separation,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,writes,contactPoints,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,writes,contactForces,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-emit,Contact input,Filter world points and reserve contact storage,writes,scratch contact count,../PhysX-577-Prediction-Guide.html#map/np-emit
+np-patch,Contact input,Build one convex patch and combine materials,reads,shape0.materialIndex / shape1.materialIndex,../PhysX-577-Prediction-Guide.html#map/np-patch
+np-patch,Contact input,Build one convex patch and combine materials,reads,PxsMaterialData,../PhysX-577-Prediction-Guide.html#map/np-patch
+np-patch,Contact input,Build one convex patch and combine materials,reads,contactParams,../PhysX-577-Prediction-Guide.html#map/np-patch
+np-patch,Contact input,Build one convex patch and combine materials,reads,patchBytesLimit,../PhysX-577-Prediction-Guide.html#map/np-patch
+np-patch,Contact input,Build one convex patch and combine materials,writes,PxContactPatch,../PhysX-577-Prediction-Guide.html#map/np-patch
+np-patch,Contact input,Build one convex patch and combine materials,writes,materialFlags,../PhysX-577-Prediction-Guide.html#map/np-patch
+np-patch,Contact input,Build one convex patch and combine materials,writes,"combined friction, restitution and damping",../PhysX-577-Prediction-Guide.html#map/np-patch
+np-patch,Contact input,Build one convex patch and combine materials,writes,cmOutputs.contactPatches,../PhysX-577-Prediction-Guide.html#map/np-patch
+np-events,Contact input,Distinguish touch changes from patch-count changes,reads,oldStatusFlags,../PhysX-577-Prediction-Guide.html#map/np-events
+np-events,Contact input,Distinguish touch changes from patch-count changes,reads,nbContacts,../PhysX-577-Prediction-Guide.html#map/np-events
+np-events,Contact input,Distinguish touch changes from patch-count changes,reads,prevPatches,../PhysX-577-Prediction-Guide.html#map/np-events
+np-events,Contact input,Distinguish touch changes from patch-count changes,reads,cmOutputs,../PhysX-577-Prediction-Guide.html#map/np-events
+np-events,Contact input,Distinguish touch changes from patch-count changes,reads,mCpuContactManagerMapping,../PhysX-577-Prediction-Guide.html#map/np-events
+np-events,Contact input,Distinguish touch changes from patch-count changes,writes,eHAS_TOUCH / eHAS_NO_TOUCH,../PhysX-577-Prediction-Guide.html#map/np-events
+np-events,Contact input,Distinguish touch changes from patch-count changes,writes,touchChangeFlags,../PhysX-577-Prediction-Guide.html#map/np-events
+np-events,Contact input,Distinguish touch changes from patch-count changes,writes,patchChangeFlags,../PhysX-577-Prediction-Guide.html#map/np-events
+np-events,Contact input,Distinguish touch changes from patch-count changes,writes,mLostFoundPairsOutputData,../PhysX-577-Prediction-Guide.html#map/np-events
+np-events,Contact input,Distinguish touch changes from patch-count changes,writes,workUnit.mStatusFlags,../PhysX-577-Prediction-Guide.html#map/np-events
+np-handoff,Contact input,Resolve the patch in solver preparation,reads,mNpOutputIndices,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,reads,mCmOutputOffsets,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,reads,mRestDistances,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,reads,prevFrictionPatchCount,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,reads,cmOutput.nbContacts / nbPatches,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,reads,contactPoints / contactPatches / contactForces,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,writes,PxgBlockContactData,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,writes,PxgBlockContactPoint,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,writes,mFrictionPatchIndex,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,writes,mWriteback,../PhysX-577-Prediction-Guide.html#map/np-handoff
+np-handoff,Contact input,Resolve the patch in solver preparation,writes,mRestDistance,../PhysX-577-Prediction-Guide.html#map/np-handoff
+motion-submit,Motion,Start one simulation interval,reads,Requested duration H and simulation clock,../PhysX-577-Prediction-Guide.html#map/motion-submit
+motion-submit,Motion,Start one simulation interval,reads,Attached scene,../PhysX-577-Prediction-Guide.html#map/motion-submit
+motion-submit,Motion,Start one simulation interval,reads,Current body and joint state,../PhysX-577-Prediction-Guide.html#map/motion-submit
+motion-submit,Motion,Start one simulation interval,writes,Scene elapsed time,../PhysX-577-Prediction-Guide.html#map/motion-submit
+motion-submit,Motion,Start one simulation interval,writes,Collision and advance dependencies,../PhysX-577-Prediction-Guide.html#map/motion-submit
+motion-submit,Motion,Start one simulation interval,writes,Dynamics work for the current interval,../PhysX-577-Prediction-Guide.html#map/motion-submit
+motion-kinematic,Motion,Derive prescribed motion from a kinematic target,reads,Current mass-frame pose,../PhysX-577-Prediction-Guide.html#map/motion-kinematic
+motion-kinematic,Motion,Derive prescribed motion from a kinematic target,reads,Kinematic target,../PhysX-577-Prediction-Guide.html#map/motion-kinematic
+motion-kinematic,Motion,Derive prescribed motion from a kinematic target,reads,Inverse frame duration,../PhysX-577-Prediction-Guide.html#map/motion-kinematic
+motion-kinematic,Motion,Derive prescribed motion from a kinematic target,writes,Linear and angular velocities for the kinematic body,../PhysX-577-Prediction-Guide.html#map/motion-kinematic
+motion-kinematic,Motion,Derive prescribed motion from a kinematic target,writes,Static and kinematic solver entries,../PhysX-577-Prediction-Guide.html#map/motion-kinematic
+motion-effort,Motion,Convert accumulated forces and impulses into motion inputs,reads,"Force, torque and force mode",../PhysX-577-Prediction-Guide.html#map/motion-effort
+motion-effort,Motion,Convert accumulated forces and impulses into motion inputs,reads,Inverse mass and world inverse inertia,../PhysX-577-Prediction-Guide.html#map/motion-effort
+motion-effort,Motion,Convert accumulated forces and impulses into motion inputs,reads,Per-step and per-second velocity modifications,../PhysX-577-Prediction-Guide.html#map/motion-effort
+motion-effort,Motion,Convert accumulated forces and impulses into motion inputs,writes,Velocity increment or external acceleration,../PhysX-577-Prediction-Guide.html#map/motion-effort
+motion-effort,Motion,Convert accumulated forces and impulses into motion inputs,writes,Changed body indices,../PhysX-577-Prediction-Guide.html#map/motion-effort
+motion-effort,Motion,Convert accumulated forces and impulses into motion inputs,writes,Link accelerations and dirty flag,../PhysX-577-Prediction-Guide.html#map/motion-effort
+motion-launch,Motion,Dispatch the free plate and the linked fingers,reads,Active island nodes,../PhysX-577-Prediction-Guide.html#map/motion-launch
+motion-launch,Motion,Dispatch the free plate and the linked fingers,reads,"Kinematic, rigid and articulation counts",../PhysX-577-Prediction-Guide.html#map/motion-launch
+motion-launch,Motion,Dispatch the free plate and the linked fingers,reads,"H, gravity and the force scheduling flag",../PhysX-577-Prediction-Guide.html#map/motion-launch
+motion-launch,Motion,Dispatch the free plate and the linked fingers,writes,Packed body ranges,../PhysX-577-Prediction-Guide.html#map/motion-launch
+motion-launch,Motion,Dispatch the free plate and the linked fingers,writes,GPU articulation work,../PhysX-577-Prediction-Guide.html#map/motion-launch
+motion-launch,Motion,Dispatch the free plate and the linked fingers,writes,Rigid pre-integration launch,../PhysX-577-Prediction-Guide.html#map/motion-launch
+motion-rigid,Motion,Form the dynamic rigid body’s unconstrained velocity,reads,Incoming centre velocity and angular velocity,../PhysX-577-Prediction-Guide.html#map/motion-rigid
+motion-rigid,Motion,Form the dynamic rigid body’s unconstrained velocity,reads,"Gravity, acceleration scale and user accelerations",../PhysX-577-Prediction-Guide.html#map/motion-rigid
+motion-rigid,Motion,Form the dynamic rigid body’s unconstrained velocity,reads,"Damping, squared speed caps and axis locks",../PhysX-577-Prediction-Guide.html#map/motion-rigid
+motion-rigid,Motion,Form the dynamic rigid body’s unconstrained velocity,writes,Trial linear velocity,../PhysX-577-Prediction-Guide.html#map/motion-rigid
+motion-rigid,Motion,Form the dynamic rigid body’s unconstrained velocity,writes,Trial angular velocity before the gyroscopic adjustment,../PhysX-577-Prediction-Guide.html#map/motion-rigid
+motion-inertia,Motion,Convert angular motion into solver coordinates,reads,Principal inverse inertia,../PhysX-577-Prediction-Guide.html#map/motion-inertia
+motion-inertia,Motion,Convert angular motion into solver coordinates,reads,World orientation of the mass frame,../PhysX-577-Prediction-Guide.html#map/motion-inertia
+motion-inertia,Motion,Convert angular motion into solver coordinates,reads,Angular velocity and gyroscopic flag,../PhysX-577-Prediction-Guide.html#map/motion-inertia
+motion-inertia,Motion,Convert angular motion into solver coordinates,writes,World square root of inverse inertia,../PhysX-577-Prediction-Guide.html#map/motion-inertia
+motion-inertia,Motion,Convert angular motion into solver coordinates,writes,Gyroscopically adjusted spin,../PhysX-577-Prediction-Guide.html#map/motion-inertia
+motion-inertia,Motion,Convert angular motion into solver coordinates,writes,Scaled angular solver state,../PhysX-577-Prediction-Guide.html#map/motion-inertia
+motion-links,Motion,Build each finger’s incoming velocity from the joint tree,reads,Joint configuration and parent indices,../PhysX-577-Prediction-Guide.html#map/motion-links
+motion-links,Motion,Build each finger’s incoming velocity from the joint tree,reads,Local motion axes,../PhysX-577-Prediction-Guide.html#map/motion-links
+motion-links,Motion,Build each finger’s incoming velocity from the joint tree,reads,"Current positions, velocities and limits",../PhysX-577-Prediction-Guide.html#map/motion-links
+motion-links,Motion,Build each finger’s incoming velocity from the joint tree,writes,Per-link spatial velocity,../PhysX-577-Prediction-Guide.html#map/motion-links
+motion-links,Motion,Build each finger’s incoming velocity from the joint tree,writes,World joint axes,../PhysX-577-Prediction-Guide.html#map/motion-links
+motion-links,Motion,Build each finger’s incoming velocity from the joint tree,writes,Initial transforms for the step,../PhysX-577-Prediction-Guide.html#map/motion-links
+motion-bias,Motion,"Assemble link inertia, damping and force terms",reads,Mass-frame transforms and link velocities,../PhysX-577-Prediction-Guide.html#map/motion-bias
+motion-bias,Motion,"Assemble link inertia, damping and force terms",reads,Mass and principal inertia,../PhysX-577-Prediction-Guide.html#map/motion-bias
+motion-bias,Motion,"Assemble link inertia, damping and force terms",reads,"Gravity, externally supplied acceleration, damping and speed limits",../PhysX-577-Prediction-Guide.html#map/motion-bias
+motion-bias,Motion,"Assemble link inertia, damping and force terms",writes,World link inertia,../PhysX-577-Prediction-Guide.html#map/motion-bias
+motion-bias,Motion,"Assemble link inertia, damping and force terms",writes,External and internal force terms,../PhysX-577-Prediction-Guide.html#map/motion-bias
+motion-bias,Motion,"Assemble link inertia, damping and force terms",writes,Articulation centre and inverse total mass,../PhysX-577-Prediction-Guide.html#map/motion-bias
+motion-forward,Motion,Propagate inertia up the tree and accelerations back down,reads,Spatial inertias and bias terms,../PhysX-577-Prediction-Guide.html#map/motion-forward
+motion-forward,Motion,Propagate inertia up the tree and accelerations back down,reads,World joint motion columns,../PhysX-577-Prediction-Guide.html#map/motion-forward
+motion-forward,Motion,Propagate inertia up the tree and accelerations back down,reads,"Joint effort, armature and root flags",../PhysX-577-Prediction-Guide.html#map/motion-forward
+motion-forward,Motion,Propagate inertia up the tree and accelerations back down,writes,Articulated inertia,../PhysX-577-Prediction-Guide.html#map/motion-forward
+motion-forward,Motion,Propagate inertia up the tree and accelerations back down,writes,Unconstrained joint rates,../PhysX-577-Prediction-Guide.html#map/motion-forward
+motion-forward,Motion,Propagate inertia up the tree and accelerations back down,writes,Link velocities for constraint preparation,../PhysX-577-Prediction-Guide.html#map/motion-forward
+motion-substeps,Motion,Decide when an external load changes velocity,reads,eENABLE_EXTERNAL_FORCES_EVERY_ITERATION_TGS,../PhysX-577-Prediction-Guide.html#map/motion-substeps
+motion-substeps,Motion,Decide when an external load changes velocity,reads,Frame duration and position iteration count,../PhysX-577-Prediction-Guide.html#map/motion-substeps
+motion-substeps,Motion,Decide when an external load changes velocity,reads,External acceleration and body references,../PhysX-577-Prediction-Guide.html#map/motion-substeps
+motion-substeps,Motion,Decide when an external load changes velocity,writes,Pre-integrated or deferred load,../PhysX-577-Prediction-Guide.html#map/motion-substeps
+motion-substeps,Motion,Decide when an external load changes velocity,writes,Per-copy rigid velocities,../PhysX-577-Prediction-Guide.html#map/motion-substeps
+motion-substeps,Motion,Decide when an external load changes velocity,writes,Updated articulation substep motion,../PhysX-577-Prediction-Guide.html#map/motion-substeps
+motion-poses,Motion,Accumulate the motion that advances each pose,reads,Solved substep velocities,../PhysX-577-Prediction-Guide.html#map/motion-poses
+motion-poses,Motion,Accumulate the motion that advances each pose,reads,Position-pass duration h,../PhysX-577-Prediction-Guide.html#map/motion-poses
+motion-poses,Motion,Accumulate the motion that advances each pose,reads,Current world pose and joint frame transforms,../PhysX-577-Prediction-Guide.html#map/motion-poses
+motion-poses,Motion,Accumulate the motion that advances each pose,writes,Rigid delta transform,../PhysX-577-Prediction-Guide.html#map/motion-poses
+motion-poses,Motion,Accumulate the motion that advances each pose,writes,Motion-velocity snapshot,../PhysX-577-Prediction-Guide.html#map/motion-poses
+motion-poses,Motion,Accumulate the motion that advances each pose,writes,Integrated slider coordinates and link poses,../PhysX-577-Prediction-Guide.html#map/motion-poses
+motion-com,Motion,Test the guard on predictedCOM,reads,Fixed-base flag,../PhysX-577-Prediction-Guide.html#map/motion-com
+motion-com,Motion,Test the guard on predictedCOM,reads,Previous and reconstructed articulation centres,../PhysX-577-Prediction-Guide.html#map/motion-com
+motion-com,Motion,Test the guard on predictedCOM,reads,Mass-weighted positional motion and inverse total mass,../PhysX-577-Prediction-Guide.html#map/motion-com
+motion-com,Motion,Test the guard on predictedCOM,writes,Floating-base centre correction,../PhysX-577-Prediction-Guide.html#map/motion-com
+motion-com,Motion,Test the guard on predictedCOM,writes,Common translation applied to link poses,../PhysX-577-Prediction-Guide.html#map/motion-com
+motion-com,Motion,Test the guard on predictedCOM,writes,Momentum-related velocity adjustment,../PhysX-577-Prediction-Guide.html#map/motion-com
+motion-publish,Motion,Commit corrected state for the next simulation call,reads,Rigid delta pose and final solver velocity,../PhysX-577-Prediction-Guide.html#map/motion-publish
+motion-publish,Motion,Commit corrected state for the next simulation call,reads,Motion-velocity snapshot and sleep data,../PhysX-577-Prediction-Guide.html#map/motion-publish
+motion-publish,Motion,Commit corrected state for the next simulation call,reads,Accumulated link motion and corrected joint rates,../PhysX-577-Prediction-Guide.html#map/motion-publish
+motion-publish,Motion,Commit corrected state for the next simulation call,writes,Body and link transforms,../PhysX-577-Prediction-Guide.html#map/motion-publish
+motion-publish,Motion,Commit corrected state for the next simulation call,writes,Final velocities and joint coordinates,../PhysX-577-Prediction-Guide.html#map/motion-publish
+motion-publish,Motion,Commit corrected state for the next simulation call,writes,Public actor-frame pose for the next observation,../PhysX-577-Prediction-Guide.html#map/motion-publish
+pred-clocks,TGS,Identify the interval each prediction uses,reads,dt from the simulation call,../PhysX-577-Prediction-Guide.html#map/pred-clocks
+pred-clocks,TGS,Identify the interval each prediction uses,reads,mCachedPositionIterations,../PhysX-577-Prediction-Guide.html#map/pred-clocks
+pred-clocks,TGS,Identify the interval each prediction uses,reads,mCachedVelocityIterations,../PhysX-577-Prediction-Guide.html#map/pred-clocks
+pred-clocks,TGS,Identify the interval each prediction uses,writes,sharedDesc.dt and invDtF32,../PhysX-577-Prediction-Guide.html#map/pred-clocks
+pred-clocks,TGS,Identify the interval each prediction uses,writes,sharedDesc.stepDt and stepInvDtF32,../PhysX-577-Prediction-Guide.html#map/pred-clocks
+pred-clocks,TGS,Identify the interval each prediction uses,writes,biasCoefficients.rigidContact,../PhysX-577-Prediction-Guide.html#map/pred-clocks
+pred-routing,TGS,Follow a finger contact to the extended solver,reads,batch.constraintType,../PhysX-577-Prediction-Guide.html#map/pred-routing
+pred-routing,TGS,Follow a finger contact to the extended solver,reads,bodyANodeIndex and bodyBNodeIndex,../PhysX-577-Prediction-Guide.html#map/pred-routing
+pred-routing,TGS,Follow a finger contact to the extended solver,reads,isVelocityIteration,../PhysX-577-Prediction-Guide.html#map/pred-routing
+pred-routing,TGS,Follow a finger contact to the extended solver,reads,mArticulationCount,../PhysX-577-Prediction-Guide.html#map/pred-routing
+pred-routing,TGS,Follow a finger contact to the extended solver,writes,rigid or extended contact rows,../PhysX-577-Prediction-Guide.html#map/pred-routing
+pred-routing,TGS,Follow a finger contact to the extended solver,writes,per-link response index,../PhysX-577-Prediction-Guide.html#map/pred-routing
+pred-routing,TGS,Follow a finger contact to the extended solver,writes,solver branch,../PhysX-577-Prediction-Guide.html#map/pred-routing
+pred-state,TGS,Separate the preparation state from the evolving state,reads,bodyFrames,../PhysX-577-Prediction-Guide.html#map/pred-state
+pred-state,TGS,Separate the preparation state from the evolving state,reads,motionVelocities,../PhysX-577-Prediction-Guide.html#map/pred-state
+pred-state,TGS,Separate the preparation state from the evolving state,reads,initialAngVelXYZ_penBiasClamp,../PhysX-577-Prediction-Guide.html#map/pred-state
+pred-state,TGS,Separate the preparation state from the evolving state,reads,linkBody2Worlds,../PhysX-577-Prediction-Guide.html#map/pred-state
+pred-state,TGS,Separate the preparation state from the evolving state,writes,PxgSolverExtBody2,../PhysX-577-Prediction-Guide.html#map/pred-state
+pred-state,TGS,Separate the preparation state from the evolving state,writes,initial relative point velocity,../PhysX-577-Prediction-Guide.html#map/pred-state
+pred-state,TGS,Separate the preparation state from the evolving state,writes,mutable solverBodyVelPool,../PhysX-577-Prediction-Guide.html#map/pred-state
+pred-arms,TGS,Project motion at the actual contact point,reads,point_separationW,../PhysX-577-Prediction-Guide.html#map/pred-arms
+pred-arms,TGS,Project motion at the actual contact point,reads,world normal n,../PhysX-577-Prediction-Guide.html#map/pred-arms
+pred-arms,TGS,Project motion at the actual contact point,reads,body-frame origins,../PhysX-577-Prediction-Guide.html#map/pred-arms
+pred-arms,TGS,Project motion at the actual contact point,reads,angular velocities,../PhysX-577-Prediction-Guide.html#map/pred-arms
+pred-arms,TGS,Project motion at the actual contact point,reads,offsetSlop,../PhysX-577-Prediction-Guide.html#map/pred-arms
+pred-arms,TGS,Project motion at the actual contact point,writes,filtered angular levers,../PhysX-577-Prediction-Guide.html#map/pred-arms
+pred-arms,TGS,Project motion at the actual contact point,writes,vrel,../PhysX-577-Prediction-Guide.html#map/pred-arms
+pred-arms,TGS,Project motion at the actual contact point,writes,point-specific response,../PhysX-577-Prediction-Guide.html#map/pred-arms
+pred-response,TGS,Measure how a unit impulse changes closing speed,reads,scaled linear and angular impulse,../PhysX-577-Prediction-Guide.html#map/pred-response
+pred-response,TGS,Measure how a unit impulse changes closing speed,reads,spatialResponseMatrixW,../PhysX-577-Prediction-Guide.html#map/pred-response
+pred-response,TGS,Measure how a unit impulse changes closing speed,reads,sqrtInvInertia,../PhysX-577-Prediction-Guide.html#map/pred-response
+pred-response,TGS,Measure how a unit impulse changes closing speed,reads,cfmScale,../PhysX-577-Prediction-Guide.html#map/pred-response
+pred-response,TGS,Measure how a unit impulse changes closing speed,writes,resp0 and resp1,../PhysX-577-Prediction-Guide.html#map/pred-response
+pred-response,TGS,Measure how a unit impulse changes closing speed,writes,deltaRALin and deltaRAAng,../PhysX-577-Prediction-Guide.html#map/pred-response
+pred-response,TGS,Measure how a unit impulse changes closing speed,writes,deltaRBLin and deltaRBAng,../PhysX-577-Prediction-Guide.html#map/pred-response
+pred-response,TGS,Measure how a unit impulse changes closing speed,writes,cfm,../PhysX-577-Prediction-Guide.html#map/pred-response
+pred-activation,TGS,Predict closure for a positive gap,reads,raw separation,../PhysX-577-Prediction-Guide.html#map/pred-activation
+pred-activation,TGS,Predict closure for a positive gap,reads,restDistance,../PhysX-577-Prediction-Guide.html#map/pred-activation
+pred-activation,TGS,Predict closure for a positive gap,reads,β,../PhysX-577-Prediction-Guide.html#map/pred-activation
+pred-activation,TGS,Predict closure for a positive gap,reads,invh,../PhysX-577-Prediction-Guide.html#map/pred-activation
+pred-activation,TGS,Predict closure for a positive gap,reads,prepared target speed,../PhysX-577-Prediction-Guide.html#map/pred-activation
+pred-activation,TGS,Predict closure for a positive gap,writes,prepared gap g,../PhysX-577-Prediction-Guide.html#map/pred-activation
+pred-activation,TGS,Predict closure for a positive gap,writes,signed row coefficient k,../PhysX-577-Prediction-Guide.html#map/pred-activation
+pred-activation,TGS,Predict closure for a positive gap,writes,zero initial appliedForce,../PhysX-577-Prediction-Guide.html#map/pred-activation
+pred-bounce,TGS,Gate restitution over the whole step,reads,restitution e,../PhysX-577-Prediction-Guide.html#map/pred-bounce
+pred-bounce,TGS,Gate restitution over the whole step,reads,bounceThreshold,../PhysX-577-Prediction-Guide.html#map/pred-bounce
+pred-bounce,TGS,Gate restitution over the whole step,reads,vrel,../PhysX-577-Prediction-Guide.html#map/pred-bounce
+pred-bounce,TGS,Gate restitution over the whole step,reads,g/H,../PhysX-577-Prediction-Guide.html#map/pred-bounce
+pred-bounce,TGS,Gate restitution over the whole step,reads,projected target velocity,../PhysX-577-Prediction-Guide.html#map/pred-bounce
+pred-bounce,TGS,Gate restitution over the whole step,writes,isGreater2,../PhysX-577-Prediction-Guide.html#map/pred-bounce
+pred-bounce,TGS,Gate restitution over the whole step,writes,targetVelocity,../PhysX-577-Prediction-Guide.html#map/pred-bounce
+pred-bounce,TGS,Gate restitution over the whole step,writes,totalError,../PhysX-577-Prediction-Guide.html#map/pred-bounce
+pred-compliant,TGS,Separate a spring forecast from rigid gap correction,reads,negative restitution e,../PhysX-577-Prediction-Guide.html#map/pred-compliant
+pred-compliant,TGS,Separate a spring forecast from rigid gap correction,reads,contact damping,../PhysX-577-Prediction-Guide.html#map/pred-compliant
+pred-compliant,TGS,Separate a spring forecast from rigid gap correction,reads,H and h,../PhysX-577-Prediction-Guide.html#map/pred-compliant
+pred-compliant,TGS,Separate a spring forecast from rigid gap correction,reads,unitResponse,../PhysX-577-Prediction-Guide.html#map/pred-compliant
+pred-compliant,TGS,Separate a spring forecast from rigid gap correction,reads,eCOMPLIANT_ACCELERATION_SPRING,../PhysX-577-Prediction-Guide.html#map/pred-compliant
+pred-compliant,TGS,Separate a spring forecast from rigid gap correction,writes,effective damping,../PhysX-577-Prediction-Guide.html#map/pred-compliant
+pred-compliant,TGS,Separate a spring forecast from rigid gap correction,writes,raXn_extraCoeff.w,../PhysX-577-Prediction-Guide.html#map/pred-compliant
+pred-compliant,TGS,Separate a spring forecast from rigid gap correction,writes,velMultiplier,../PhysX-577-Prediction-Guide.html#map/pred-compliant
+pred-compliant,TGS,Separate a spring forecast from rigid gap correction,writes,scaledBias,../PhysX-577-Prediction-Guide.html#map/pred-compliant
+pred-joint,Linked response,Predict the next drive effort from relative travel,reads,mDriveTargetPos and mDriveTargetVel,../PhysX-577-Prediction-Guide.html#map/pred-joint
+pred-joint,Linked response,Predict the next drive effort from relative travel,reads,jointV,../PhysX-577-Prediction-Guide.html#map/pred-joint
+pred-joint,Linked response,Predict the next drive effort from relative travel,reads,jointDeltaP,../PhysX-577-Prediction-Guide.html#map/pred-joint
+pred-joint,Linked response,Predict the next drive effort from relative travel,reads,mDriveImpulse,../PhysX-577-Prediction-Guide.html#map/pred-joint
+pred-joint,Linked response,Predict the next drive effort from relative travel,reads,elapsedTime,../PhysX-577-Prediction-Guide.html#map/pred-joint
+pred-joint,Linked response,Predict the next drive effort from relative travel,writes,ArticulationImplicitDriveDesc,../PhysX-577-Prediction-Guide.html#map/pred-joint
+pred-joint,Linked response,Predict the next drive effort from relative travel,writes,driveDeltaF,../PhysX-577-Prediction-Guide.html#map/pred-joint
+pred-joint,Linked response,Predict the next drive effort from relative travel,writes,updated joint velocity,../PhysX-577-Prediction-Guide.html#map/pred-joint
+pred-limits,Linked response,Test a joint limit one substep ahead,reads,mLimitError_LowX_highY,../PhysX-577-Prediction-Guide.html#map/pred-limits
+pred-limits,Linked response,Test a joint limit one substep ahead,reads,jointDeltaP,../PhysX-577-Prediction-Guide.html#map/pred-limits
+pred-limits,Linked response,Test a joint limit one substep ahead,reads,jointV,../PhysX-577-Prediction-Guide.html#map/pred-limits
+pred-limits,Linked response,Test a joint limit one substep ahead,reads,dt and invDt,../PhysX-577-Prediction-Guide.html#map/pred-limits
+pred-limits,Linked response,Test a joint limit one substep ahead,reads,lowImpulse and highImpulse,../PhysX-577-Prediction-Guide.html#map/pred-limits
+pred-limits,Linked response,Test a joint limit one substep ahead,writes,futureDeltaJointP,../PhysX-577-Prediction-Guide.html#map/pred-limits
+pred-limits,Linked response,Test a joint limit one substep ahead,writes,posLimitDeltaF,../PhysX-577-Prediction-Guide.html#map/pred-limits
+pred-limits,Linked response,Test a joint limit one substep ahead,writes,velLimitDeltaF,../PhysX-577-Prediction-Guide.html#map/pred-limits
+pred-mimic,Linked response,Carry a correction across the two jaws,reads,qA and qB,../PhysX-577-Prediction-Guide.html#map/pred-mimic
+pred-mimic,Linked response,Carry a correction across the two jaws,reads,joint speeds,../PhysX-577-Prediction-Guide.html#map/pred-mimic
+pred-mimic,Linked response,Carry a correction across the two jaws,reads,gear ratio G,../PhysX-577-Prediction-Guide.html#map/pred-mimic
+pred-mimic,Linked response,Carry a correction across the two jaws,reads,offset,../PhysX-577-Prediction-Guide.html#map/pred-mimic
+pred-mimic,Linked response,Carry a correction across the two jaws,reads,reciprocal effective inertia r,../PhysX-577-Prediction-Guide.html#map/pred-mimic
+pred-mimic,Linked response,Carry a correction across the two jaws,writes,jointImpDofA and jointImpDofB,../PhysX-577-Prediction-Guide.html#map/pred-mimic
+pred-mimic,Linked response,Carry a correction across the two jaws,writes,deferred joint impulses,../PhysX-577-Prediction-Guide.html#map/pred-mimic
+pred-mimic,Linked response,Carry a correction across the two jaws,writes,updated link motion,../PhysX-577-Prediction-Guide.html#map/pred-mimic
+pred-joint-row,Linked response,Distinguish explicit 1D rows from contact rows,reads,rAWorld and rBWorld,../PhysX-577-Prediction-Guide.html#map/pred-joint-row
+pred-joint-row,Linked response,Distinguish explicit 1D rows from contact rows,reads,deltaBody2World.q or mDeltaQ,../PhysX-577-Prediction-Guide.html#map/pred-joint-row
+pred-joint-row,Linked response,Distinguish explicit 1D rows from contact rows,reads,angularErrorScale,../PhysX-577-Prediction-Guide.html#map/pred-joint-row
+pred-joint-row,Linked response,Distinguish explicit 1D rows from contact rows,reads,DY_SC_FLAG_SPRING,../PhysX-577-Prediction-Guide.html#map/pred-joint-row
+pred-joint-row,Linked response,Distinguish explicit 1D rows from contact rows,writes,raMotion and rbMotion,../PhysX-577-Prediction-Guide.html#map/pred-joint-row
+pred-joint-row,Linked response,Distinguish explicit 1D rows from contact rows,writes,errorDelta,../PhysX-577-Prediction-Guide.html#map/pred-joint-row
+pred-joint-row,Linked response,Distinguish explicit 1D rows from contact rows,writes,clamped row bias,../PhysX-577-Prediction-Guide.html#map/pred-joint-row
+pred-joint-row,Linked response,Distinguish explicit 1D rows from contact rows,writes,1D appliedForce,../PhysX-577-Prediction-Guide.html#map/pred-joint-row
+pred-references,TGS,Estimate which parallel copies need impulse response,reads,batch.slabId,../PhysX-577-Prediction-Guide.html#map/pred-references
+pred-references,TGS,Estimate which parallel copies need impulse response,reads,current body velocities and deltas,../PhysX-577-Prediction-Guide.html#map/pred-references
+pred-references,TGS,Estimate which parallel copies need impulse response,reads,unscaled prepared responses,../PhysX-577-Prediction-Guide.html#map/pred-references
+pred-references,TGS,Estimate which parallel copies need impulse response,reads,old row impulse,../PhysX-577-Prediction-Guide.html#map/pred-references
+pred-references,TGS,Estimate which parallel copies need impulse response,writes,solverEncodedReferenceCount,../PhysX-577-Prediction-Guide.html#map/pred-references
+pred-references,TGS,Estimate which parallel copies need impulse response,writes,ref0 and ref1,../PhysX-577-Prediction-Guide.html#map/pred-references
+pred-references,TGS,Estimate which parallel copies need impulse response,writes,effective response,../PhysX-577-Prediction-Guide.html#map/pred-references
+pred-cap-upload,TGS,Check whether a changed speed cap reached the GPU,reads,maxDepenVel,../PhysX-577-Prediction-Guide.html#map/pred-cap-upload
+pred-cap-upload,TGS,Check whether a changed speed cap reached the GPU,reads,mCore.maxPenBias,../PhysX-577-Prediction-Guide.html#map/pred-cap-upload
+pred-cap-upload,TGS,Check whether a changed speed cap reached the GPU,reads,mNewOrUpdatedBodySims,../PhysX-577-Prediction-Guide.html#map/pred-cap-upload
+pred-cap-upload,TGS,Check whether a changed speed cap reached the GPU,reads,mNewUpdatedBodies,../PhysX-577-Prediction-Guide.html#map/pred-cap-upload
+pred-cap-upload,TGS,Check whether a changed speed cap reached the GPU,writes,angularVelocityXYZ_maxPenBiasW.w,../PhysX-577-Prediction-Guide.html#map/pred-cap-upload
+pred-cap-upload,TGS,Check whether a changed speed cap reached the GPU,writes,initialAngVelXYZ_penBiasClamp.w,../PhysX-577-Prediction-Guide.html#map/pred-cap-upload
+pred-cap-upload,TGS,Check whether a changed speed cap reached the GPU,writes,clampA and clampB,../PhysX-577-Prediction-Guide.html#map/pred-cap-upload
+pred-cap-upload,TGS,Check whether a changed speed cap reached the GPU,writes,maxPenBias,../PhysX-577-Prediction-Guide.html#map/pred-cap-upload
+pred-advance,TGS,Advance the signed gap inside a solver pass,reads,stored contact error g₀,../PhysX-577-Prediction-Guide.html#map/pred-advance
+pred-advance,TGS,Advance the signed gap inside a solver pass,reads,linear displacement D,../PhysX-577-Prediction-Guide.html#map/pred-advance
+pred-advance,TGS,Advance the signed gap inside a solver pass,reads,angular displacements U0 and U1,../PhysX-577-Prediction-Guide.html#map/pred-advance
+pred-advance,TGS,Advance the signed gap inside a solver pass,reads,elapsedTime τ,../PhysX-577-Prediction-Guide.html#map/pred-advance
+pred-advance,TGS,Advance the signed gap inside a solver pass,reads,minPen m,../PhysX-577-Prediction-Guide.html#map/pred-advance
+pred-advance,TGS,Advance the signed gap inside a solver pass,writes,deltaBias,../PhysX-577-Prediction-Guide.html#map/pred-advance
+pred-advance,TGS,Advance the signed gap inside a solver pass,writes,sep,../PhysX-577-Prediction-Guide.html#map/pred-advance
+pred-advance,TGS,Advance the signed gap inside a solver pass,writes,biased correction speed,../PhysX-577-Prediction-Guide.html#map/pred-advance
+pred-project,TGS,Determine when a prediction first produces a push,reads,P.storedK,../PhysX-577-Prediction-Guide.html#map/pred-project
+pred-project,TGS,Determine when a prediction first produces a push,reads,"N.vn, N.target and N.bias",../PhysX-577-Prediction-Guide.html#map/pred-project
+pred-project,TGS,Determine when a prediction first produces a push,reads,N.recip and N.multiplier,../PhysX-577-Prediction-Guide.html#map/pred-project
+pred-project,TGS,Determine when a prediction first produces a push,reads,N.old and N.maxImpulse,../PhysX-577-Prediction-Guide.html#map/pred-project
+pred-project,TGS,Determine when a prediction first produces a push,writes,N.trial,../PhysX-577-Prediction-Guide.html#map/pred-project
+pred-project,TGS,Determine when a prediction first produces a push,writes,N.total,../PhysX-577-Prediction-Guide.html#map/pred-project
+pred-project,TGS,Determine when a prediction first produces a push,writes,N.delta,../PhysX-577-Prediction-Guide.html#map/pred-project
+pred-project,TGS,Determine when a prediction first produces a push,writes,endpoint velocity changes,../PhysX-577-Prediction-Guide.html#map/pred-project
+pred-friction,TGS,Track an outer-step forecast into friction support,reads,initial gap g,../PhysX-577-Prediction-Guide.html#map/pred-friction
+pred-friction,TGS,Track an outer-step forecast into friction support,reads,target before kinematic adjustment,../PhysX-577-Prediction-Guide.html#map/pred-friction
+pred-friction,TGS,Track an outer-step forecast into friction support,reads,vrel,../PhysX-577-Prediction-Guide.html#map/pred-friction
+pred-friction,TGS,Track an outer-step forecast into friction support,reads,prepared velMultiplier,../PhysX-577-Prediction-Guide.html#map/pred-friction
+pred-friction,TGS,Track an outer-step forecast into friction support,reads,normal row count,../PhysX-577-Prediction-Guide.html#map/pred-friction
+pred-friction,TGS,Track an outer-step forecast into friction support,writes,approachEstimate,../PhysX-577-Prediction-Guide.html#map/pred-friction
+pred-friction,TGS,Track an outer-step forecast into friction support,writes,minNormalForce,../PhysX-577-Prediction-Guide.html#map/pred-friction
+pred-friction,TGS,Track an outer-step forecast into friction support,writes,F.support,../PhysX-577-Prediction-Guide.html#map/pred-friction
+pred-friction,TGS,Track an outer-step forecast into friction support,writes,clamped tangent pair,../PhysX-577-Prediction-Guide.html#map/pred-friction
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,reads,impulse0 and impulse1,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,reads,slabHasChanges,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,reads,mStateDirty,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,reads,mJointVelocities,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,reads,mMotionVelocity,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,writes,articulationDeferredZ,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,writes,mJointPositions,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,writes,mAccumulatedPose,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,writes,mDeltaQ,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-link-motion,Linked response,Propagate a contact response before advancing the jaw,writes,mDeltaMotion,../PhysX-577-Prediction-Guide.html#map/pred-link-motion
+pred-rigid-motion,TGS,Update the plate pose and the next projected displacement,reads,linear velocity v,../PhysX-577-Prediction-Guide.html#map/pred-rigid-motion
+pred-rigid-motion,TGS,Update the plate pose and the next projected displacement,reads,scaled angular velocity u,../PhysX-577-Prediction-Guide.html#map/pred-rigid-motion
+pred-rigid-motion,TGS,Update the plate pose and the next projected displacement,reads,sqrtInvInertia S,../PhysX-577-Prediction-Guide.html#map/pred-rigid-motion
+pred-rigid-motion,TGS,Update the plate pose and the next projected displacement,reads,stepDt h,../PhysX-577-Prediction-Guide.html#map/pred-rigid-motion
+pred-rigid-motion,TGS,Update the plate pose and the next projected displacement,reads,axis locks,../PhysX-577-Prediction-Guide.html#map/pred-rigid-motion
+pred-rigid-motion,TGS,Update the plate pose and the next projected displacement,writes,Δx,../PhysX-577-Prediction-Guide.html#map/pred-rigid-motion
+pred-rigid-motion,TGS,Update the plate pose and the next projected displacement,writes,scaled angular displacement U,../PhysX-577-Prediction-Guide.html#map/pred-rigid-motion
+pred-rigid-motion,TGS,Update the plate pose and the next projected displacement,writes,deltaBody2World,../PhysX-577-Prediction-Guide.html#map/pred-rigid-motion
+pred-rigid-motion,TGS,Update the plate pose and the next projected displacement,writes,next slab inputs,../PhysX-577-Prediction-Guide.html#map/pred-rigid-motion
+pred-velocity,TGS,Remove overlap bias without rewinding the pose,reads,minPen,../PhysX-577-Prediction-Guide.html#map/pred-velocity
+pred-velocity,TGS,Remove overlap bias without rewinding the pose,reads,accumulatedDt,../PhysX-577-Prediction-Guide.html#map/pred-velocity
+pred-velocity,TGS,Remove overlap bias without rewinding the pose,reads,motionVelocityArray,../PhysX-577-Prediction-Guide.html#map/pred-velocity
+pred-velocity,TGS,Remove overlap bias without rewinding the pose,reads,current appliedForce,../PhysX-577-Prediction-Guide.html#map/pred-velocity
+pred-velocity,TGS,Remove overlap bias without rewinding the pose,reads,mNumVelocityIterations,../PhysX-577-Prediction-Guide.html#map/pred-velocity
+pred-velocity,TGS,Remove overlap bias without rewinding the pose,writes,final normal and friction totals,../PhysX-577-Prediction-Guide.html#map/pred-velocity
+pred-velocity,TGS,Remove overlap bias without rewinding the pose,writes,velocity-only changes,../PhysX-577-Prediction-Guide.html#map/pred-velocity
+pred-velocity,TGS,Remove overlap bias without rewinding the pose,writes,saved motion for integration,../PhysX-577-Prediction-Guide.html#map/pred-velocity
+pred-report,TGS,Connect the last row value to the next outer step,reads,contact appliedForce,../PhysX-577-Prediction-Guide.html#map/pred-report
+pred-report,TGS,Connect the last row value to the next outer step,reads,friction patch index,../PhysX-577-Prediction-Guide.html#map/pred-report
+pred-report,TGS,Connect the last row value to the next outer step,reads,deltaBody2World,../PhysX-577-Prediction-Guide.html#map/pred-report
+pred-report,TGS,Connect the last row value to the next outer step,reads,link accumulated pose,../PhysX-577-Prediction-Guide.html#map/pred-report
+pred-report,TGS,Connect the last row value to the next outer step,reads,sleep state,../PhysX-577-Prediction-Guide.html#map/pred-report
+pred-report,TGS,Connect the last row value to the next outer step,writes,normal writeback slots,../PhysX-577-Prediction-Guide.html#map/pred-report
+pred-report,TGS,Connect the last row value to the next outer step,writes,friction anchor impulses,../PhysX-577-Prediction-Guide.html#map/pred-report
+pred-report,TGS,Connect the last row value to the next outer step,writes,rigid and link poses,../PhysX-577-Prediction-Guide.html#map/pred-report
+pred-report,TGS,Connect the last row value to the next outer step,writes,final velocities,../PhysX-577-Prediction-Guide.html#map/pred-report
+disagreement,Diagnostics,Separate a bad gap from a predicted impulse,reads,Continuous GRASP · stock 10 mm,../PhysX-577-Prediction-Guide.html#map/disagreement
+disagreement,Diagnostics,Separate a bad gap from a predicted impulse,reads,Preparation separation per point,../PhysX-577-Prediction-Guide.html#map/disagreement
+disagreement,Diagnostics,Separate a bad gap from a predicted impulse,reads,Link and plate positions just before the step,../PhysX-577-Prediction-Guide.html#map/disagreement
+disagreement,Diagnostics,Separate a bad gap from a predicted impulse,reads,Face-selection witness and clipped points,../PhysX-577-Prediction-Guide.html#map/disagreement
+disagreement,Diagnostics,Separate a bad gap from a predicted impulse,writes,Which stage first disagrees,../PhysX-577-Prediction-Guide.html#map/disagreement
+disagreement,Diagnostics,Separate a bad gap from a predicted impulse,writes,Separate count and load per row,../PhysX-577-Prediction-Guide.html#map/disagreement
+disagreement,Diagnostics,Separate a bad gap from a predicted impulse,writes,Compare stock and V5 under the same drive,../PhysX-577-Prediction-Guide.html#map/disagreement
+passes,Diagnostics,Find the first nonzero update,reads,5 µs interval · 830 to 835 µs,../PhysX-577-Prediction-Guide.html#map/passes
+passes,Diagnostics,Find the first nonzero update,reads,Nearer right point · gap 5.225651 µm,../PhysX-577-Prediction-Guide.html#map/passes
+passes,Diagnostics,Find the first nonzero update,reads,Normal velocity and relative displacement,../PhysX-577-Prediction-Guide.html#map/passes
+passes,Diagnostics,Find the first nonzero update,reads,Previous applied impulse,../PhysX-577-Prediction-Guide.html#map/passes
+passes,Diagnostics,Find the first nonzero update,writes,Updated gap on each pass,../PhysX-577-Prediction-Guide.html#map/passes
+passes,Diagnostics,Find the first nonzero update,writes,Trial and accepted impulse,../PhysX-577-Prediction-Guide.html#map/passes
+passes,Diagnostics,Find the first nonzero update,writes,Turn-on pass,../PhysX-577-Prediction-Guide.html#map/passes
+passes,Diagnostics,Find the first nonzero update,writes,Final accumulated normal impulse,../PhysX-577-Prediction-Guide.html#map/passes
+refresh,Diagnostics,Isolate the stale GPU correction limit,reads,PUSH modes 4 and 6 at 835 µs,../PhysX-577-Prediction-Guide.html#map/refresh
+refresh,Diagnostics,Isolate the stale GPU correction limit,reads,Plate max depenetration velocity,../PhysX-577-Prediction-Guide.html#map/refresh
+refresh,Diagnostics,Isolate the stale GPU correction limit,reads,Existing maximum contact impulse,../PhysX-577-Prediction-Guide.html#map/refresh
+refresh,Diagnostics,Isolate the stale GPU correction limit,reads,Link and body header values,../PhysX-577-Prediction-Guide.html#map/refresh
+refresh,Diagnostics,Isolate the stale GPU correction limit,writes,Signed cap in each endpoint,../PhysX-577-Prediction-Guide.html#map/refresh
+refresh,Diagnostics,Isolate the stale GPU correction limit,writes,Signed bound in the prepared header,../PhysX-577-Prediction-Guide.html#map/refresh
+refresh,Diagnostics,Isolate the stale GPU correction limit,writes,Per-pass bias and correction,../PhysX-577-Prediction-Guide.html#map/refresh
+refresh,Diagnostics,Isolate the stale GPU correction limit,writes,Second normal impulse,../PhysX-577-Prediction-Guide.html#map/refresh
+limits,Diagnostics,Separate drive effort from the joint speed limit,reads,LEVEL at 835 µs,../PhysX-577-Prediction-Guide.html#map/limits
+limits,Diagnostics,Separate drive effort from the joint speed limit,reads,Plate cap,../PhysX-577-Prediction-Guide.html#map/limits
+limits,Diagnostics,Separate drive effort from the joint speed limit,reads,"Joint stiffness, damping and maximum force",../PhysX-577-Prediction-Guide.html#map/limits
+limits,Diagnostics,Separate drive effort from the joint speed limit,reads,Slider speed limits,../PhysX-577-Prediction-Guide.html#map/limits
+limits,Diagnostics,Separate drive effort from the joint speed limit,reads,Contact order and CFM,../PhysX-577-Prediction-Guide.html#map/limits
+limits,Diagnostics,Separate drive effort from the joint speed limit,writes,Printed second normal impulse,../PhysX-577-Prediction-Guide.html#map/limits
+limits,Diagnostics,Separate drive effort from the joint speed limit,writes,Velocity-limit increments,../PhysX-577-Prediction-Guide.html#map/limits
+limits,Diagnostics,Separate drive effort from the joint speed limit,writes,Matched motion at 1 and 12 ms,../PhysX-577-Prediction-Guide.html#map/limits
+match,Diagnostics,Match a printed row to a host interval,reads,Raw J577 output · binary32 fields,../PhysX-577-Prediction-Guide.html#map/match
+match,Diagnostics,Match a printed row to a host interval,reads,"P, N, R, A, F, V, J and M records",../PhysX-577-Prediction-Guide.html#map/match
+match,Diagnostics,Match a printed row to a host interval,reads,PUSH uninstrumented counterparts,../PhysX-577-Prediction-Guide.html#map/match
+match,Diagnostics,Match a printed row to a host interval,reads,INTERVAL and ENDSTEP labels,../PhysX-577-Prediction-Guide.html#map/match
+match,Diagnostics,Match a printed row to a host interval,writes,23 grouped calls per mode,../PhysX-577-Prediction-Guide.html#map/match
+match,Diagnostics,Match a printed row to a host interval,writes,Matched controls and numeric replay,../PhysX-577-Prediction-Guide.html#map/match
+match,Diagnostics,Match a printed row to a host interval,writes,Source links into instrumented diffs,../PhysX-577-Prediction-Guide.html#map/match
+native,Diagnostics,Reproduce the stale update with two boxes,reads,1 kg dynamic box and static wall,../PhysX-577-Prediction-Guide.html#map/native
+native,Diagnostics,Reproduce the stale update with two boxes,reads,Initial centre X 51 mm · initial speed −2.5 m/s,../PhysX-577-Prediction-Guide.html#map/native
+native,Diagnostics,Reproduce the stale update with two boxes,reads,4 ms step · zero gravity,../PhysX-577-Prediction-Guide.html#map/native
+native,Diagnostics,Reproduce the stale update with two boxes,reads,Correction speed 3 or 0.1 m/s,../PhysX-577-Prediction-Guide.html#map/native
+native,Diagnostics,Reproduce the stale update with two boxes,reads,Same pristine checked GPU library,../PhysX-577-Prediction-Guide.html#map/native
+native,Diagnostics,Reproduce the stale update with two boxes,writes,Public getter before each result,../PhysX-577-Prediction-Guide.html#map/native
+native,Diagnostics,Reproduce the stale update with two boxes,writes,"Box pose, linear velocity and angular speed",../PhysX-577-Prediction-Guide.html#map/native
+native,Diagnostics,Reproduce the stale update with two boxes,writes,Control versus fixed transitions,../PhysX-577-Prediction-Guide.html#map/native
+native,Diagnostics,Reproduce the stale update with two boxes,writes,Host-to-device refresh path,../PhysX-577-Prediction-Guide.html#map/native
+iterations,Diagnostics,Change one interval’s velocity passes,reads,Original V5 · plate iteration settings,../PhysX-577-Prediction-Guide.html#map/iterations
+iterations,Diagnostics,Change one interval’s velocity passes,reads,Link settings held at 64 and 1,../PhysX-577-Prediction-Guide.html#map/iterations
+iterations,Diagnostics,Change one interval’s velocity passes,reads,Incoming state at 835 µs,../PhysX-577-Prediction-Guide.html#map/iterations
+iterations,Diagnostics,Change one interval’s velocity passes,reads,Measured velocity pass counts,../PhysX-577-Prediction-Guide.html#map/iterations
+iterations,Diagnostics,Change one interval’s velocity passes,writes,Normal impulse totals,../PhysX-577-Prediction-Guide.html#map/iterations
+iterations,Diagnostics,Change one interval’s velocity passes,writes,Reported post-step energy of the plate,../PhysX-577-Prediction-Guide.html#map/iterations
+iterations,Diagnostics,Change one interval’s velocity passes,writes,Effect of resetting the limit,../PhysX-577-Prediction-Guide.html#map/iterations
+iterations,Diagnostics,Change one interval’s velocity passes,writes,Energy at common later times,../PhysX-577-Prediction-Guide.html#map/iterations
